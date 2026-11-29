@@ -5,6 +5,16 @@ All notable changes to ChallengeHouse. Sections follow
 follow [Semantic Versioning](https://semver.org/). Versions before 0.9.0 were
 tagged after the fact, on the commit that set each version.
 
+## [0.11.0](https://github.com/misterblokhead/ha-challengehouse/releases/tag/v0.11.0)
+
+### Features
+
+* **page:** log a workout from a person's details sheet (+ Log): run, walk, gym or home, start time, minutes, optional km and indoors; a run can count for the next plan session straight away, and the toast says whether it counted ([b3782bc](https://github.com/misterblokhead/ha-challengehouse/commit/b3782bc))
+
+### Bug Fixes
+
+* **scoring:** active days are a soft goal: the week's goal and the streak need only the runs and workouts goals (active days still fill their ring and can earn the bonus); when both of those goals are 0, active days decide the week as before. Past weeks are scored again after the update, so streaks and goal badges can change, and badges earned that way are announced once ([70634aa](https://github.com/misterblokhead/ha-challengehouse/commit/70634aa))
+
 ## [0.10.1](https://github.com/misterblokhead/ha-challengehouse/releases/tag/v0.10.1)
 
 ### Bug Fixes
