@@ -176,6 +176,7 @@ def _active_plan(history, day):
 
 
 GOAL_KEYS = ("runs", "workouts", "active_days")
+HARD_GOAL_KEYS = ("runs", "workouts")              # active days are a soft goal: rings and bonus, never the streak
 COUPLE_DEFAULT = {"mode": "own", "together": 1, "team": 8, "reward": ""}
 
 
@@ -339,9 +340,11 @@ def score_person(workouts, paused, cfg, person, now, steps=None, settings=None, 
         settle(wkst, goal, d, was_perfect)
 
     def settle(wkst, goal, d, was_perfect=False):
-        """goal_met (streak, goal badges) once every goal is reached; a perfect week once it is met with the bonus."""
+        """goal_met (streak, goal badges) once the runs and workouts goals are reached (the active-days goal too when both are 0,
+        else a week would be free); a perfect week once it is met with the bonus."""
         nonlocal streak
-        if not wkst["goal_met"] and all(wkst[k] >= goal[k] for k in GOAL_KEYS):
+        keys = HARD_GOAL_KEYS if any(goal[k] for k in HARD_GOAL_KEYS) else GOAL_KEYS
+        if not wkst["goal_met"] and all(wkst[k] >= goal[k] for k in keys):
             wkst["goal_met"] = True
             streak += 1
             bump(d, "goal_weeks")
@@ -363,7 +366,7 @@ def score_person(workouts, paused, cfg, person, now, steps=None, settings=None, 
                                    "duration_s": 0, "distance_m": None, "avg_hr": None, "url": None,
                                    "excluded": False, "steps": n}))
         active_rows += [w for _, w in active]
-        settle(wkst, goal, monday)                 # all goals 0: met before any event
+        settle(wkst, goal, monday)                 # nothing to reach (the goals that decide are 0): met before any event
         for d, w in sorted(by_week[monday] + active, key=lambda e: e[1]["start"]):
             if w["kind"] == "active_day":          # XP outside the minute day cap
                 bump(d, "active_days")

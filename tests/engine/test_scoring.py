@@ -193,6 +193,18 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual((r["week"]["active_days"], r["week"]["bonus"]), (3, 1))
         self.assertEqual(r["xp"], 3 * 15 + 30)
 
+    def test_active_days_are_a_soft_goal(self):
+        ws = [wk("person1", "run", 0, 18, 0, 26), wk("person1", "gym", 1, 18, 0, 30)]
+        week = sp(ws, 2, settings=goals("2026-10-26", runs=1, workouts=1, active_days=3))["week"]
+        self.assertTrue(week["goal_met"])                     # no active days, still met
+        self.assertLess(week["progress"], 100)                # the active-days ring still shows what is missing
+
+    def test_only_active_days_goal_decides_when_hard_goals_are_zero(self):
+        s = goals("2026-10-26", runs=0, workouts=0, active_days=2)
+        self.assertFalse(sp([], 2, settings=s)["week"]["goal_met"])
+        self.assertFalse(sp([], 2, steps=dict([st(0, 10000)]), settings=s)["week"]["goal_met"])
+        self.assertTrue(sp([], 2, steps=dict([st(0, 10000), st(1, 10000)]), settings=s)["week"]["goal_met"])
+
     def test_zero_goals_always_met(self):
         s = {"history": [{"from": "2026-10-26", "people": {"person1": {"runs": 0, "workouts": 0, "active_days": 0, "steps": 10000}},
                           "couple": {"mode": "own", "together": 1, "team": 8, "reward": ""}}]}
