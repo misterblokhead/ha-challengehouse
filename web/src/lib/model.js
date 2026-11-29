@@ -76,7 +76,7 @@ export const duration = (m) => (m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m /
 // Why a workout earns nothing (`reason` of an uncounted one); the row shows it greyed, in place of its XP.
 const UNCOUNTED = { short: "Too short", easy: "Too easy", type: "Type not counted", no_gps: "No GPS" };
 
-const km1 = (km) => String(Math.round(km * 10) / 10); // 4.87 -> "4.9", 10 -> "10"
+export const km1 = (km) => String(Math.round(km * 10) / 10); // 4.87 -> "4.9", 10 -> "10"
 
 // The plan-check chip after the plan day: a match "8/8 blocks", a run waiting for its owner's call "Review", an indoor run; else none
 // (an any-run session has nothing to count).
@@ -318,6 +318,30 @@ export function withPendingGoals(people, entry) {
 
 // A date's local "YYYY-MM-DD", from its own parts (toLocaleDateString depends on the browser's locale data).
 export const localDay = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+// The next session of a person's plan ("W4D1") for the Log form's "Counts for" box; null with no plan or once it is done.
+export const logPlanLabel = (plan) => (Number.isInteger(plan?.week) && Number.isInteger(plan?.day) ? plan.state : null);
+
+// The km of the next session when it is a distance target (a run must log a distance to count for it), else null.
+export const logDistanceKm = (plan) => (plan?.target?.type === "distance" ? plan.target.km : null);
+
+// The toast after a logged workout. `plan`: the session the integration counted it for (null: none); `ticked`: the "Counts for" box was on;
+// `label`: the session the box named.
+export const logToast = (plan, ticked, label) =>
+  plan ? `Logged · counts for ${plan}` : ticked && label ? `Logged · didn't count for ${label}` : "Logged";
+
+// The Log form -> the POST workouts body. form: {kind, date "YYYY-MM-DD", time "HH:MM", minutes, km, indoor, plan}; the start is the browser's
+// local date and time as UTC (the offset of that day, not today's). plan: true / false for a run with a plan label, else null (left out).
+export function logBody(person, form) {
+  const km = Number(form.km), pace = form.kind === "run" || form.kind === "walk";
+  return {
+    action: "log", person, kind: form.kind,
+    start: new Date(`${form.date}T${form.time}`).toISOString(),
+    minutes: Number(form.minutes), indoor: !!form.indoor,
+    ...(pace && km > 0 && { km }),
+    ...(form.kind === "run" && form.plan != null && { plan: !!form.plan }),
+  };
+}
 
 // This week's steps as {bars, goalFrac}: seven bars, Monday to Sunday of `today`'s week (`today`: the browser's local "YYYY-MM-DD"), and where
 // the goal line sits (0-1 of the chart height, null without a goal). `stepsWeek` has only the days the sensor reported: a past day missing

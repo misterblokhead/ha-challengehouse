@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { counts, goals, ringFractions, stepsLine, togetherLine, rewardLine, levelProgress, weekLabel, staleSince, feedRow, planBar, layout, shortDate, pendingDone, PENDING_MS, serial, shoeRow, goalsDraft, maxHrText, clampGoal, isoWeek, goalsDone, withPendingGoals, weekBars, localDay, stepsSummary, liftSet, liftLine, GROUPS, groupRows, groupedLifts, paceText, recordKeys, SHOE_LIMITS, SHOE_DEFAULT_KM, shoesManageable, shoeForm, shoePicker, mergeOlder, minusDays, olderState, connectOnTop, connectSteps, connectStatus, connectIds, gymCaption, programmeText, checkLine } from "./model.js";
+import { counts, goals, ringFractions, stepsLine, togetherLine, rewardLine, levelProgress, weekLabel, staleSince, feedRow, planBar, layout, shortDate, pendingDone, PENDING_MS, serial, shoeRow, goalsDraft, maxHrText, clampGoal, isoWeek, goalsDone, withPendingGoals, weekBars, localDay, stepsSummary, liftSet, liftLine, GROUPS, groupRows, groupedLifts, paceText, recordKeys, SHOE_LIMITS, SHOE_DEFAULT_KM, shoesManageable, shoeForm, shoePicker, mergeOlder, minusDays, olderState, connectOnTop, connectSteps, connectStatus, connectIds, gymCaption, programmeText, checkLine, logPlanLabel, logBody, logDistanceKm, logToast } from "./model.js";
 
 const week = { runs: 1, workouts: 2, active_days: 3, bonus: 1, goal: { runs: 2, workouts: 2, active_days: 4, steps: 10000 }, days_left: 3, week: "2026-W44" };
 
@@ -709,4 +709,41 @@ test("checkLine: a distance session is the km run of the km planned", () => {
   const c = { state: "match", found: 0, planned: 0, run_s: 1680, planned_run_s: 0, label: "W1D2", planned_km: 3.2 };
   assert.equal(checkLine(c, 7, 3.27), "3.3 of 3.2 km · matches W1D2");
   assert.equal(checkLine({ ...c, state: "review" }, null, null), "0 of 3.2 km · doesn't match W1D2");
+});
+
+test("logPlanLabel: the next session while the plan runs, else null", () => {
+  assert.equal(logPlanLabel({ state: "W4D1", week: 4, day: 1 }), "W4D1");
+  assert.equal(logPlanLabel(null), null);
+  assert.equal(logPlanLabel({ state: "done", week: null, day: null }), null);
+});
+
+test("logDistanceKm: the km of a distance session, else null", () => {
+  assert.equal(logDistanceKm({ state: "W2D1", week: 2, day: 1, target: { type: "distance", fraction: 0.8, km: 4.8 } }), 4.8);
+  assert.equal(logDistanceKm({ week: 1, day: 1, target: { type: "duration", fraction: 0.8 } }), null);
+  assert.equal(logDistanceKm({ week: 1, day: 1, target: { type: "none" } }), null);
+  assert.equal(logDistanceKm(null), null);
+});
+
+test("logToast: the plan session it counted for, or that it did not", () => {
+  assert.equal(logToast("W4D1", true, "W4D1"), "Logged · counts for W4D1");
+  assert.equal(logToast("W3D2", true, "W4D1"), "Logged · counts for W3D2"); // the server's word wins
+  assert.equal(logToast(null, true, "W4D1"), "Logged · didn't count for W4D1");
+  assert.equal(logToast(null, false, "W4D1"), "Logged"); // unticked: kept as a run
+  assert.equal(logToast(null, null, null), "Logged"); // no plan box
+  assert.equal(logToast(undefined, true, "W4D1"), "Logged · didn't count for W4D1");
+});
+
+test("logBody: the POST body, start as UTC, km and plan only where they apply", () => {
+  const run = { kind: "run", date: "2026-11-29", time: "11:43", minutes: 28, km: "", indoor: true, plan: true };
+  const start = new Date("2026-11-29T11:43").toISOString(); // the browser's own zone, on that very day
+  assert.match(start, /Z$/);
+  assert.deepEqual(logBody("alex", run), { action: "log", person: "alex", kind: "run", start, minutes: 28, indoor: true, plan: true });
+  assert.equal(logBody("alex", { ...run, date: "2026-07-01" }).start, new Date("2026-07-01T11:43").toISOString()); // not today's offset
+  assert.equal(logBody("alex", { ...run, plan: false }).plan, false); // unticked: kept as a run
+  assert.equal("plan" in logBody("alex", { ...run, plan: null }), false); // no plan label: nothing to count
+  assert.equal(logBody("alex", { ...run, km: 5.2 }).km, 5.2);
+  assert.equal("km" in logBody("alex", { ...run, km: 0 }), false);
+  const gym = logBody("alex", { ...run, kind: "gym", km: 3, plan: true, indoor: true });
+  assert.equal("km" in gym || "plan" in gym, false);
+  assert.equal(logBody("alex", { ...run, kind: "walk", km: "2.5", indoor: false }).km, 2.5);
 });

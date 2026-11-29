@@ -147,6 +147,11 @@ class Runner:
         """One remove / restore / add (engine.manual), then a cycle. ValueError (short reason) when it is invalid."""
         await self._change(self._manual, msg)
 
+    async def async_log(self, msg: dict, plan: bool) -> str:
+        """Log a workout (person, kind, start, minutes, km?, indoor?) with the owner's plan decision for a run, in one
+        change and one cycle; returns its key. ValueError (short reason) when it is invalid."""
+        return await self._change(self._log, msg, plan)
+
     async def async_shoes(self, fn):
         """fn(store) (engine.shoes calls), then a cycle so the next scores carry the new km. ValueError (short reason)
         when invalid; returns what fn returned."""
@@ -302,9 +307,15 @@ class Runner:
                     self._received(person)
         return missing
 
-    def _manual(self, store: Store, msg: dict) -> None:
+    def _log(self, store: Store, msg: dict, plan: bool) -> str:
+        key = self._manual(store, {**msg, "action": "add"})
+        if msg["kind"] == "run":
+            store.set_plan_review(msg["person"], key, "plan" if plan else "run")
+        return key
+
+    def _manual(self, store: Store, msg: dict) -> str | None:
         config, _ = self.holder.get()
         if config is None:
             raise ValueError("no valid scoring config")
         msg_id = f"{time.time_ns() // 1_000_000:013d}-{secrets.token_hex(3)}"  # ms, zero-padded: ids sort in time order
-        manual.apply(store, msg, msg_id, dt_util.utcnow(), tuple(config["people"]))
+        return manual.apply(store, msg, msg_id, dt_util.utcnow(), tuple(config["people"]))

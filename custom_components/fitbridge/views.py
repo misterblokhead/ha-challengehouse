@@ -201,6 +201,8 @@ class UiView(HomeAssistantView):
             return await self._post_run_shoe(request, body)
         if isinstance(body, dict) and body.get("action") == "review":
             return await self._post_review(request, body)
+        if isinstance(body, dict) and body.get("action") == "log":
+            return await self._post_log(request, body)
         if not (isinstance(body, dict) and body.get("action") in ("remove", "restore")
                 and isinstance(body.get("person"), str) and isinstance(body.get("key"), str)):
             return _detail(self, "expected person, key and action remove or restore", HTTPStatus.BAD_REQUEST)
@@ -321,8 +323,8 @@ class UiView(HomeAssistantView):
         await data.runner.async_reconfigure()
         return self.json({"ok": True, "from": day.isoformat()}, status_code=HTTPStatus.ACCEPTED)
 
-    def _shoe_gate(self, request: web.Request):
-        """(data, may_edit(person), None) for a shoe change, or (None, None, the refusing response)."""
+    def _edit_gate(self, request: web.Request):
+        """(data, may_edit(person), None) for a change the owner may make, or (None, None, the refusing response)."""
         data = request.app[KEY_HASS].data.get(DOMAIN)
         if data is None or data.scores is None:
             return None, None, _detail(self, "waiting", HTTPStatus.SERVICE_UNAVAILABLE)
@@ -333,7 +335,7 @@ class UiView(HomeAssistantView):
     async def _post_shoes(self, request: web.Request, body) -> web.Response:
         """{"op": "add", person, name, replace_at_km} | {"op": "update", id, name?, replace_at_km?} | {"op": "current", person, id}
         | {"op": "retire", id}. Rights as Remove; update and retire go by the shoe's owner."""
-        data, allowed, refused = self._shoe_gate(request)
+        data, allowed, refused = self._edit_gate(request)
         if refused is not None:
             return refused
         if not isinstance(body, dict):
@@ -376,7 +378,7 @@ class UiView(HomeAssistantView):
         person, key, decision, match = body.get("person"), body.get("key"), body.get("decision"), body.get("type_match")
         if not (isinstance(person, str) and isinstance(key, str) and "decision" in body and decision in (None, "plan", "run", "type")):
             return _detail(self, "expected person, key and decision plan, run, type or null", HTTPStatus.BAD_REQUEST)
-        data, allowed, refused = self._shoe_gate(request)
+        data, allowed, refused = self._edit_gate(request)
         if refused is not None:
             return refused
         if not allowed(person):
@@ -393,6 +395,25 @@ class UiView(HomeAssistantView):
             return _detail(self, str(err), HTTPStatus.BAD_REQUEST)
         return self.json({"ok": True}, status_code=HTTPStatus.ACCEPTED)
 
+    async def _post_log(self, request: web.Request, body: dict) -> web.Response:
+        """{"action": "log", person, kind, start, minutes, km?, indoor?, plan?}: a workout the person did, logged by hand. The runner
+        checks the values and the reply says which plan session it counted for (plan, or null); plan (default false) is the owner's decision for a run."""
+        person, plan = body.get("person"), body.get("plan", False)
+        if not (isinstance(person, str) and isinstance(body.get("kind"), str) and isinstance(plan, bool)):
+            return _detail(self, "expected person and kind as text; plan true or false", HTTPStatus.BAD_REQUEST)
+        data, allowed, refused = self._edit_gate(request)
+        if refused is not None:
+            return refused
+        if not allowed(person):
+            return _detail(self, "not allowed", HTTPStatus.FORBIDDEN)
+        msg = {k: body[k] for k in ("person", "kind", "start", "minutes", "km", "indoor") if k in body}  # only what the runner reads
+        try:
+            key = await data.runner.async_log(msg, plan)
+        except ValueError as err:
+            return _detail(self, str(err), HTTPStatus.BAD_REQUEST)
+        row = find_workout(data.scores, person, key)  # the fresh scores: the plan session may not have counted (too short, no km)
+        return self.json({"ok": True, "key": key, "plan": row.get("plan") if row else None}, status_code=HTTPStatus.ACCEPTED)
+
     async def _post_run_shoe(self, request: web.Request, body: dict) -> web.Response:
         """{"action": "shoe", person, key, shoe_id}: a run moves to another of its owner's shoes."""
         if not (isinstance(body.get("person"), str) and isinstance(body.get("key"), str)):
@@ -401,7 +422,7 @@ class UiView(HomeAssistantView):
             shoe_id = _whole(body, "shoe_id")
         except ValueError as err:
             return _detail(self, str(err), HTTPStatus.BAD_REQUEST)
-        data, allowed, refused = self._shoe_gate(request)
+        data, allowed, refused = self._edit_gate(request)
         if refused is not None:
             return refused
         person, key = body["person"], body["key"]

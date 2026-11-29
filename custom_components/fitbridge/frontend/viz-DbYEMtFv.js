@@ -1,4 +1,4 @@
-import { Et as e, Kt as t, Lt as n, Xt as r, Yt as i, cn as a, ft as o, hn as s, ht as c, in as l, r as u, rn as d, sn as f, t as p, xt as m, zt as h } from "./shared-CtWUCw1Q.js";
+import { Et as e, Gt as t, Mt as n, Qt as r, Ut as i, _t as a, bt as o, ln as s, mn as c, nn as l, pn as u, r as d, t as f, tn as p, un as m, xn as h } from "./shared-Bxg8Idik.js";
 // \0rolldown/runtime.js
 var g = Object.create, _ = Object.defineProperty, v = Object.getOwnPropertyDescriptor, y = Object.getOwnPropertyNames, b = Object.getPrototypeOf, x = Object.prototype.hasOwnProperty, S = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), C = (e, t, n, r) => {
 	if (t && typeof t == "object" || typeof t == "function") for (var i = y(t), a = 0, o = i.length, s; a < o; a++) s = i[a], !x.call(e, s) && s !== n && _(e, s, {
@@ -4540,7 +4540,7 @@ var g = Object.create, _ = Object.defineProperty, v = Object.getOwnPropertyDescr
 })))()), O = /* @__PURE__ */ new Map();
 function ee(e) {
 	let t = O.get(e);
-	if (t ? O.delete(e) : (t = s(e).then(async (e) => {
+	if (t ? O.delete(e) : (t = h(e).then(async (e) => {
 		if (!e.ok) throw Error(String(e.status));
 		return URL.createObjectURL(await e.blob());
 	}), t.catch(() => O.get(e) === t && O.delete(e))), O.set(e, t), O.size > 200) {
@@ -4550,26 +4550,26 @@ function ee(e) {
 	return t;
 }
 // src/lib/ui/MapView.svelte
-var k = h("<div class=\"map svelte-1zqw7d\" role=\"region\"></div>");
-function A(s, u) {
-	a(u, !0);
+var k = t("<div class=\"map svelte-1zqw7d\" role=\"region\"></div>");
+function A(t, d) {
+	c(d, !0);
 	let h = D.default.TileLayer.extend({ createTile(e, t) {
 		let n = document.createElement("img");
 		return n.alt = "", D.default.DomEvent.on(n, "load", D.default.Util.bind(this._tileOnLoad, this, t, n)), D.default.DomEvent.on(n, "error", D.default.Util.bind(this._tileOnError, this, t, n)), ee(this.getTileUrl(e)).then((e) => n.src = e, (e) => t(e, n)), n;
-	} }), g = o(u, "height", 3, 220), _ = o(u, "label", 3, "Route map"), v = l(void 0);
-	r(() => {
-		let e = getComputedStyle(t(v)).getPropertyValue(`--${u.kind}`).trim(), n = matchMedia("(pointer: coarse)").matches, r = !p.reducedMotion, i = D.default.map(t(v), {
+	} }), g = a(d, "height", 3, 220), _ = a(d, "label", 3, "Route map"), v = m(void 0);
+	l(() => {
+		let e = getComputedStyle(r(v)).getPropertyValue(`--${d.kind}`).trim(), t = matchMedia("(pointer: coarse)").matches, n = !f.reducedMotion, i = D.default.map(r(v), {
 			scrollWheelZoom: !1,
-			dragging: !n,
-			zoomAnimation: r,
-			fadeAnimation: r,
-			markerZoomAnimation: r
+			dragging: !t,
+			zoomAnimation: n,
+			fadeAnimation: n,
+			markerZoomAnimation: n
 		});
 		i.attributionControl.setPrefix(!1), new h("/api/map_tiles/raster/{z}/{x}/{y}.png", {
 			maxZoom: 19,
 			attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a> contributors"
 		}).addTo(i);
-		let a = u.route.filter((e) => e.length), o = D.default.latLngBounds([]);
+		let a = d.route.filter((e) => e.length), o = D.default.latLngBounds([]);
 		for (let t of a) D.default.polyline(t, {
 			color: e,
 			weight: 4
@@ -4587,22 +4587,22 @@ function A(s, u) {
 		let s = () => (i.scrollWheelZoom.enable(), i.dragging.enable()), c = () => i.scrollWheelZoom.disable(), l = [
 			["click", s],
 			["focus", s],
-			["blur", () => (c(), n && i.dragging.disable())],
+			["blur", () => (c(), t && i.dragging.disable())],
 			["mouseleave", c]
 		];
-		for (let [e, n] of l) t(v).addEventListener(e, n, { passive: !0 });
-		let d = new ResizeObserver(() => i.invalidateSize());
-		return d.observe(t(v)), () => {
-			d.disconnect();
-			for (let [e, n] of l) t(v).removeEventListener(e, n);
+		for (let [e, t] of l) r(v).addEventListener(e, t, { passive: !0 });
+		let u = new ResizeObserver(() => i.invalidateSize());
+		return u.observe(r(v)), () => {
+			u.disconnect();
+			for (let [e, t] of l) r(v).removeEventListener(e, t);
 			i.remove();
 		};
 	});
 	var y = k();
 	let b;
-	c(y, (e) => d(v, e), () => t(v)), i(() => {
-		m(y, "aria-label", _()), b = e(y, "", b, { height: `${g() ?? ""}px` });
-	}), n(s, y), f();
+	o(y, (e) => s(v, e), () => r(v)), p(() => {
+		e(y, "aria-label", _()), b = n(y, "", b, { height: `${g() ?? ""}px` });
+	}), i(t, y), u();
 }
 // node_modules/uplot/dist/uPlot.esm.js
 var j = !0, te = "uplot", M = "u-hz", N = "u-vt", ne = "u-title", re = "u-wrap", ie = "u-under", P = "u-over", F = "u-axis", ae = "u-off", oe = "u-select", se = "u-cursor-x", ce = "u-cursor-y", le = "u-cursor-pt", ue = "u-legend", de = "u-live", fe = "u-inline", pe = "u-series", me = "u-marker", he = "u-label", ge = "u-value", _e = "width", ve = "height", ye = "top", be = "bottom", xe = "left", Se = "right", Ce = "#000", we = "#0000", Te = "mousemove", Ee = "mousedown", De = "mouseup", Oe = "mouseenter", ke = "mouseleave", Ae = "dblclick", je = "resize", Me = "scroll", Ne = "change", Pe = "dppxchange", Fe = "--", Ie = typeof window < "u", Le = Ie ? document : null, Re = Ie ? window : null, ze = Ie ? navigator : null, I, R;
@@ -6763,53 +6763,53 @@ $.assign = nn, $.fmtNum = vt, $.rangeNum = mt, $.rangeLog = ct, $.rangeAsinh = l
 	e.linear = gi, e.stepped = _i, e.bars = yi, e.spline = xi;
 }
 // src/lib/Chart.svelte
-var Bi = h("<div class=\"chart svelte-1knyfmf\" role=\"img\"></div>");
-function Vi(e, t) {
-	a(t, !0);
-	let s = o(t, "fmt", 3, null), l = o(t, "height", 3, 140), d;
-	r(() => {
-		let e = getComputedStyle(d), n = (t) => e.getPropertyValue(t).trim(), r = n("--muted"), i = n("--line"), a = `11px ${n("--font")}`, o = (e) => ({
-			stroke: r,
-			font: a,
+var Bi = t("<div class=\"chart svelte-1knyfmf\" role=\"img\"></div>");
+function Vi(t, n) {
+	c(n, !0);
+	let r = a(n, "fmt", 3, null), s = a(n, "height", 3, 140), f;
+	l(() => {
+		let e = getComputedStyle(f), t = (t) => e.getPropertyValue(t).trim(), i = t("--muted"), a = t("--line"), o = `11px ${t("--font")}`, c = (e) => ({
+			stroke: i,
+			font: o,
 			grid: {
-				stroke: i,
+				stroke: a,
 				width: 1
 			},
 			ticks: {
-				stroke: i,
+				stroke: a,
 				width: 1
 			},
 			...e
-		}), c = new $({
-			width: d.clientWidth || 300,
-			height: l(),
+		}), l = new $({
+			width: f.clientWidth || 300,
+			height: s(),
 			legend: { show: !1 },
 			cursor: { drag: {
 				x: !1,
 				y: !1
 			} },
 			scales: { x: { time: !1 } },
-			axes: [o({ values: (e, t) => t.map(u) }), o(s() ? {
-				values: (e, t) => t.map(s()),
+			axes: [c({ values: (e, t) => t.map(d) }), c(r() ? {
+				values: (e, t) => t.map(r()),
 				size: 48
 			} : {})],
 			series: [{}, {
-				label: t.label,
-				stroke: n(t.color),
+				label: n.label,
+				stroke: t(n.color),
 				width: 2,
 				spanGaps: !1,
 				points: { show: !1 }
 			}]
-		}, [t.x, t.values], d), f = new ResizeObserver(() => c.setSize({
-			width: d.clientWidth,
-			height: l()
+		}, [n.x, n.values], f), u = new ResizeObserver(() => l.setSize({
+			width: f.clientWidth,
+			height: s()
 		}));
-		return f.observe(d), () => {
-			f.disconnect(), c.destroy();
+		return u.observe(f), () => {
+			u.disconnect(), l.destroy();
 		};
 	});
-	var p = Bi();
-	c(p, (e) => d = e, () => d), i(() => m(p, "aria-label", `Graph: ${t.label ?? ""} against time`)), n(e, p), f();
+	var m = Bi();
+	o(m, (e) => f = e, () => f), p(() => e(m, "aria-label", `Graph: ${n.label ?? ""} against time`)), i(t, m), u();
 }
 // src/lib/viz.js
 document.head.append(Object.assign(document.createElement("style"), { textContent: T + E }));

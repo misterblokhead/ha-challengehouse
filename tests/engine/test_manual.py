@@ -32,6 +32,10 @@ class ManualTests(unittest.TestCase):
     def apply(self, msg_id, **msg):
         manual.apply(self.store, msg, msg_id, NOW, PEOPLE)
 
+    def test_add_returns_its_key(self):
+        self.assertEqual(manual.apply(self.store, {**GOOD}, "m9", NOW, PEOPLE), "manual:m9")
+        self.assertIsNone(manual.apply(self.store, {"action": "remove", "person": P0, "key": "manual:m9"}, "x", NOW, PEOPLE))
+
     def test_add_remove_and_same_id_stored_once(self):
         msg = {**GOOD, "km": 4, "indoor": True}
         self.apply("m1", **msg)

@@ -1,84 +1,84 @@
-import { $ as e, $t as t, A as n, At as r, B as i, Bt as a, C as o, Ct as s, D as c, Dt as l, E as u, Et as d, F as f, Ft as p, G as m, Gt as h, H as g, Ht as _, I as v, It as y, J as b, Jt as x, K as S, Kt as C, L as w, Lt as T, M as E, Mt as D, N as O, Nt as k, O as A, Ot as j, P as M, Pt as N, Q as ee, Qt as P, R as F, Rt as I, S as te, St as ne, T as L, Tt as re, U as ie, Ut as R, V as ae, Vt as oe, W as se, Wt as z, X as ce, Xt as le, Y as ue, Yt as B, Z as de, Zt as fe, _ as pe, _n as me, _t as he, a as ge, an as _e, at as ve, b as ye, bt as V, c as be, cn as H, ct as xe, d as Se, dn as Ce, dt as we, en as U, et as Te, f as Ee, fn as W, ft as G, g as De, gn as Oe, gt as ke, h as Ae, ht as je, i as Me, in as K, it as Ne, j as Pe, jt as q, k as Fe, kt as Ie, l as Le, ln as Re, lt as ze, m as Be, mn as Ve, mt as He, n as Ue, nn as We, nt as Ge, o as Ke, on as J, ot as qe, p as Je, pn as Ye, pt as Xe, q as Ze, qt as Qe, rn as Y, rt as $e, s as et, sn as X, st as tt, t as nt, tn as Z, tt as rt, u as it, un as at, ut as ot, v as st, vn as ct, vt as lt, w as ut, wt as dt, x as ft, xt as Q, y as pt, yt as mt, z as ht, zt as $ } from "./shared-CtWUCw1Q.js";
+import { $ as e, $t as t, A as n, At as r, B as i, Bt as a, C as o, Cn as s, Ct as c, D as l, Dt as u, E as d, Et as f, F as p, Ft as m, G as h, Gt as g, H as _, Ht as v, I as y, It as b, J as x, Jt as S, K as C, Kt as w, L as T, Lt as E, M as D, Mt as O, N as k, Nt as A, O as j, Ot as M, P as N, Pt as P, Q as ee, Qt as F, R as te, Rt as ne, S as re, Sn as ie, St as I, T as ae, Tt as L, U as oe, Ut as R, V as se, Vt as ce, W as le, Wt as ue, X as de, Xt as z, Y as fe, Yt as B, Z as pe, Zt as me, _ as he, _n as ge, _t as V, a as _e, an as H, at as ve, b as ye, bn as be, bt as U, c as xe, cn as Se, ct as Ce, d as we, dn as Te, dt as Ee, en as De, et as Oe, f as ke, fn as W, ft as Ae, g as je, gn as Me, gt as Ne, h as Pe, hn as Fe, ht as Ie, i as Le, in as G, it as Re, j as ze, jt as Be, k as Ve, kt as He, l as Ue, ln as K, lt as We, m as Ge, mn as q, mt as Ke, n as qe, nn as Je, nt as Ye, o as Xe, on as J, ot as Ze, p as Qe, pn as Y, pt as $e, q as et, qt as tt, rn as nt, rt, s as it, sn as X, st as at, t as ot, tn as Z, tt as st, u as ct, un as Q, ut as lt, v as ut, vn as $, vt as dt, w as ft, wn as pt, wt as mt, x as ht, xt as gt, y as _t, yn as vt, yt, z as bt, zt as xt } from "./shared-Bxg8Idik.js";
 // src/lib/actions.svelte.js
-var gt = 5e3, _t = We({}), vt = We({}), yt = We({
+var St = 5e3, Ct = Se({}), wt = Se({}), Tt = Se({
 	on: !1,
 	text: "",
 	undo: null
-}), bt = We({
+}), Et = Se({
 	entry: null,
 	at: 0
-}), xt = We({ n: 0 }), St, Ct = 0, wt = {};
-function Tt(e, t = null) {
-	clearTimeout(St), Object.assign(yt, {
+}), Dt = Se({ n: 0 }), Ot, kt = 0, At = {};
+function jt(e, t = null) {
+	clearTimeout(Ot), Object.assign(Tt, {
 		on: !0,
 		text: e,
 		undo: t
-	}), St = setTimeout(() => yt.on = !1, gt);
+	}), Ot = setTimeout(() => Tt.on = !1, St);
 }
-function Et(e, t = Date.now()) {
-	for (let [n, r] of Object.entries(_t)) ae(r, e[r.person]?.feed ?? [], t) && delete _t[n];
-	bt.entry && u(bt, e, t) && (bt.entry = null);
+function Mt(e, t = Date.now()) {
+	for (let [n, r] of Object.entries(Ct)) C(r, e[r.person]?.feed ?? [], t) && delete Ct[n];
+	Et.entry && d(Et, e, t) && (Et.entry = null);
 }
-var Dt = (e) => e.detail ?? (e.status === 403 ? "Not allowed" : e.status === 503 ? "Waiting for fitbridge" : "Couldn't reach Home Assistant");
-async function Ot(e, t, n) {
+var Nt = (e) => e.detail ?? (e.status === 403 ? "Not allowed" : e.status === 503 ? "Waiting for fitbridge" : "Couldn't reach Home Assistant");
+async function Pt(e, t, n) {
 	let r;
 	try {
-		r = await me("POST", "settings", e);
+		r = await s("POST", "settings", e);
 	} catch (e) {
-		return Tt(Dt(e)), !1;
+		return jt(Nt(e)), !1;
 	}
-	return r.from && r.from > n ? (Tt(`Saved · from Monday ${$e(r.from)}`), !0) : (Object.assign(bt, {
+	return r.from && r.from > n ? (jt(`Saved · from Monday ${Ce(r.from)}`), !0) : (Object.assign(Et, {
 		entry: e,
 		at: Date.now()
-	}), Et(t), Tt("Saved · updates within 5 min"), !0);
+	}), Mt(t), jt("Saved · updates within 5 min"), !0);
 }
-async function kt() {
+async function Ft() {
 	let e;
 	try {
-		e = await me("POST", "settings", { action: "cancel" });
+		e = await s("POST", "settings", { action: "cancel" });
 	} catch (e) {
-		return Tt(Dt(e)), !1;
+		return jt(Nt(e)), !1;
 	}
-	return Tt(e.cancelled === !1 ? "Nothing to cancel · these goals are in force" : "Change cancelled"), !0;
+	return jt(e.cancelled === !1 ? "Nothing to cancel · these goals are in force" : "Change cancelled"), !0;
 }
-async function At(e, t, n) {
-	let r = `${e}/${t}`, i = _t[r], a = ++Ct, o = t.startsWith("manual:"), s = o && n === "remove" ? null : n === "remove";
-	_t[r] = {
+async function It(e, t, n) {
+	let r = `${e}/${t}`, i = Ct[r], a = ++kt, o = t.startsWith("manual:"), c = o && n === "remove" ? null : n === "remove";
+	Ct[r] = {
 		person: e,
 		key: t,
-		want: s,
+		want: c,
 		at: Date.now(),
 		n: a
-	}, n === "remove" && !o && Tt("Removed", () => At(e, t, "restore"));
+	}, n === "remove" && !o && jt("Removed", () => It(e, t, "restore"));
 	try {
-		await ue(wt, r, () => me("POST", "workouts", {
+		await Oe(At, r, () => s("POST", "workouts", {
 			person: e,
 			key: t,
 			action: n
-		})), vt[r] = s;
+		})), wt[r] = c;
 	} catch (e) {
-		_t[r]?.n === a && (i ? _t[r] = i : delete _t[r]), Tt(e.status === 403 ? "Not allowed" : e.status === 404 ? "Already gone" : "Couldn't reach Home Assistant");
+		Ct[r]?.n === a && (i ? Ct[r] = i : delete Ct[r]), jt(e.status === 403 ? "Not allowed" : e.status === 404 ? "Already gone" : "Couldn't reach Home Assistant");
 	}
 }
-var jt = (e) => e.detail ?? (e.status === 403 ? "Not allowed" : e.status === 404 ? "Already gone" : "Couldn't reach Home Assistant");
-async function Mt(e, t) {
+var Lt = (e) => e.detail ?? (e.status === 403 ? "Not allowed" : e.status === 404 ? "Already gone" : "Couldn't reach Home Assistant");
+async function Rt(e, t) {
 	try {
-		return await Oe(`feed?person=${encodeURIComponent(e)}&before=${t}`);
+		return await ie(`feed?person=${encodeURIComponent(e)}&before=${t}`);
 	} catch (e) {
-		return Tt(jt(e)), null;
+		return jt(Lt(e)), null;
 	}
 }
-async function Nt(e) {
+async function zt(e) {
 	try {
-		await me("POST", "shoes", e);
+		await s("POST", "shoes", e);
 	} catch (e) {
-		return Tt(jt(e)), !1;
+		return jt(Lt(e)), !1;
 	}
-	return xt.n++, !0;
+	return Dt.n++, !0;
 }
-async function Pt(e, t, n, r = null, i = "") {
+async function Bt(e, t, n, r = null, i = "") {
 	try {
-		await me("POST", "workouts", {
+		await s("POST", "workouts", {
 			action: "review",
 			person: e,
 			key: t,
@@ -86,93 +86,105 @@ async function Pt(e, t, n, r = null, i = "") {
 			...n === "type" && { type_match: r }
 		});
 	} catch (e) {
-		return Tt(jt(e)), !1;
+		return jt(Lt(e)), !1;
 	}
-	return xt.n++, Tt({
+	return Dt.n++, jt({
 		plan: `Counts for ${i}`,
 		run: "Kept as a run",
 		type: `Changed to ${i}`
 	}[n] ?? "Decision cleared"), !0;
 }
-async function Ft(e, t, n) {
+async function Vt(e, t, n) {
 	try {
-		await me("POST", "workouts", {
+		await s("POST", "workouts", {
 			action: "shoe",
 			person: e,
 			key: t,
 			shoe_id: n
 		});
 	} catch (e) {
-		return Tt(jt(e)), !1;
+		return jt(Lt(e)), !1;
 	}
-	return xt.n++, Tt("Moved to the other shoe"), !0;
+	return Dt.n++, jt("Moved to the other shoe"), !0;
 }
-async function It(e) {
+async function Ht(e, t = null) {
+	let n;
 	try {
-		let t = await me("POST", "plans", e);
-		return xt.n++, t;
+		n = await s("POST", "workouts", e);
 	} catch (e) {
-		return { error: jt(e) };
+		return { error: Lt(e) };
+	}
+	return Dt.n++, jt(i(n.plan, e.plan === !0, t)), {
+		ok: !0,
+		plan: n.plan ?? null
+	};
+}
+async function Ut(e) {
+	try {
+		let t = await s("POST", "plans", e);
+		return Dt.n++, t;
+	} catch (e) {
+		return { error: Lt(e) };
 	}
 }
 // src/lib/ui/Connect.svelte
-var Lt = $("<div class=\"url svelte-gy3e4s\"><input readonly=\"\" aria-label=\"Your address\" class=\"svelte-gy3e4s\"/> <button type=\"button\" class=\"btn press\" aria-label=\"Copy address\">Copy</button></div>"), Rt = $("<p class=\"caption svelte-gy3e4s\">Your token (a password: the phone sends it as the header Authorization: Bearer and the token)</p> <div class=\"url svelte-gy3e4s\"><input readonly=\"\" aria-label=\"Your token\" class=\"svelte-gy3e4s\"/> <button type=\"button\" class=\"btn press\" aria-label=\"Copy token\">Copy</button></div>", 1), zt = $("<p class=\"warn svelte-gy3e4s\">This address only works at home.</p>"), Bt = $("<p class=\"caption svelte-gy3e4s\"> </p> <div class=\"choice svelte-gy3e4s\"><button type=\"button\" class=\"btn press svelte-gy3e4s\">iPhone</button> <button type=\"button\" class=\"btn press svelte-gy3e4s\">Android</button></div>", 1), Vt = $("<li class=\"svelte-gy3e4s\"> </li>"), Ht = $("<ol class=\"svelte-gy3e4s\"></ol>"), Ut = $("<p class=\"caption svelte-gy3e4s\"> <b> </b> </p>"), Wt = $("<p> </p> <!> <!> <!> <!> <!>", 1), Gt = $("<details class=\"card connect svelte-gy3e4s\"><summary class=\"svelte-gy3e4s\">Connect your phone <small class=\"svelte-gy3e4s\"> </small></summary> <div class=\"inner svelte-gy3e4s\"><!></div></details>"), Kt = $("<section class=\"card connect svelte-gy3e4s\" aria-label=\"Connect your phone\"><div class=\"inner svelte-gy3e4s\"><h2 class=\"svelte-gy3e4s\">Connect your phone</h2><!></div></section>");
-function qt(e, r) {
-	H(r, !0);
-	let i = (e) => {
-		var n = Wt(), i = t(n);
-		let a;
-		var o = U(i, !0), _ = Z(i, 2), v = (e) => {
-			var t = Lt(), n = P(t);
-			V(n), je(n, (e) => Y(p, e), () => C(p));
-			var i = Z(n, 2);
-			W(t), B(() => ne(n, r.info.url)), h("focus", n, (e) => e.currentTarget.select()), z("click", i, () => g(C(p), "address")), T(e, t);
+var Wt = g("<div class=\"url svelte-gy3e4s\"><input readonly=\"\" aria-label=\"Your address\" class=\"svelte-gy3e4s\"/> <button type=\"button\" class=\"btn press\" aria-label=\"Copy address\">Copy</button></div>"), Gt = g("<p class=\"caption svelte-gy3e4s\">Your token (a password: the phone sends it as the header Authorization: Bearer and the token)</p> <div class=\"url svelte-gy3e4s\"><input readonly=\"\" aria-label=\"Your token\" class=\"svelte-gy3e4s\"/> <button type=\"button\" class=\"btn press\" aria-label=\"Copy token\">Copy</button></div>", 1), Kt = g("<p class=\"warn svelte-gy3e4s\">This address only works at home.</p>"), qt = g("<p class=\"caption svelte-gy3e4s\"> </p> <div class=\"choice svelte-gy3e4s\"><button type=\"button\" class=\"btn press svelte-gy3e4s\">iPhone</button> <button type=\"button\" class=\"btn press svelte-gy3e4s\">Android</button></div>", 1), Jt = g("<li class=\"svelte-gy3e4s\"> </li>"), Yt = g("<ol class=\"svelte-gy3e4s\"></ol>"), Xt = g("<p class=\"caption svelte-gy3e4s\"> <b> </b> </p>"), Zt = g("<p> </p> <!> <!> <!> <!> <!>", 1), Qt = g("<details class=\"card connect svelte-gy3e4s\"><summary class=\"svelte-gy3e4s\">Connect your phone <small class=\"svelte-gy3e4s\"> </small></summary> <div class=\"inner svelte-gy3e4s\"><!></div></details>"), $t = g("<section class=\"card connect svelte-gy3e4s\" aria-label=\"Connect your phone\"><div class=\"inner svelte-gy3e4s\"><h2 class=\"svelte-gy3e4s\">Connect your phone</h2><!></div></section>");
+function en(e, t) {
+	q(t, !0);
+	let r = (e) => {
+		var n = Zt(), r = H(n);
+		let i;
+		var o = J(r, !0), h = X(r, 2), g = (e) => {
+			var n = Wt(), r = G(n);
+			L(r), U(r, (e) => K(f, e), () => F(f));
+			var i = X(r, 2);
+			$(n), Z(() => M(r, t.info.url)), me("focus", r, (e) => e.currentTarget.select()), z("click", i, () => m(F(f), "address")), R(e, n);
 		};
-		N(_, (e) => {
-			r.info.url && e(v);
+		a(h, (e) => {
+			t.info.url && e(g);
 		});
-		var b = Z(_, 2), x = (e) => {
-			var n = Rt(), i = Z(t(n), 2), a = P(i);
-			V(a), je(a, (e) => Y(m, e), () => C(m));
-			var o = Z(a, 2);
-			W(i), B(() => ne(a, r.info.token)), h("focus", a, (e) => e.currentTarget.select()), z("click", o, () => g(C(m), "token")), T(e, n);
+		var _ = X(h, 2), y = (e) => {
+			var n = Gt(), r = X(H(n), 2), i = G(r);
+			L(i), U(i, (e) => K(p, e), () => F(p));
+			var a = X(i, 2);
+			$(r), Z(() => M(i, t.info.token)), me("focus", i, (e) => e.currentTarget.select()), z("click", a, () => m(F(p), "token")), R(e, n);
 		};
-		N(b, (e) => {
-			r.info.token && e(x);
+		a(_, (e) => {
+			t.info.token && e(y);
 		});
-		var S = Z(b, 2), w = (e) => {
-			var t = zt();
-			T(e, t);
+		var b = X(_, 2), x = (e) => {
+			var t = Kt();
+			R(e, t);
 		};
-		N(S, (e) => {
-			r.info.external || e(w);
+		a(b, (e) => {
+			t.info.external || e(x);
 		});
-		var E = Z(S, 2), D = (e) => {
-			var n = Bt(), r = t(n), i = U(r, !0), a = Z(r, 2), o = P(a), c = Z(o, 2);
-			W(a), B(() => y(i, C(u).title)), z("click", o, () => Y(s, "iphone")), z("click", c, () => Y(s, "android")), T(e, n);
-		}, O = (e) => {
-			var t = Ht();
-			q(t, 20, () => C(u).steps, (e) => e, (e, t) => {
-				var n = Vt(), r = U(n, !0);
-				B(() => y(r, t)), T(e, n);
-			}), W(t), T(e, t);
+		var S = X(b, 2), C = (e) => {
+			var t = qt(), n = H(t), r = J(n, !0), i = X(n, 2), a = G(i), o = X(a, 2);
+			$(i), Z(() => v(r, F(l).title)), z("click", a, () => K(s, "iphone")), z("click", o, () => K(s, "android")), R(e, t);
+		}, w = (e) => {
+			var t = Yt();
+			E(t, 20, () => F(l).steps, (e) => e, (e, t) => {
+				var n = Jt(), r = J(n, !0);
+				Z(() => v(r, t)), R(e, n);
+			}), $(t), R(e, t);
 		};
-		N(E, (e) => {
-			C(c) ? e(O, -1) : e(D);
+		a(S, (e) => {
+			F(c) ? e(w, -1) : e(C);
 		});
-		var k = Z(E, 2), A = (e) => {
-			var t = Ut(), n = P(t, !0), r = Z(n), i = U(r, !0), a = Z(r, 1, !0);
-			W(t), B(() => {
-				y(n, C(f).before), y(i, C(f).code), y(a, C(f).after);
-			}), T(e, t);
+		var T = X(S, 2), D = (e) => {
+			var t = Xt(), n = G(t, !0), r = X(n), i = J(r, !0), a = X(r, 1, !0);
+			$(t), Z(() => {
+				v(n, F(d).before), v(i, F(d).code), v(a, F(d).after);
+			}), R(e, t);
 		};
-		N(k, (e) => {
-			C(f) && e(A);
-		}), B(() => {
-			a = l(i, 1, "status svelte-gy3e4s", null, a, { ok: C(d).state === "connected" }), y(o, C(d).text);
-		}), T(e, n);
-	}, a = G(r, "person", 3, null), o = G(r, "collapsed", 3, !1), s = K(null), c = J(() => r.info.phone ?? C(s)), u = J(() => ft(C(c), !!r.info.token)), d = J(() => ye(r.info, r.now, a())), f = J(() => n(r.info.opengym)), p = K(void 0), m = K(void 0);
-	async function g(e, t) {
+		a(T, (e) => {
+			F(d) && e(D);
+		}), Z(() => {
+			i = A(r, 1, "status svelte-gy3e4s", null, i, { ok: F(u).state === "connected" }), v(o, F(u).text);
+		}), R(e, n);
+	}, i = V(t, "person", 3, null), o = V(t, "collapsed", 3, !1), s = Q(null), c = W(() => t.info.phone ?? F(s)), l = W(() => ht(F(c), !!t.info.token)), u = W(() => ye(t.info, t.now, i())), d = W(() => n(t.info.opengym)), f = Q(void 0), p = Q(void 0);
+	async function m(e, t) {
 		e.focus(), e.setSelectionRange(0, e.value.length);
 		let n = !1;
 		try {
@@ -182,26 +194,26 @@ function qt(e, r) {
 				n = document.execCommand("copy");
 			} catch {}
 		}
-		Tt(n ? "Copied" : `Select and copy the ${t}`);
+		jt(n ? "Copied" : `Select and copy the ${t}`);
 	}
-	var _ = I(), v = t(_), b = (e) => {
-		var t = Gt(), n = P(t), r = Z(P(n)), a = U(r, !0);
-		W(n);
-		var o = Z(n, 2), s = P(o);
-		i(s), W(o), W(t), B(() => y(a, C(d).state === "connected" ? "Connected" : "Waiting")), T(e, t);
-	}, x = (e) => {
-		var t = Kt(), n = P(t), r = Z(P(n));
-		i(r), W(n), W(t), T(e, t);
+	var h = ue(), g = H(h), _ = (e) => {
+		var t = Qt(), n = G(t), i = X(G(n)), a = J(i, !0);
+		$(n);
+		var o = X(n, 2), s = G(o);
+		r(s), $(o), $(t), Z(() => v(a, F(u).state === "connected" ? "Connected" : "Waiting")), R(e, t);
+	}, y = (e) => {
+		var t = $t(), n = G(t), i = X(G(n));
+		r(i), $(n), $(t), R(e, t);
 	};
-	N(v, (e) => {
-		o() ? e(b) : e(x, -1);
-	}), T(e, _), X();
+	a(g, (e) => {
+		o() ? e(_) : e(y, -1);
+	}), R(e, h), Y();
 }
-R(["click"]);
+B(["click"]);
 // src/lib/ui/Badges.svelte
-var Jt = $("<li class=\"new svelte-m8wnum\"><span class=\"medal svelte-m8wnum\" aria-hidden=\"true\"> </span> <span class=\"t svelte-m8wnum\"> </span> <span class=\"s svelte-m8wnum\"> </span></li>"), Yt = $("<ul class=\"svelte-m8wnum\"></ul>"), Xt = $("<li class=\"locked svelte-m8wnum\"><span class=\"medal svelte-m8wnum\" aria-hidden=\"true\"> </span> <span class=\"t svelte-m8wnum\"> </span> <span class=\"s svelte-m8wnum\"> </span> <span class=\"prog svelte-m8wnum\" aria-hidden=\"true\"><i class=\"svelte-m8wnum\"></i></span></li>"), Zt = $("<p class=\"caption svelte-m8wnum\">No badges yet.</p>"), Qt = $("<div class=\"card badges svelte-m8wnum\"><!> <!> <!></div>");
-function $t(e, t) {
-	H(t, !0);
+var tn = g("<li class=\"new svelte-m8wnum\"><span class=\"medal svelte-m8wnum\" aria-hidden=\"true\"> </span> <span class=\"t svelte-m8wnum\"> </span> <span class=\"s svelte-m8wnum\"> </span></li>"), nn = g("<ul class=\"svelte-m8wnum\"></ul>"), rn = g("<li class=\"locked svelte-m8wnum\"><span class=\"medal svelte-m8wnum\" aria-hidden=\"true\"> </span> <span class=\"t svelte-m8wnum\"> </span> <span class=\"s svelte-m8wnum\"> </span> <span class=\"prog svelte-m8wnum\" aria-hidden=\"true\"><i class=\"svelte-m8wnum\"></i></span></li>"), an = g("<p class=\"caption svelte-m8wnum\">No badges yet.</p>"), on = g("<div class=\"card badges svelte-m8wnum\"><!> <!> <!></div>");
+function sn(e, t) {
+	q(t, !0);
 	let n = {
 		run: "🏃",
 		"run-fast": "🏃",
@@ -223,252 +235,418 @@ function $t(e, t) {
 		yoga: "🧘",
 		"shoe-print": "👟"
 	}, r = (e) => n[String(e.icon).replace(/^mdi:/, "")] ?? "🏅", i = (e) => e.toLocaleString(void 0, { maximumFractionDigits: 1 });
-	var a = Qt(), o = P(a), s = (e) => {
-		var n = Yt();
-		q(n, 21, () => t.badges.recent, (e) => e.id, (e, t) => {
-			var n = Jt(), i = P(n), a = U(i, !0), o = Z(i, 2), s = U(o, !0), c = Z(o, 2), l = U(c, !0);
-			W(n), B((e, n) => {
-				y(a, e), y(s, C(t).title), y(l, n);
-			}, [() => r(C(t)), () => $e(C(t).unlocked_at)]), T(e, n);
-		}), W(n), T(e, n);
+	var o = on(), s = G(o), c = (e) => {
+		var n = nn();
+		E(n, 21, () => t.badges.recent, (e) => e.id, (e, t) => {
+			var n = tn(), i = G(n), a = J(i, !0), o = X(i, 2), s = J(o, !0), c = X(o, 2), l = J(c, !0);
+			$(n), Z((e, n) => {
+				v(a, e), v(s, F(t).title), v(l, n);
+			}, [() => r(F(t)), () => Ce(F(t).unlocked_at)]), R(e, n);
+		}), $(n), R(e, n);
 	};
-	N(o, (e) => {
-		t.badges.recent.length && e(s);
+	a(s, (e) => {
+		t.badges.recent.length && e(c);
 	});
-	var c = Z(o, 2), l = (e) => {
-		var n = Yt();
-		q(n, 21, () => t.badges.next, (e) => e.id, (e, t) => {
-			var n = Xt(), a = P(n), o = U(a, !0), s = Z(a, 2), c = U(s, !0), l = Z(s, 2), u = U(l), f = Z(l, 2), p = P(f);
-			let m;
-			W(f), W(n), B((e, n, r, i) => {
-				y(o, e), y(c, C(t).title), y(u, `${n ?? ""} of ${r ?? ""}`), m = d(p, "", m, { width: i });
+	var l = X(s, 2), u = (e) => {
+		var n = nn();
+		E(n, 21, () => t.badges.next, (e) => e.id, (e, t) => {
+			var n = rn(), a = G(n), o = J(a, !0), s = X(a, 2), c = J(s, !0), l = X(s, 2), u = J(l), d = X(l, 2), f = G(d);
+			let p;
+			$(d), $(n), Z((e, n, r, i) => {
+				v(o, e), v(c, F(t).title), v(u, `${n ?? ""} of ${r ?? ""}`), p = O(f, "", p, { width: i });
 			}, [
-				() => r(C(t)),
-				() => i(C(t).current),
-				() => i(C(t).target),
-				() => `${Math.min(1, C(t).current / C(t).target) * 100}%`
-			]), T(e, n);
-		}), W(n), T(e, n);
+				() => r(F(t)),
+				() => i(F(t).current),
+				() => i(F(t).target),
+				() => `${Math.min(1, F(t).current / F(t).target) * 100}%`
+			]), R(e, n);
+		}), $(n), R(e, n);
 	};
-	N(c, (e) => {
-		t.badges.next.length && e(l);
+	a(l, (e) => {
+		t.badges.next.length && e(u);
 	});
-	var u = Z(c, 2), f = (e) => {
-		var t = Zt();
-		T(e, t);
+	var d = X(l, 2), f = (e) => {
+		var t = an();
+		R(e, t);
 	};
-	N(u, (e) => {
+	a(d, (e) => {
 		!t.badges.recent.length && !t.badges.next.length && e(f);
-	}), W(a), T(e, a), X();
+	}), $(o), R(e, o), Y();
 }
 // src/lib/ui/FeedRow.svelte
-var en = $("<span class=\"mini svelte-69s4be\"> </span>"), tn = $("<span> </span>"), nn = $("<span class=\"mini svelte-69s4be\">Together</span>"), rn = $("<span role=\"img\" aria-label=\"Holds a record\">🏆</span>"), an = $("<span class=\"spin svelte-69s4be\" role=\"img\" aria-label=\"Saving\"></span>"), on = $("<span aria-hidden=\"true\"> </span> <span class=\"main svelte-69s4be\"><span class=\"t1 svelte-69s4be\"> <!> <!> <!> <!></span> <span class=\"t2 svelte-69s4be\"> </span></span> <span class=\"right svelte-69s4be\"><!> </span>", 1), sn = $("<button type=\"button\" class=\"head svelte-69s4be\"><!></button>"), cn = $("<div class=\"head svelte-69s4be\"><!></div>"), ln = $("<li><!></li>");
-function un(e, n) {
-	H(n, !0);
-	let r = (e) => {
-		var r = on(), s = t(r), c = U(s, !0), u = Z(s, 2), d = P(u), f = P(d), p = Z(f), m = (e) => {
-			var t = en(), n = U(t, !0);
-			B(() => y(n, C(o).plan)), T(e, t);
+var cn = g("<span class=\"mini svelte-69s4be\"> </span>"), ln = g("<span> </span>"), un = g("<span class=\"mini svelte-69s4be\">Together</span>"), dn = g("<span role=\"img\" aria-label=\"Holds a record\">🏆</span>"), fn = g("<span class=\"spin svelte-69s4be\" role=\"img\" aria-label=\"Saving\"></span>"), pn = g("<span aria-hidden=\"true\"> </span> <span class=\"main svelte-69s4be\"><span class=\"t1 svelte-69s4be\"> <!> <!> <!> <!></span> <span class=\"t2 svelte-69s4be\"> </span></span> <span class=\"right svelte-69s4be\"><!> </span>", 1), mn = g("<button type=\"button\" class=\"head svelte-69s4be\"><!></button>"), hn = g("<div class=\"head svelte-69s4be\"><!></div>"), gn = g("<li><!></li>");
+function _n(e, t) {
+	q(t, !0);
+	let n = (e) => {
+		var n = pn(), s = H(n), c = J(s, !0), l = X(s, 2), u = G(l), d = G(u), f = X(d), p = (e) => {
+			var t = cn(), n = J(t, !0);
+			Z(() => v(n, F(o).plan)), R(e, t);
 		};
-		N(p, (e) => {
-			C(o).plan && e(m);
+		a(f, (e) => {
+			F(o).plan && e(p);
 		});
-		var h = Z(p, 2), g = (e) => {
-			var t = tn();
+		var m = X(f, 2), h = (e) => {
+			var t = ln();
 			let n;
-			var r = U(t, !0);
-			B(() => {
-				n = l(t, 1, "mini svelte-69s4be", null, n, { warn: C(o).chip.tone === "warn" }), y(r, C(o).chip.text);
-			}), T(e, t);
+			var r = J(t, !0);
+			Z(() => {
+				n = A(t, 1, "mini svelte-69s4be", null, n, { warn: F(o).chip.tone === "warn" }), v(r, F(o).chip.text);
+			}), R(e, t);
 		};
-		N(h, (e) => {
-			C(o).chip && e(g);
+		a(m, (e) => {
+			F(o).chip && e(h);
 		});
-		var _ = Z(h, 2), v = (e) => {
-			var t = nn();
-			T(e, t);
+		var g = X(m, 2), _ = (e) => {
+			var t = un();
+			R(e, t);
 		};
-		N(_, (e) => {
-			n.item.joint && e(v);
+		a(g, (e) => {
+			t.item.joint && e(_);
 		});
-		var b = Z(_, 2), x = (e) => {
-			var t = rn();
-			T(e, t);
+		var y = X(g, 2), b = (e) => {
+			var t = dn();
+			R(e, t);
 		};
-		N(b, (e) => {
-			n.record && e(x);
-		}), W(d);
-		var S = Z(d, 2), w = U(S);
-		W(u);
-		var E = Z(u, 2), D = P(E), O = (e) => {
-			var t = an();
-			T(e, t);
+		a(y, (e) => {
+			t.record && e(b);
+		}), $(u);
+		var x = X(u, 2), S = J(x);
+		$(l);
+		var C = X(l, 2), w = G(C), T = (e) => {
+			var t = fn();
+			R(e, t);
 		};
-		N(D, (e) => {
-			C(a) && e(O);
+		a(w, (e) => {
+			F(i) && e(T);
 		});
-		var k = Z(D);
-		W(E), B(() => {
-			l(s, 1, `ic ${n.item.kind ?? ""}`, "svelte-69s4be"), y(c, i[n.item.kind] ?? "💪"), y(f, `${C(o).title ?? ""} `), y(w, `${C(o).when ?? ""} · ${C(o).duration ?? ""}`), y(k, ` ${(C(o).removable === "restore" ? "Removed" : C(o).label ?? (C(o).xp && `${C(o).xp} XP`)) ?? ""}`);
-		}), T(e, r);
-	}, i = {
+		var E = X(w);
+		$(C), Z(() => {
+			A(s, 1, `ic ${t.item.kind ?? ""}`, "svelte-69s4be"), v(c, r[t.item.kind] ?? "💪"), v(d, `${F(o).title ?? ""} `), v(S, `${F(o).when ?? ""} · ${F(o).duration ?? ""}`), v(E, ` ${(F(o).removable === "restore" ? "Removed" : F(o).label ?? (F(o).xp && `${F(o).xp} XP`)) ?? ""}`);
+		}), R(e, n);
+	}, r = {
 		run: "🏃",
 		walk: "🚶",
 		gym: "🏋️",
 		home: "🧘",
 		active_day: "👟"
-	}, a = J(() => _t[`${n.person}/${n.item.key}`]), o = J(() => ut(C(a) && C(a).want !== null ? {
-		...n.item,
-		excluded: C(a).want
-	} : n.item)), s = J(() => C(a)?.want === null), c = J(() => n.item.kind !== "active_day");
-	var u = ln();
-	let d;
-	var f = P(u), p = (e) => {
-		var t = sn(), i = P(t);
-		r(i), W(t), z("click", t, () => n.onopen(n.item)), T(e, t);
-	}, m = (e) => {
-		var t = cn(), n = P(t);
-		r(n), W(t), T(e, t);
+	}, i = W(() => Ct[`${t.person}/${t.item.key}`]), o = W(() => ft(F(i) && F(i).want !== null ? {
+		...t.item,
+		excluded: F(i).want
+	} : t.item)), s = W(() => F(i)?.want === null), c = W(() => t.item.kind !== "active_day");
+	var l = gn();
+	let u;
+	var d = G(l), f = (e) => {
+		var r = mn(), i = G(r);
+		n(i), $(r), z("click", r, () => t.onopen(t.item)), R(e, r);
+	}, p = (e) => {
+		var t = hn(), r = G(t);
+		n(r), $(t), R(e, t);
 	};
-	N(f, (e) => {
-		C(c) ? e(p) : e(m, -1);
-	}), W(u), B(() => d = l(u, 1, "svelte-69s4be", null, d, {
-		dim: C(o).removable === "restore" || C(s),
-		grey: !!C(o).label
-	})), T(e, u), X();
+	a(d, (e) => {
+		F(c) ? e(f) : e(p, -1);
+	}), $(l), Z(() => u = A(l, 1, "svelte-69s4be", null, u, {
+		dim: F(o).removable === "restore" || F(s),
+		grey: !!F(o).label
+	})), R(e, l), Y();
 }
-R(["click"]);
+B(["click"]);
 // src/lib/ui/Feed.svelte
-var dn = $("<ul class=\"card svelte-n1344i\"></ul>"), fn = $("<p class=\"caption empty svelte-n1344i\">No workouts in the last 90 days.</p>"), pn = $("<button type=\"button\" class=\"btn older svelte-n1344i\">Load older</button>"), mn = $("<!> <!>", 1);
-function hn(e, n) {
-	H(n, !0);
-	let r = K(We([])), i = K(!0), a = K(!1), o = null, s = J(() => w(n.items, ht(C(r), n.person, vt)));
+var vn = g("<ul class=\"card svelte-n1344i\"></ul>"), yn = g("<p class=\"caption empty svelte-n1344i\">No workouts in the last 90 days.</p>"), bn = g("<button type=\"button\" class=\"btn older svelte-n1344i\">Load older</button>"), xn = g("<!> <!>", 1);
+function Sn(e, t) {
+	q(t, !0);
+	let n = Q(Se([])), r = Q(!0), i = Q(!1), o = null, s = W(() => _(t.items, le(F(n), t.person, wt)));
 	async function c() {
-		Y(a, !0);
-		let e = o ?? C(s).at(-1)?.start.slice(0, 10) ?? F(f(), 88), t = await Mt(n.person, e);
-		Y(a, !1), t && (Y(r, w(C(r), t.items), !0), o = F(e, 90), Y(i, t.more, !0));
+		K(i, !0);
+		let e = o ?? F(s).at(-1)?.start.slice(0, 10) ?? oe(y(), 88), a = await Rt(t.person, e);
+		K(i, !1), a && (K(n, _(F(n), a.items), !0), o = oe(e, 90), K(r, a.more, !0));
 	}
-	var l = mn(), u = t(l), d = (e) => {
-		var t = dn();
-		q(t, 21, () => C(s), (e) => e.key, (e, t) => {
+	var l = xn(), u = H(l), d = (e) => {
+		var n = vn();
+		E(n, 21, () => F(s), (e) => e.key, (e, n) => {
 			{
-				let r = J(() => n.records?.has(C(t).key));
-				un(e, {
+				let r = W(() => t.records?.has(F(n).key));
+				_n(e, {
 					get person() {
-						return n.person;
+						return t.person;
 					},
 					get item() {
-						return C(t);
+						return F(n);
 					},
 					get record() {
-						return C(r);
+						return F(r);
 					},
 					get onopen() {
-						return n.onopen;
+						return t.onopen;
 					}
 				});
 			}
-		}), W(t), T(e, t);
-	}, p = (e) => {
-		var t = fn();
-		T(e, t);
+		}), $(n), R(e, n);
+	}, f = (e) => {
+		var t = yn();
+		R(e, t);
 	};
-	N(u, (e) => {
-		C(s).length ? e(d) : e(p, -1);
+	a(u, (e) => {
+		F(s).length ? e(d) : e(f, -1);
 	});
-	var m = Z(u, 2), h = (e) => {
-		var t = pn();
-		B(() => t.disabled = C(a)), z("click", t, c), T(e, t);
+	var p = X(u, 2), m = (e) => {
+		var t = bn();
+		Z(() => t.disabled = F(i)), z("click", t, c), R(e, t);
 	};
-	N(m, (e) => {
-		C(i) && e(h);
-	}), T(e, l), X();
+	a(p, (e) => {
+		F(r) && e(m);
+	}), R(e, l), Y();
 }
-R(["click"]);
+B(["click"]);
+// src/lib/gesture.js
+var Cn = (e, t = .998) => e / 1e3 * t / (1 - t), wn = (e, t, n) => e + Cn(t) > n / 2;
+function Tn(e) {
+	let t = e[0], n = e[e.length - 1];
+	return t && n && n.t > t.t ? (n.x - t.x) / (n.t - t.t) * 1e3 : 0;
+}
+var En = (e, t, n = .55) => e * t * n / (t + n * Math.abs(e)), Dn = g("<h2 class=\"svelte-9pi54v\"> </h2> <button type=\"button\" class=\"close press svelte-9pi54v\" aria-label=\"Close\">✕</button>", 1), On = g("<div class=\"grab drag svelte-9pi54v\"><!></div>"), kn = g("<div class=\"grab svelte-9pi54v\"><!></div>"), An = g("<dialog><!> <div class=\"body svelte-9pi54v\"><!></div></dialog>");
+function jn(e, t) {
+	let n = tt();
+	q(t, !0);
+	let r = (e) => {
+		var r = Dn(), i = H(r), a = J(i, !0), o = X(i, 2);
+		Z(() => {
+			f(i, "id", `${n}-t`), v(a, t.title);
+		}), z("click", o, () => c.close()), R(e, r);
+	}, i = V(t, "drag", 3, !1), o = V(t, "wide", 3, !1), s = V(t, "onclose", 3, null), c, l, u = Q(0), d = null, p = Q(!1), m = !1, h = !1;
+	function g() {
+		return c.open ? null : (m = document.documentElement.style.overflow !== "hidden", m && (document.documentElement.style.overflow = "hidden"), c.showModal(), l);
+	}
+	function _() {
+		c.close();
+	}
+	function y() {
+		m && (document.documentElement.style.overflow = ""), m = !1, K(u, 0), s()?.();
+	}
+	function x(e) {
+		e.button > 0 || e.target.closest("button") || (e.currentTarget.setPointerCapture(e.pointerId), d = {
+			start: e.clientY,
+			samples: [{
+				t: e.timeStamp,
+				x: e.clientY
+			}]
+		}, K(p, !0));
+	}
+	function S(e) {
+		d && (K(u, Math.max(0, e.clientY - d.start), !0), d.samples.push({
+			t: e.timeStamp,
+			x: e.clientY
+		}), d.samples.length > 8 && d.samples.shift());
+	}
+	function C(e) {
+		if (!d) return;
+		let t = e.type === "pointercancel" ? [] : [{
+			t: e.timeStamp,
+			x: e.clientY
+		}], n = Tn([...d.samples, ...t].filter((t) => e.timeStamp - t.t <= 100));
+		d = null, K(p, !1), wn(F(u), n, c.offsetHeight) ? c.close() : K(u, 0);
+	}
+	var w = {
+		show: g,
+		close: _
+	}, T = An();
+	let E, D;
+	var k = G(T), j = (e) => {
+		var t = On(), n = G(t);
+		r(n), $(t), z("pointerdown", t, x), z("pointermove", t, S), z("pointerup", t, C), me("pointercancel", t, C), R(e, t);
+	}, M = (e) => {
+		var t = kn(), n = G(t);
+		r(n), $(t), R(e, t);
+	};
+	a(k, (e) => {
+		i() ? e(j) : e(M, -1);
+	});
+	var N = X(k, 2), P = G(N);
+	return b(P, () => t.children), $(N), U(N, (e) => l = e, () => l), $(T), U(T, (e) => c = e, () => c), Z(() => {
+		f(T, "aria-labelledby", `${n}-t`), E = A(T, 1, "svelte-9pi54v", null, E, {
+			wide: o(),
+			dragging: F(p)
+		}), D = O(T, "", D, { transform: F(u) ? `translateY(${F(u)}px)` : null });
+	}), z("pointerdown", T, (e) => h = e.target === c), z("click", T, (e) => e.target === c && h && c.close()), me("close", T, y), z("keydown", T, (e) => e.key === "Escape" && e.stopPropagation()), R(e, T), Y(w);
+}
+B([
+	"click",
+	"pointerdown",
+	"keydown",
+	"pointermove",
+	"pointerup"
+]);
+// src/lib/ui/LogDialog.svelte
+var Mn = g("<label><input class=\"sr svelte-1k8w8gg\" type=\"radio\"/> </label>"), Nn = g("<label class=\"col svelte-1k8w8gg\"> <input class=\"field svelte-1k8w8gg\" type=\"number\" inputmode=\"decimal\" min=\"0.1\" max=\"1000\" step=\"0.01\"/></label>"), Pn = g("<label class=\"line toggle svelte-1k8w8gg\"> <input type=\"checkbox\" class=\"svelte-1k8w8gg\"/></label>"), Fn = g("<p class=\"error svelte-1k8w8gg\" role=\"alert\"> </p>"), In = g("<form class=\"svelte-1k8w8gg\"><div class=\"seg svelte-1k8w8gg\" role=\"radiogroup\" aria-label=\"Kind\"></div> <div class=\"row svelte-1k8w8gg\"><label class=\"col svelte-1k8w8gg\">When <input class=\"field svelte-1k8w8gg\" type=\"date\" required=\"\"/></label> <label class=\"col svelte-1k8w8gg\">Start time <input class=\"field svelte-1k8w8gg\" type=\"time\" required=\"\"/></label></div> <div class=\"row svelte-1k8w8gg\"><label class=\"col svelte-1k8w8gg\">Minutes <input class=\"field svelte-1k8w8gg\" type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"600\" step=\"1\"/></label> <!></div> <label class=\"line toggle svelte-1k8w8gg\">Indoors <input type=\"checkbox\" class=\"svelte-1k8w8gg\"/></label> <!> <!> <button type=\"submit\" class=\"btn primary\">Log it</button></form>");
+function Ln(e, t) {
+	let n = tt();
+	q(t, !0);
+	let r = [
+		["run", "Run"],
+		["walk", "Walk"],
+		["gym", "Gym"],
+		["home", "Home"]
+	], i = W(() => bt(t.plan)), o = W(() => te(t.plan)), s, c = Q("run"), l = Q(""), d = Q(""), p = Q(null), m = Q(null), h = Q(!1), g = Q(!0), _ = W(() => F(c) === "run" && !!F(i) && F(g) && F(o) != null), b = Q(""), x = Q(null), S = Q(!1);
+	function C() {
+		let e = /* @__PURE__ */ new Date();
+		K(b, K(l, y(e), !0), !0), K(d, e.toTimeString().slice(0, 5), !0), K(c, "run"), K(p, K(m, null), !0), K(h, !1), K(g, !0), K(x, null), s.show();
+	}
+	function w(e) {
+		K(c, e, !0), K(h, e === "gym" || e === "home", !0);
+	}
+	async function O(e) {
+		e.preventDefault(), K(S, !0);
+		let n = F(c) === "run" && F(i) ? F(g) : null, r = await Ht(T(t.person, {
+			kind: F(c),
+			date: F(l),
+			time: F(d),
+			minutes: F(p),
+			km: F(m),
+			indoor: F(h),
+			plan: n
+		}), n ? F(i) : null);
+		K(S, !1), r.error ? K(x, r.error, !0) : s.close();
+	}
+	var k = { open: C };
+	return U(jn(e, {
+		title: "Log a workout",
+		children: (e, t) => {
+			var s = In(), y = G(s);
+			E(y, 21, () => r, ([e, t]) => e, (e, t) => {
+				var r = W(() => be(F(t), 2));
+				let i = () => F(r)[0], a = () => F(r)[1];
+				var o = Mn();
+				let s;
+				var l = G(o);
+				L(l);
+				var d = X(l, 1, !0);
+				$(o), Z(() => {
+					s = A(o, 1, "svelte-1k8w8gg", null, s, { on: F(c) === i() }), f(l, "name", `${n}-kind`), M(l, i()), u(l, F(c) === i()), v(d, a());
+				}), z("change", l, () => w(i())), R(e, o);
+			}), $(y);
+			var C = X(y, 2), T = G(C), k = X(G(T));
+			L(k), $(T);
+			var j = X(T, 2), N = X(G(j));
+			L(N), $(j), $(C);
+			var P = X(C, 2), ee = G(P), te = X(G(ee));
+			L(te), $(ee);
+			var ne = X(ee, 2), re = (e) => {
+				var t = Nn(), n = G(t), r = X(n);
+				L(r), $(t), Z((e) => {
+					v(n, `Km${e ?? ""} `), f(r, "placeholder", F(_) ? "" : "optional"), r.required = F(_);
+				}, [() => F(_) ? ` (planned ${D(F(o))})` : ""]), mt(r, () => F(m), (e) => K(m, e)), R(e, t);
+			};
+			a(ne, (e) => {
+				(F(c) === "run" || F(c) === "walk") && e(re);
+			}), $(P);
+			var ie = X(P, 2), ae = X(G(ie));
+			L(ae), $(ie);
+			var oe = X(ie, 2), se = (e) => {
+				var t = Pn(), n = G(t), r = X(n);
+				L(r), $(t), Z(() => v(n, `Counts for ${F(i) ?? ""} `)), I(r, () => F(g), (e) => K(g, e)), R(e, t);
+			};
+			a(oe, (e) => {
+				F(c) === "run" && F(i) && e(se);
+			});
+			var ce = X(oe, 2), le = (e) => {
+				var t = Fn(), n = J(t, !0);
+				Z(() => v(n, F(x))), R(e, t);
+			};
+			a(ce, (e) => {
+				F(x) && e(le);
+			});
+			var ue = X(ce, 2);
+			$(s), Z(() => {
+				f(k, "max", F(b)), ue.disabled = F(S) || !F(p) || !F(l) || !F(d) || F(_) && !(F(m) > 0);
+			}), me("submit", s, O), mt(k, () => F(l), (e) => K(l, e)), mt(N, () => F(d), (e) => K(d, e)), mt(te, () => F(p), (e) => K(p, e)), I(ae, () => F(h), (e) => K(h, e)), R(e, s);
+		},
+		$$slots: { default: !0 }
+	}), (e) => s = e, () => s), Y(k);
+}
+B(["change"]);
 // src/lib/ui/PlanBar.svelte
-var gn = $("<p class=\"caption name svelte-1y5m0aq\"> <!></p>"), _n = $("<span> </span>"), vn = $("<i class=\"svelte-1y5m0aq\"></i>"), yn = $("<div class=\"segs svelte-1y5m0aq\" role=\"img\"></div> <div class=\"legend caption svelte-1y5m0aq\"><span><i class=\"dot svelte-1y5m0aq\"></i> run · <i class=\"dot svelte-1y5m0aq\"></i> walk</span> <span> </span></div>", 1), bn = $("<span class=\"review svelte-1y5m0aq\"> </span>"), xn = $("<p class=\"caption prog svelte-1y5m0aq\"> <!></p>"), Sn = $("<button type=\"button\" class=\"btn change press svelte-1y5m0aq\">Change plan</button>"), Cn = $("<div class=\"card plan svelte-1y5m0aq\"><!> <div class=\"top svelte-1y5m0aq\"><span class=\"big\"> </span> <!></div> <!> <!> <!></div>");
-function wn(e, n) {
-	H(n, !0);
-	let r = G(n, "canEdit", 3, !1), i = J(() => n.plan.week != null), a = J(() => n.plan.target?.type === "distance" ? [] : g(n.plan)), o = J(() => ie(n.plan)), s = J(() => m(n.plan));
-	var c = Cn(), u = P(c), f = (e) => {
-		var t = gn(), r = P(t, !0), i = Z(r), a = (e) => {
-			var t = _();
-			B(() => y(t, `· Round ${n.plan.round ?? ""}`)), T(e, t);
+var Rn = g("<p class=\"caption name svelte-1y5m0aq\"> <!></p>"), zn = g("<span> </span>"), Bn = g("<i class=\"svelte-1y5m0aq\"></i>"), Vn = g("<div class=\"segs svelte-1y5m0aq\" role=\"img\"></div> <div class=\"legend caption svelte-1y5m0aq\"><span><i class=\"dot svelte-1y5m0aq\"></i> run · <i class=\"dot svelte-1y5m0aq\"></i> walk</span> <span> </span></div>", 1), Hn = g("<span class=\"review svelte-1y5m0aq\"> </span>"), Un = g("<p class=\"caption prog svelte-1y5m0aq\"> <!></p>"), Wn = g("<button type=\"button\" class=\"btn change press svelte-1y5m0aq\">Change plan</button>"), Gn = g("<div class=\"card plan svelte-1y5m0aq\"><!> <div class=\"top svelte-1y5m0aq\"><span class=\"big\"> </span> <!></div> <!> <!> <!></div>");
+function Kn(e, t) {
+	q(t, !0);
+	let n = V(t, "canEdit", 3, !1), r = W(() => t.plan.week != null), i = W(() => t.plan.target?.type === "distance" ? [] : et(t.plan)), o = W(() => x(t.plan)), s = W(() => de(t.plan));
+	var c = Gn(), l = G(c), u = (e) => {
+		var n = Rn(), r = G(n, !0), i = X(r), o = (e) => {
+			var n = S();
+			Z(() => v(n, `· Round ${t.plan.round ?? ""}`)), R(e, n);
 		};
-		N(i, (e) => {
-			n.plan.loop && e(a);
-		}), W(t), B(() => y(r, n.plan.name)), T(e, t);
+		a(i, (e) => {
+			t.plan.loop && e(o);
+		}), $(n), Z(() => v(r, t.plan.name)), R(e, n);
 	};
-	N(u, (e) => {
-		n.plan.name && e(f);
+	a(l, (e) => {
+		t.plan.name && e(u);
 	});
-	var p = Z(u, 2), h = P(p), v = U(h, !0), b = Z(h, 2), x = (e) => {
-		var t = _n();
+	var d = X(l, 2), p = G(d), m = J(p, !0), h = X(p, 2), g = (e) => {
+		var n = zn();
 		let r;
-		var i = U(t, !0);
-		B(() => {
-			r = l(t, 1, "tag svelte-1y5m0aq", null, r, { due: n.plan.due_today }), y(i, n.plan.due_today ? "Due today" : "Rest day");
-		}), T(e, t);
+		var i = J(n, !0);
+		Z(() => {
+			r = A(n, 1, "tag svelte-1y5m0aq", null, r, { due: t.plan.due_today }), v(i, t.plan.due_today ? "Due today" : "Rest day");
+		}), R(e, n);
 	};
-	N(b, (e) => {
-		C(i) && e(x);
-	}), W(p);
-	var S = Z(p, 2), w = (e) => {
-		var n = yn(), r = t(n);
-		q(r, 21, () => C(a), D, (e, t) => {
-			var n = vn();
+	a(h, (e) => {
+		F(r) && e(g);
+	}), $(d);
+	var _ = X(d, 2), y = (e) => {
+		var t = Vn(), n = H(t);
+		E(n, 21, () => F(i), ne, (e, t) => {
+			var n = Bn();
 			let r;
-			B(() => r = d(n, "", r, {
-				"flex-grow": C(t).frac,
-				background: `var(--${C(t).kind === "run" ? "run" : "fill"})`
-			})), T(e, n);
-		}), W(r);
-		var i = Z(r, 2), s = P(i), c = P(s);
-		d(c, "", {}, { background: "var(--run)" });
-		var l = Z(c, 2);
-		d(l, "", {}, { background: "var(--fill)" }), Ce(), W(s);
-		var u = Z(s, 2), f = U(u);
-		W(i), B(() => {
-			Q(r, "aria-label", `Run and walk intervals, ${C(o) ?? ""} minutes in total`), y(f, `${C(o) ?? ""} min`);
-		}), T(e, n);
+			Z(() => r = O(n, "", r, {
+				"flex-grow": F(t).frac,
+				background: `var(--${F(t).kind === "run" ? "run" : "fill"})`
+			})), R(e, n);
+		}), $(n);
+		var r = X(n, 2), a = G(r), s = G(a);
+		O(s, "", {}, { background: "var(--run)" });
+		var c = X(s, 2);
+		O(c, "", {}, { background: "var(--fill)" }), ge(), $(a);
+		var l = X(a, 2), u = J(l);
+		$(r), Z(() => {
+			f(n, "aria-label", `Run and walk intervals, ${F(o) ?? ""} minutes in total`), v(u, `${F(o) ?? ""} min`);
+		}), R(e, t);
 	};
-	N(S, (e) => {
-		C(a).length && e(w);
+	a(_, (e) => {
+		F(i).length && e(y);
 	});
-	var E = Z(S, 2), O = (e) => {
-		var t = xn(), r = P(t, !0), i = Z(r), a = (e) => {
-			var t = bn(), r = U(t);
-			B(() => y(r, `${C(s) ? " · " : ""}${n.plan.review_pending ?? ""} ${n.plan.review_pending === 1 ? "run" : "runs"} to review`)), T(e, t);
+	var b = X(_, 2), C = (e) => {
+		var n = Un(), r = G(n, !0), i = X(r), o = (e) => {
+			var n = Hn(), r = J(n);
+			Z(() => v(r, `${F(s) ? " · " : ""}${t.plan.review_pending ?? ""} ${t.plan.review_pending === 1 ? "run" : "runs"} to review`)), R(e, n);
 		};
-		N(i, (e) => {
-			n.plan.review_pending && e(a);
-		}), W(t), B(() => y(r, C(s))), T(e, t);
+		a(i, (e) => {
+			t.plan.review_pending && e(o);
+		}), $(n), Z(() => v(r, F(s))), R(e, n);
 	};
-	N(E, (e) => {
-		(C(s) || n.plan.review_pending) && e(O);
+	a(b, (e) => {
+		(F(s) || t.plan.review_pending) && e(C);
 	});
-	var k = Z(E, 2), A = (e) => {
-		var t = Sn();
-		z("click", t, function(...e) {
-			n.onchange?.apply(this, e);
-		}), T(e, t);
+	var w = X(b, 2), T = (e) => {
+		var n = Wn();
+		z("click", n, function(...e) {
+			t.onchange?.apply(this, e);
+		}), R(e, n);
 	};
-	N(k, (e) => {
-		r() && e(A);
-	}), W(c), B(() => y(v, n.plan.state)), T(e, c), X();
+	a(w, (e) => {
+		n() && e(T);
+	}), $(c), Z(() => v(m, t.plan.state)), R(e, c), Y();
 }
-R(["click"]);
+B(["click"]);
 // src/lib/ui/PlanSession.svelte
-var Tn = $("<label class=\"line svelte-dinfsf\"><span class=\"lbl svelte-dinfsf\"> </span> <input class=\"field num svelte-dinfsf\" type=\"number\" inputmode=\"decimal\" min=\"0\" max=\"180\" step=\"0.5\"/> min</label>"), En = $("<button type=\"button\" class=\"del press svelte-dinfsf\">×</button>"), Dn = $("<div class=\"line iv svelte-dinfsf\" role=\"group\"><select class=\"field svelte-dinfsf\"><option>Run</option><option>Walk</option></select> <input class=\"field num svelte-dinfsf\" type=\"number\" inputmode=\"numeric\" min=\"0\" max=\"180\"/> <span aria-hidden=\"true\">:</span> <input class=\"field num svelte-dinfsf\" type=\"number\" inputmode=\"numeric\" min=\"0\" max=\"59\"/> <button type=\"button\" class=\"del press svelte-dinfsf\">×</button></div>"), On = $("<div class=\"line svelte-dinfsf\" role=\"group\" aria-label=\"Times through the intervals\"><span class=\"lbl svelte-dinfsf\" aria-hidden=\"true\">Times</span> <button type=\"button\" class=\"pm press\" aria-label=\"Fewer times\">−</button> <output aria-live=\"polite\" class=\"svelte-dinfsf\"> </output> <button type=\"button\" class=\"pm press\" aria-label=\"More times\">+</button></div>"), kn = $("<!> <button type=\"button\" class=\"btn press svelte-dinfsf\">Add interval</button> <!>", 1), An = $("<label><input class=\"sr svelte-dinfsf\" type=\"radio\"/> </label>"), jn = $("<label class=\"line svelte-dinfsf\"><span class=\"lbl svelte-dinfsf\">Distance</span> <input class=\"field num svelte-dinfsf\" type=\"number\" inputmode=\"decimal\" min=\"0.1\" max=\"100\" step=\"0.1\"/> km</label>"), Mn = $("<i class=\"svelte-dinfsf\"></i>"), Nn = $("<div class=\"segs svelte-dinfsf\" role=\"img\" aria-label=\"Run and walk intervals\"></div>"), Pn = $("<fieldset class=\"session svelte-dinfsf\"><legend class=\"svelte-dinfsf\"> </legend> <!> <!> <!> <!> <div class=\"seg svelte-dinfsf\" role=\"radiogroup\" aria-label=\"Done when\"></div> <p class=\"caption svelte-dinfsf\"> </p> <!> <label class=\"line note svelte-dinfsf\"><span class=\"lbl svelte-dinfsf\">Note</span> <input class=\"field svelte-dinfsf\" type=\"text\" maxlength=\"80\" placeholder=\"Easy pace\"/></label> <div class=\"preview svelte-dinfsf\" aria-live=\"polite\"><!> <p class=\"caption svelte-dinfsf\"> <!></p></div></fieldset>");
-function Fn(e, n) {
-	let r = oe();
-	H(n, !0);
-	let i = [], a = (e, t = Ye, n = Ye) => {
-		var r = Tn(), i = P(r), a = U(i, !0), s = Z(i, 2);
-		V(s), Ce(), W(r), B(() => {
-			y(a, n()), ne(s, o()[t()] / 60);
-		}), z("change", s, (e) => o(o()[t()] = v(e.currentTarget.valueAsNumber * 60), !0)), T(e, r);
-	}, o = G(n, "session", 15), c = G(n, "ondelete", 3, null), u = [
+var qn = g("<label class=\"line svelte-dinfsf\"><span class=\"lbl svelte-dinfsf\"> </span> <input class=\"field num svelte-dinfsf\" type=\"number\" inputmode=\"decimal\" min=\"0\" max=\"180\" step=\"0.5\"/> min</label>"), Jn = g("<button type=\"button\" class=\"del press svelte-dinfsf\">×</button>"), Yn = g("<div class=\"line iv svelte-dinfsf\" role=\"group\"><select class=\"field svelte-dinfsf\"><option>Run</option><option>Walk</option></select> <input class=\"field num svelte-dinfsf\" type=\"number\" inputmode=\"numeric\" min=\"0\" max=\"180\"/> <span aria-hidden=\"true\">:</span> <input class=\"field num svelte-dinfsf\" type=\"number\" inputmode=\"numeric\" min=\"0\" max=\"59\"/> <button type=\"button\" class=\"del press svelte-dinfsf\">×</button></div>"), Xn = g("<div class=\"line svelte-dinfsf\" role=\"group\" aria-label=\"Times through the intervals\"><span class=\"lbl svelte-dinfsf\" aria-hidden=\"true\">Times</span> <button type=\"button\" class=\"pm press\" aria-label=\"Fewer times\">−</button> <output aria-live=\"polite\" class=\"svelte-dinfsf\"> </output> <button type=\"button\" class=\"pm press\" aria-label=\"More times\">+</button></div>"), Zn = g("<!> <button type=\"button\" class=\"btn press svelte-dinfsf\">Add interval</button> <!>", 1), Qn = g("<label><input class=\"sr svelte-dinfsf\" type=\"radio\"/> </label>"), $n = g("<label class=\"line svelte-dinfsf\"><span class=\"lbl svelte-dinfsf\">Distance</span> <input class=\"field num svelte-dinfsf\" type=\"number\" inputmode=\"decimal\" min=\"0.1\" max=\"100\" step=\"0.1\"/> km</label>"), er = g("<i class=\"svelte-dinfsf\"></i>"), tr = g("<div class=\"segs svelte-dinfsf\" role=\"img\" aria-label=\"Run and walk intervals\"></div>"), nr = g("<fieldset class=\"session svelte-dinfsf\"><legend class=\"svelte-dinfsf\"> </legend> <!> <!> <!> <!> <div class=\"seg svelte-dinfsf\" role=\"radiogroup\" aria-label=\"Done when\"></div> <p class=\"caption svelte-dinfsf\"> </p> <!> <label class=\"line note svelte-dinfsf\"><span class=\"lbl svelte-dinfsf\">Note</span> <input class=\"field svelte-dinfsf\" type=\"text\" maxlength=\"80\" placeholder=\"Easy pace\"/></label> <div class=\"preview svelte-dinfsf\" aria-live=\"polite\"><!> <p class=\"caption svelte-dinfsf\"> <!></p></div></fieldset>");
+function rr(e, t) {
+	let n = tt();
+	q(t, !0);
+	let i = [], o = (e, t = vt, n = vt) => {
+		var r = qn(), i = G(r), a = J(i, !0), o = X(i, 2);
+		L(o), ge(), $(r), Z(() => {
+			v(a, n()), M(o, s()[t()] / 60);
+		}), z("change", o, (e) => s(s()[t()] = h(e.currentTarget.valueAsNumber * 60), !0)), R(e, r);
+	}, s = V(t, "session", 15), l = V(t, "ondelete", 3, null), u = [
 		{
 			type: "duration",
 			label: "Time",
@@ -484,1048 +662,970 @@ function Fn(e, n) {
 			label: "Any run",
 			hint: "Any run counts."
 		}
-	], f = J(() => o().target.type === "distance"), p = J(() => ee(Re(o()))), h = J(() => C(f) ? [] : g(C(p))), v = (e) => Math.max(0, Math.round(e)) || 0, b = (e, t, n) => e[1] = v(t) * 60 + v(n);
-	var x = Pn(), S = P(x), w = U(S, !0), E = Z(S, 2), O = (e) => {
-		var t = En();
-		B(() => Q(t, "aria-label", `Delete ${n.label ?? ""}`)), z("click", t, function(...e) {
-			c()?.apply(this, e);
-		}), T(e, t);
+	], d = W(() => s().target.type === "distance"), p = W(() => rt(Fe(s()))), m = W(() => F(d) ? [] : et(F(p))), h = (e) => Math.max(0, Math.round(e)) || 0, g = (e, t, n) => e[1] = h(t) * 60 + h(n);
+	var _ = nr(), y = G(_), b = J(y, !0), C = X(y, 2), w = (e) => {
+		var n = Jn();
+		Z(() => f(n, "aria-label", `Delete ${t.label ?? ""}`)), z("click", n, function(...e) {
+			l()?.apply(this, e);
+		}), R(e, n);
 	};
-	N(E, (e) => {
-		c() && e(O);
+	a(C, (e) => {
+		l() && e(w);
 	});
-	var k = Z(E, 2);
-	a(k, () => "warmup_s", () => "Warm-up walk");
-	var A = Z(k, 2), j = (e) => {
-		var n = kn(), r = t(n);
-		q(r, 17, () => o().intervals, D, (e, t, n) => {
-			var r = Dn();
-			Q(r, "aria-label", `Interval ${n + 1}`);
-			var i = P(r);
-			Q(i, "aria-label", `Interval ${n + 1} kind`);
-			var a = P(i);
-			a.value = a.__value = "run";
-			var c = Z(a);
-			c.value = c.__value = "walk", W(i), dt(i);
-			var l = Z(i, 2);
-			V(l), Q(l, "aria-label", `Interval ${n + 1} minutes`);
-			var u = Z(l, 4);
-			V(u), Q(u, "aria-label", `Interval ${n + 1} seconds`);
-			var d = Z(u, 2);
-			Q(d, "aria-label", `Delete interval ${n + 1}`), W(r), B((e) => {
-				ne(l, e), ne(u, C(t)[1] % 60);
-			}, [() => Math.floor(C(t)[1] / 60)]), s(i, () => C(t)[0], (e) => C(t)[0] = e), z("change", l, (e) => b(C(t), e.currentTarget.valueAsNumber, C(t)[1] % 60)), z("change", u, (e) => b(C(t), Math.floor(C(t)[1] / 60), e.currentTarget.valueAsNumber)), z("click", d, () => o().intervals.splice(n, 1)), T(e, r);
+	var T = X(C, 2);
+	o(T, () => "warmup_s", () => "Warm-up walk");
+	var D = X(T, 2), k = (e) => {
+		var t = Zn(), n = H(t);
+		E(n, 17, () => s().intervals, ne, (e, t, n) => {
+			var i = Yn();
+			f(i, "aria-label", `Interval ${n + 1}`);
+			var a = G(i);
+			f(a, "aria-label", `Interval ${n + 1} kind`);
+			var o = G(a);
+			o.value = o.__value = "run";
+			var c = X(o);
+			c.value = c.__value = "walk", $(a), r(a);
+			var l = X(a, 2);
+			L(l), f(l, "aria-label", `Interval ${n + 1} minutes`);
+			var u = X(l, 4);
+			L(u), f(u, "aria-label", `Interval ${n + 1} seconds`);
+			var d = X(u, 2);
+			f(d, "aria-label", `Delete interval ${n + 1}`), $(i), Z((e) => {
+				M(l, e), M(u, F(t)[1] % 60);
+			}, [() => Math.floor(F(t)[1] / 60)]), He(a, () => F(t)[0], (e) => F(t)[0] = e), z("change", l, (e) => g(F(t), e.currentTarget.valueAsNumber, F(t)[1] % 60)), z("change", u, (e) => g(F(t), Math.floor(F(t)[1] / 60), e.currentTarget.valueAsNumber)), z("click", d, () => s().intervals.splice(n, 1)), R(e, i);
 		});
-		var i = Z(r, 2), a = Z(i, 2), c = (e) => {
-			var t = On(), n = Z(P(t), 2), r = Z(n, 2), i = U(r, !0), a = Z(r, 2);
-			W(t), B(() => {
-				n.disabled = o().times <= 1, y(i, o().times), a.disabled = o().times >= 50;
-			}), z("click", n, () => o(o().times--, !0)), z("click", a, () => o(o().times++, !0)), T(e, t);
+		var i = X(n, 2), o = X(i, 2), c = (e) => {
+			var t = Xn(), n = X(G(t), 2), r = X(n, 2), i = J(r, !0), a = X(r, 2);
+			$(t), Z(() => {
+				n.disabled = s().times <= 1, v(i, s().times), a.disabled = s().times >= 50;
+			}), z("click", n, () => s(s().times--, !0)), z("click", a, () => s(s().times++, !0)), R(e, t);
 		};
-		N(a, (e) => {
-			o().intervals.length && e(c);
-		}), B(() => i.disabled = o().intervals.length >= 30), z("click", i, () => o().intervals.push([o().intervals.at(-1)?.[0] === "run" ? "walk" : "run", 60])), T(e, n);
+		a(o, (e) => {
+			s().intervals.length && e(c);
+		}), Z(() => i.disabled = s().intervals.length >= 30), z("click", i, () => s().intervals.push([s().intervals.at(-1)?.[0] === "run" ? "walk" : "run", 60])), R(e, t);
 	};
-	N(A, (e) => {
-		C(f) || e(j);
+	a(D, (e) => {
+		F(d) || e(k);
 	});
-	var M = Z(A, 2);
-	a(M, () => "cooldown_s", () => "Cool-down walk");
-	var F = Z(M, 2);
-	q(F, 21, () => u, (e) => e.type, (e, t) => {
-		var n = An();
+	var j = X(D, 2);
+	o(j, () => "cooldown_s", () => "Cool-down walk");
+	var N = X(j, 2);
+	E(N, 21, () => u, (e) => e.type, (e, t) => {
+		var r = Qn();
 		let a;
-		var s = P(n);
-		V(s);
-		var c, u = Z(s, 1, !0);
-		W(n), B(() => {
-			a = l(n, 1, "svelte-dinfsf", null, a, { on: o().target.type === C(t).type }), Q(s, "name", `${r}-done`), c !== (c = C(t).type) && (s.value = (s.__value = c) ?? ""), y(u, C(t).label);
-		}), lt(i, [], s, () => (C(t).type, o().target.type), (e) => o(o().target.type = e, !0)), T(e, n);
-	}), W(F);
-	var I = Z(F, 2), te = U(I, !0), L = Z(I, 2), re = (e) => {
-		var t = jn(), n = Z(P(t), 2);
-		V(n), Ce(), W(t), B(() => ne(n, o().target.km)), z("change", n, (e) => o(o().target.km = Math.round(e.currentTarget.valueAsNumber * 10) / 10 || 0, !0)), T(e, t);
+		var o = G(r);
+		L(o);
+		var l, u = X(o, 1, !0);
+		$(r), Z(() => {
+			a = A(r, 1, "svelte-dinfsf", null, a, { on: s().target.type === F(t).type }), f(o, "name", `${n}-done`), l !== (l = F(t).type) && (o.value = (o.__value = l) ?? ""), v(u, F(t).label);
+		}), c(i, [], o, () => (F(t).type, s().target.type), (e) => s(s().target.type = e, !0)), R(e, r);
+	}), $(N);
+	var P = X(N, 2), ee = J(P, !0), te = X(P, 2), re = (e) => {
+		var t = $n(), n = X(G(t), 2);
+		L(n), ge(), $(t), Z(() => M(n, s().target.km)), z("change", n, (e) => s(s().target.km = Math.round(e.currentTarget.valueAsNumber * 10) / 10 || 0, !0)), R(e, t);
 	};
-	N(L, (e) => {
-		C(f) && e(re);
+	a(te, (e) => {
+		F(d) && e(re);
 	});
-	var R = Z(L, 2), ae = Z(P(R), 2);
-	V(ae), W(R);
-	var se = Z(R, 2), ce = P(se), le = (e) => {
-		var t = Nn();
-		q(t, 21, () => C(h), D, (e, t) => {
-			var n = Mn();
+	var ie = X(te, 2), I = X(G(ie), 2);
+	L(I), $(ie);
+	var ae = X(ie, 2), oe = G(ae), se = (e) => {
+		var t = tr();
+		E(t, 21, () => F(m), ne, (e, t) => {
+			var n = er();
 			let r;
-			B(() => r = d(n, "", r, {
-				"flex-grow": C(t).frac,
-				background: `var(--${C(t).kind === "run" ? "run" : "fill"})`
-			})), T(e, n);
-		}), W(t), T(e, t);
+			Z(() => r = O(n, "", r, {
+				"flex-grow": F(t).frac,
+				background: `var(--${F(t).kind === "run" ? "run" : "fill"})`
+			})), R(e, n);
+		}), $(t), R(e, t);
 	};
-	N(ce, (e) => {
-		C(h).length && e(le);
+	a(oe, (e) => {
+		F(m).length && e(se);
 	});
-	var ue = Z(ce, 2), de = P(ue, !0), fe = Z(de), pe = (e) => {
-		var t = _();
-		B((e) => y(t, `· ${e ?? ""} min`), [() => ie(C(p))]), T(e, t);
+	var ce = X(oe, 2), le = G(ce, !0), ue = X(le), fe = (e) => {
+		var t = S();
+		Z((e) => v(t, `· ${e ?? ""} min`), [() => x(F(p))]), R(e, t);
 	};
-	N(fe, (e) => {
-		C(f) || e(pe);
-	}), W(ue), W(se), W(x), B((e, t) => {
-		y(w, n.label), y(te, e), y(de, t);
-	}, [() => u.find((e) => e.type === o().target.type).hint, () => m(C(p)) || "No run yet"]), mt(ae, () => o().note, (e) => o(o().note = e, !0)), T(e, x), X();
+	a(ue, (e) => {
+		F(d) || e(fe);
+	}), $(ce), $(ae), $(_), Z((e, n) => {
+		v(b, t.label), v(ee, e), v(le, n);
+	}, [() => u.find((e) => e.type === s().target.type).hint, () => de(F(p)) || "No run yet"]), mt(I, () => s().note, (e) => s(s().note = e, !0)), R(e, _), Y();
 }
-R(["change", "click"]);
+B(["change", "click"]);
 // src/lib/ui/PlanBuilder.svelte
-var In = $("<!> <div class=\"acts svelte-1axo6sg\"><button type=\"button\" class=\"btn press\">Add session</button> <button type=\"button\" class=\"btn press\">Duplicate week</button> <button type=\"button\" class=\"btn danger press\">Delete week</button></div>", 1), Ln = $("<section class=\"card week svelte-1axo6sg\"><h3 class=\"svelte-1axo6sg\"><button type=\"button\" class=\"wk svelte-1axo6sg\"> <span class=\"caption\"> </span><span class=\"chev svelte-1axo6sg\" aria-hidden=\"true\"> </span></button></h3> <!></section>"), Rn = $("<p class=\"error svelte-1axo6sg\" role=\"alert\"> </p>"), zn = $("<div class=\"builder svelte-1axo6sg\"><button type=\"button\" class=\"back-link press\"><span aria-hidden=\"true\">‹</span> Back</button> <h2 class=\"heading svelte-1axo6sg\"> </h2> <div class=\"card head svelte-1axo6sg\"><label class=\"line svelte-1axo6sg\"><span class=\"lbl svelte-1axo6sg\">Name</span> <input class=\"field svelte-1axo6sg\" type=\"text\" maxlength=\"40\" placeholder=\"My easy week\"/></label> <label class=\"line toggle svelte-1axo6sg\"><span class=\"lbl svelte-1axo6sg\">Repeat when done<small class=\"caption\">Starts again at week 1, never graduates</small></span> <input type=\"checkbox\" class=\"svelte-1axo6sg\"/></label></div> <!> <button type=\"button\" class=\"btn press\">Add week</button> <!> <button type=\"button\" class=\"btn primary press\">Save</button></div>");
-function Bn(e, n) {
-	let r = oe();
-	H(n, !0);
-	let i = G(n, "from", 3, null), a = () => de({
+var ir = g("<!> <div class=\"acts svelte-1axo6sg\"><button type=\"button\" class=\"btn press\">Add session</button> <button type=\"button\" class=\"btn press\">Duplicate week</button> <button type=\"button\" class=\"btn danger press\">Delete week</button></div>", 1), ar = g("<section class=\"card week svelte-1axo6sg\"><h3 class=\"svelte-1axo6sg\"><button type=\"button\" class=\"wk svelte-1axo6sg\"> <span class=\"caption\"> </span><span class=\"chev svelte-1axo6sg\" aria-hidden=\"true\"> </span></button></h3> <!></section>"), or = g("<p class=\"error svelte-1axo6sg\" role=\"alert\"> </p>"), sr = g("<div class=\"builder svelte-1axo6sg\"><button type=\"button\" class=\"back-link press\"><span aria-hidden=\"true\">‹</span> Back</button> <h2 class=\"heading svelte-1axo6sg\"> </h2> <div class=\"card head svelte-1axo6sg\"><label class=\"line svelte-1axo6sg\"><span class=\"lbl svelte-1axo6sg\">Name</span> <input class=\"field svelte-1axo6sg\" type=\"text\" maxlength=\"40\" placeholder=\"My easy week\"/></label> <label class=\"line toggle svelte-1axo6sg\"><span class=\"lbl svelte-1axo6sg\">Repeat when done<small class=\"caption\">Starts again at week 1, never graduates</small></span> <input type=\"checkbox\" class=\"svelte-1axo6sg\"/></label></div> <!> <button type=\"button\" class=\"btn press\">Add week</button> <!> <button type=\"button\" class=\"btn primary press\">Save</button></div>");
+function cr(e, t) {
+	let n = tt();
+	q(t, !0);
+	let r = V(t, "from", 3, null), i = () => Ye({
 		warmup_s: 300,
 		cooldown_s: 300,
 		intervals: [["run", 60], ["walk", 90]],
 		target: { type: "duration" }
-	}), s = (e) => o(e.weeks).map((e) => ({ sessions: e.sessions.map(de) })), c = (e) => n.mode === "copy" ? `${e.name.slice(0, 33)} (copy)` : e.name, l = (e) => e ? {
+	}), s = (e) => o(e.weeks).map((e) => ({ sessions: e.sessions.map(Ye) })), c = (e) => t.mode === "copy" ? `${e.name.slice(0, 33)} (copy)` : e.name, l = (e) => e ? {
 		name: c(e),
 		loop: !!e.loop,
 		weeks: s(e)
 	} : {
 		name: "",
 		loop: !1,
-		weeks: [{ sessions: [a()] }]
-	}, u = We(x(() => l(i()))), d = K(0), f = K(!1), p = K(null), m;
-	we(() => m.focus());
-	let h = (e) => `${e} ${e === 1 ? "run" : "runs"}`;
-	function g(e, t) {
-		u.weeks.splice(e, 0, t), Y(d, e, !0);
+		weeks: [{ sessions: [i()] }]
+	}, u = Se(De(() => l(r()))), d = Q(0), p = Q(!1), m = Q(null), h;
+	Ne(() => h.focus());
+	let g = (e) => `${e} ${e === 1 ? "run" : "runs"}`;
+	function _(e, t) {
+		u.weeks.splice(e, 0, t), K(d, e, !0);
 	}
-	async function _() {
-		Y(f, !0);
-		let e = Re(u), t = {
+	async function y() {
+		K(p, !0);
+		let e = Fe(u), n = {
 			name: e.name.trim(),
 			loop: e.loop,
-			weeks: e.weeks.map((e) => ({ sessions: e.sessions.map(ce) }))
-		}, r = await It({
+			weeks: e.weeks.map((e) => ({ sessions: e.sessions.map(st) }))
+		}, i = await Ut({
 			op: "save",
-			...n.mode === "edit" && { id: i().id },
-			plan: t
+			...t.mode === "edit" && { id: r().id },
+			plan: n
 		});
-		Y(f, !1), Y(p, r.error ?? null, !0);
-		let a = /^weeks\.(\d+)/.exec(C(p) ?? "");
-		a && Y(d, a[1] - 1), C(p) || (Tt(`Saved ${t.name}`), n.onback());
+		K(p, !1), K(m, i.error ?? null, !0);
+		let a = /^weeks\.(\d+)/.exec(F(m) ?? "");
+		a && K(d, a[1] - 1), F(m) || (jt(`Saved ${n.name}`), t.onback());
 	}
-	var v = zn(), b = P(v);
-	je(b, (e) => m = e, () => m);
-	var S = Z(b, 2), w = U(S, !0), E = Z(S, 2), D = P(E), O = Z(P(D), 2);
-	V(O), W(D);
-	var k = Z(D, 2), A = Z(P(k), 2);
-	V(A), W(k), W(E);
-	var j = Z(E, 2);
-	q(j, 18, () => u.weeks, (e) => e, (e, n, i) => {
-		var o = Ln(), s = P(o), c = P(s), l = P(c), f = Z(l), p = U(f), m = Z(f), _ = U(m, !0);
-		W(c), W(s);
-		var v = Z(s, 2), b = (e) => {
-			var r = In(), o = t(r);
-			q(o, 18, () => n.sessions, (e) => e, (e, t, r) => {
+	var b = sr(), x = G(b);
+	U(x, (e) => h = e, () => h);
+	var S = X(x, 2), C = J(S, !0), w = X(S, 2), T = G(w), D = X(G(T), 2);
+	L(D), $(T);
+	var O = X(T, 2), k = X(G(O), 2);
+	L(k), $(O), $(w);
+	var A = X(w, 2);
+	E(A, 18, () => u.weeks, (e) => e, (e, t, r) => {
+		var o = ar(), s = G(o), c = G(s), l = G(c), p = X(l), m = J(p), h = X(p), y = J(h, !0);
+		$(c), $(s);
+		var b = X(s, 2), x = (e) => {
+			var n = ir(), a = H(n);
+			E(a, 18, () => t.sessions, (e) => e, (e, n, i) => {
 				{
-					let t = J(() => C(i) + 1), a = J(() => C(r) + 1), o = J(() => n.sessions.length > 1 ? () => n.sessions.splice(C(r), 1) : null);
-					Fn(e, {
+					let n = W(() => F(r) + 1), a = W(() => F(i) + 1), o = W(() => t.sessions.length > 1 ? () => t.sessions.splice(F(i), 1) : null);
+					rr(e, {
 						get label() {
-							return `Week ${C(t) ?? ""}, run ${C(a) ?? ""}`;
+							return `Week ${F(n) ?? ""}, run ${F(a) ?? ""}`;
 						},
 						get ondelete() {
-							return C(o);
+							return F(o);
 						},
 						get session() {
-							return n.sessions[C(r)];
+							return t.sessions[F(i)];
 						},
 						set session(e) {
-							n.sessions[C(r)] = e;
+							t.sessions[F(i)] = e;
 						}
 					});
 				}
 			});
-			var s = Z(o, 2), c = P(s), l = Z(c, 2), f = Z(l, 2);
-			W(s), B(() => {
-				c.disabled = n.sessions.length >= 7, l.disabled = u.weeks.length >= 52, f.disabled = u.weeks.length <= 1;
-			}), z("click", c, () => n.sessions.push(a())), z("click", l, () => g(C(i) + 1, Re(n))), z("click", f, () => {
-				u.weeks.splice(C(i), 1), Y(d, -1);
-			}), T(e, r);
+			var o = X(a, 2), s = G(o), c = X(s, 2), l = X(c, 2);
+			$(o), Z(() => {
+				s.disabled = t.sessions.length >= 7, c.disabled = u.weeks.length >= 52, l.disabled = u.weeks.length <= 1;
+			}), z("click", s, () => t.sessions.push(i())), z("click", c, () => _(F(r) + 1, Fe(t))), z("click", l, () => {
+				u.weeks.splice(F(r), 1), K(d, -1);
+			}), R(e, n);
 		};
-		N(v, (e) => {
-			C(d) === C(i) && e(b);
-		}), W(o), B((e) => {
-			Q(o, "aria-labelledby", `${r}-w${C(i) ?? ""}`), Q(c, "id", `${r}-w${C(i) ?? ""}`), Q(c, "aria-expanded", C(d) === C(i)), y(l, `Week ${C(i) + 1} `), y(p, `· ${e ?? ""}`), y(_, C(d) === C(i) ? "▾" : "▸");
-		}, [() => h(n.sessions.length)]), z("click", c, () => Y(d, C(d) === C(i) ? -1 : C(i), !0)), T(e, o);
+		a(b, (e) => {
+			F(d) === F(r) && e(x);
+		}), $(o), Z((e) => {
+			f(o, "aria-labelledby", `${n}-w${F(r) ?? ""}`), f(c, "id", `${n}-w${F(r) ?? ""}`), f(c, "aria-expanded", F(d) === F(r)), v(l, `Week ${F(r) + 1} `), v(m, `· ${e ?? ""}`), v(y, F(d) === F(r) ? "▾" : "▸");
+		}, [() => g(t.sessions.length)]), z("click", c, () => K(d, F(d) === F(r) ? -1 : F(r), !0)), R(e, o);
 	});
-	var M = Z(j, 2), ee = Z(M, 2), F = (e) => {
-		var t = Rn(), n = U(t, !0);
-		B(() => y(n, C(p))), T(e, t);
+	var j = X(A, 2), M = X(j, 2), N = (e) => {
+		var t = or(), n = J(t, !0);
+		Z(() => v(n, F(m))), R(e, t);
 	};
-	N(ee, (e) => {
-		C(p) && e(F);
+	a(M, (e) => {
+		F(m) && e(N);
 	});
-	var I = Z(ee, 2);
-	W(v), B(() => {
-		y(w, n.mode === "edit" ? "Edit plan" : "New plan"), M.disabled = u.weeks.length >= 52, I.disabled = C(f);
-	}), z("click", b, function(...e) {
-		n.onback?.apply(this, e);
-	}), mt(O, () => u.name, (e) => u.name = e), he(A, () => u.loop, (e) => u.loop = e), z("click", M, () => g(u.weeks.length, { sessions: [a()] })), z("click", I, _), T(e, v), X();
+	var P = X(M, 2);
+	$(b), Z(() => {
+		v(C, t.mode === "edit" ? "Edit plan" : "New plan"), j.disabled = u.weeks.length >= 52, P.disabled = F(p);
+	}), z("click", x, function(...e) {
+		t.onback?.apply(this, e);
+	}), mt(D, () => u.name, (e) => u.name = e), I(k, () => u.loop, (e) => u.loop = e), z("click", j, () => _(u.weeks.length, { sessions: [i()] })), z("click", P, y), R(e, b), Y();
 }
-R(["click"]);
+B(["click"]);
 // src/lib/ui/PlanPicker.svelte
-var Vn = $("<button type=\"button\" class=\"btn danger press\">Stop plan</button>"), Hn = $("<p class=\"msg\" role=\"status\"> </p>"), Un = $("<span role=\"img\" aria-label=\"In use\">🔒</span>"), Wn = $("<span class=\"mini svelte-1kupfy5\">Current</span>"), Gn = $("<a class=\"caption by svelte-1kupfy5\" target=\"_blank\" rel=\"noopener noreferrer\"> </a>"), Kn = $("<span class=\"caption by svelte-1kupfy5\"> </span>"), qn = $("<span class=\"ask svelte-1kupfy5\"> </span> <button type=\"button\" class=\"btn press\">Cancel</button> <button type=\"button\" class=\"btn danger press\">Delete</button>", 1), Jn = $("<button type=\"button\" class=\"btn danger press\">Delete</button>"), Yn = $("<button type=\"button\" class=\"btn press\" data-op=\"edit\">Edit</button> <!>", 1), Xn = $("<button type=\"button\" class=\"btn press\" data-op=\"copy\">Copy & edit</button> <!>", 1), Zn = $("<div class=\"acts svelte-1kupfy5\"><div class=\"stepper svelte-1kupfy5\" role=\"group\" aria-label=\"Start week\"><span class=\"lbl svelte-1kupfy5\" aria-hidden=\"true\">Start at week</span> <button type=\"button\" class=\"pm press\" aria-label=\"Earlier start week\">−</button> <output aria-live=\"polite\" class=\"svelte-1kupfy5\"> </output> <button type=\"button\" class=\"pm press\" aria-label=\"Later start week\">+</button></div> <button type=\"button\" class=\"btn primary press wide svelte-1kupfy5\">Start today</button> <!></div>"), Qn = $("<li class=\"svelte-1kupfy5\"><button type=\"button\" class=\"row svelte-1kupfy5\"><span class=\"name svelte-1kupfy5\"> <!> <!></span> <span class=\"caption\"> </span></button> <!> <!></li>"), $n = $("<button type=\"button\" class=\"btn press\" data-op=\"new\">New plan</button>"), er = $("<ul class=\"card svelte-1kupfy5\"></ul> <!>", 1), tr = $("<div class=\"picker svelte-1kupfy5\"><button type=\"button\" class=\"back-link press\"><span aria-hidden=\"true\">‹</span> Back</button> <h2 class=\"heading svelte-1kupfy5\"> </h2> <!> <!></div>");
-function nr(e, n) {
-	let r = oe();
-	H(n, !0);
-	let i = G(n, "people", 19, () => ({})), a = G(n, "reopen", 3, null), o = J(() => n.viewer?.person != null), s = K(null), c = K(null), l = K(null), u = K(1), d = K(!1), p = K(null), m, h, g = () => Oe("plans").then((e) => Y(s, e.plans, !0), (e) => Y(c, e, !0));
-	we(async () => {
-		a() || m.focus(), await g(), a() && (Y(l, a().id ?? null, !0), await Qe(), (h?.querySelector(`[data-op="${a().mode}"]`) ?? m)?.focus());
+var lr = g("<button type=\"button\" class=\"btn danger press\">Stop plan</button>"), ur = g("<p class=\"msg\" role=\"status\"> </p>"), dr = g("<span role=\"img\" aria-label=\"In use\">🔒</span>"), fr = g("<span class=\"mini svelte-1kupfy5\">Current</span>"), pr = g("<a class=\"caption by svelte-1kupfy5\" target=\"_blank\" rel=\"noopener noreferrer\"> </a>"), mr = g("<span class=\"caption by svelte-1kupfy5\"> </span>"), hr = g("<span class=\"ask svelte-1kupfy5\"> </span> <button type=\"button\" class=\"btn press\">Cancel</button> <button type=\"button\" class=\"btn danger press\">Delete</button>", 1), gr = g("<button type=\"button\" class=\"btn danger press\">Delete</button>"), _r = g("<button type=\"button\" class=\"btn press\" data-op=\"edit\">Edit</button> <!>", 1), vr = g("<button type=\"button\" class=\"btn press\" data-op=\"copy\">Copy & edit</button> <!>", 1), yr = g("<div class=\"acts svelte-1kupfy5\"><div class=\"stepper svelte-1kupfy5\" role=\"group\" aria-label=\"Start week\"><span class=\"lbl svelte-1kupfy5\" aria-hidden=\"true\">Start at week</span> <button type=\"button\" class=\"pm press\" aria-label=\"Earlier start week\">−</button> <output aria-live=\"polite\" class=\"svelte-1kupfy5\"> </output> <button type=\"button\" class=\"pm press\" aria-label=\"Later start week\">+</button></div> <button type=\"button\" class=\"btn primary press wide svelte-1kupfy5\">Start today</button> <!></div>"), br = g("<li class=\"svelte-1kupfy5\"><button type=\"button\" class=\"row svelte-1kupfy5\"><span class=\"name svelte-1kupfy5\"> <!> <!></span> <span class=\"caption\"> </span></button> <!> <!></li>"), xr = g("<button type=\"button\" class=\"btn press\" data-op=\"new\">New plan</button>"), Sr = g("<ul class=\"card svelte-1kupfy5\"></ul> <!>", 1), Cr = g("<div class=\"picker svelte-1kupfy5\"><button type=\"button\" class=\"back-link press\"><span aria-hidden=\"true\">‹</span> Back</button> <h2 class=\"heading svelte-1kupfy5\"> </h2> <!> <!></div>");
+function wr(e, n) {
+	let r = tt();
+	q(n, !0);
+	let i = V(n, "people", 19, () => ({})), o = V(n, "reopen", 3, null), s = W(() => n.viewer?.person != null), c = Q(null), l = Q(null), u = Q(null), d = Q(1), p = Q(!1), m = Q(null), h, g, _ = () => ie("plans").then((e) => K(c, e.plans, !0), (e) => K(l, e, !0));
+	Ne(async () => {
+		o() || h.focus(), await _(), o() && (K(u, o().id ?? null, !0), await t(), (g?.querySelector(`[data-op="${o().mode}"]`) ?? h)?.focus());
 	});
-	let _ = (e) => {
+	let b = (e) => {
 		try {
 			return new URL(e).hostname.replace(/^www\./, "");
 		} catch {
 			return "Source";
 		}
 	};
-	function v(e) {
-		Y(l, C(l) === e.id ? null : e.id, !0), Y(u, e.id === n.current?.plan ? n.current.week ?? 1 : 1, !0), Y(p, null);
+	function x(e) {
+		K(u, F(u) === e.id ? null : e.id, !0), K(d, e.id === n.current?.plan ? n.current.week ?? 1 : 1, !0), K(m, null);
 	}
-	async function b(e, t, r) {
-		Y(d, !0);
-		let i = await It(e);
-		Y(d, !1), Tt(i.error ?? (i.from && i.from !== f() ? `Starts tomorrow: today's run already counted for ${n.current?.name}` : t)), i.error || r();
+	async function S(e, t, r) {
+		K(p, !0);
+		let i = await Ut(e);
+		K(p, !1), jt(i.error ?? (i.from && i.from !== y() ? `Starts tomorrow: today's run already counted for ${n.current?.name}` : t)), i.error || r();
 	}
-	let x = (e) => b({
+	let C = (e) => S({
 		op: "start",
 		person: n.person,
 		plan: e.id,
-		start_week: C(u)
-	}, `Started ${e.name}`, n.onback), S = () => b({
+		start_week: F(d)
+	}, `Started ${e.name}`, n.onback), w = () => S({
 		op: "stop",
 		person: n.person
-	}, "Plan stopped", n.onback), w = (e) => b({
+	}, "Plan stopped", n.onback), T = (e) => S({
 		op: "delete",
 		id: e.id
 	}, `Deleted ${e.name}`, () => {
-		Y(l, Y(p, null), !0), g();
+		K(u, K(m, null), !0), _();
 	});
-	var E = tr(), D = P(E);
-	je(D, (e) => m = e, () => m);
-	var O = Z(D, 2), k = U(O, !0), A = Z(O, 2), j = (e) => {
-		var t = Vn();
-		B(() => t.disabled = C(d)), z("click", t, S), T(e, t);
+	var D = Cr(), O = G(D);
+	U(O, (e) => h = e, () => h);
+	var k = X(O, 2), A = J(k, !0), j = X(k, 2), M = (e) => {
+		var t = lr();
+		Z(() => t.disabled = F(p)), z("click", t, w), R(e, t);
 	};
-	N(A, (e) => {
-		n.current && e(j);
+	a(j, (e) => {
+		n.current && e(M);
 	});
-	var M = Z(A, 2), ee = (e) => {
-		var t = Hn(), n = U(t, !0);
-		B(() => y(n, C(c) ? C(c).status === 503 ? "Waiting for fitbridge" : "Couldn't reach Home Assistant" : "Loading…")), T(e, t);
-	}, F = (e) => {
-		var a = er(), c = t(a);
-		q(c, 21, () => C(s), (e) => e.id, (e, r) => {
-			let a = J(() => C(l) === C(r).id);
-			var s = Qn(), c = P(s), f = P(c), m = P(f), h = Z(m), g = (e) => {
-				var t = Un();
-				T(e, t);
+	var N = X(j, 2), P = (e) => {
+		var t = ur(), n = J(t, !0);
+		Z(() => v(n, F(l) ? F(l).status === 503 ? "Waiting for fitbridge" : "Couldn't reach Home Assistant" : "Loading…")), R(e, t);
+	}, ee = (e) => {
+		var t = Sr(), o = H(t);
+		E(o, 21, () => F(c), (e) => e.id, (e, t) => {
+			let r = W(() => F(u) === F(t).id);
+			var o = br(), c = G(o), l = G(c), h = G(l), g = X(h), _ = (e) => {
+				var t = dr();
+				R(e, t);
 			};
-			N(h, (e) => {
-				C(r).used && e(g);
+			a(g, (e) => {
+				F(t).used && e(_);
 			});
-			var b = Z(h, 2), S = (e) => {
-				var t = Wn();
-				T(e, t);
+			var y = X(g, 2), S = (e) => {
+				var t = fr();
+				R(e, t);
 			};
-			N(b, (e) => {
-				C(r).id === n.current?.plan && e(S);
-			}), W(f);
-			var E = Z(f, 2), D = U(E, !0);
-			W(c);
-			var O = Z(c, 2), k = (e) => {
-				var t = Gn(), n = U(t, !0);
-				B((e) => {
-					Q(t, "href", C(r).source), y(n, e);
-				}, [() => _(C(r).source)]), T(e, t);
-			}, A = (e) => {
-				var t = Kn(), n = U(t);
-				B(() => y(n, `by ${i()[C(r).by]?.name ?? C(r).by ?? ""}`)), T(e, t);
+			a(y, (e) => {
+				F(t).id === n.current?.plan && e(S);
+			}), $(l);
+			var w = X(l, 2), E = J(w, !0);
+			$(c);
+			var D = X(c, 2), O = (e) => {
+				var n = pr(), r = J(n, !0);
+				Z((e) => {
+					f(n, "href", F(t).source), v(r, e);
+				}, [() => b(F(t).source)]), R(e, n);
+			}, k = (e) => {
+				var n = mr(), r = J(n);
+				Z(() => v(r, `by ${i()[F(t).by]?.name ?? F(t).by ?? ""}`)), R(e, n);
 			};
-			N(O, (e) => {
-				C(r).source ? e(k) : C(r).by && e(A, 1);
+			a(D, (e) => {
+				F(t).source ? e(O) : F(t).by && e(k, 1);
 			});
-			var j = Z(O, 2), M = (e) => {
-				var i = Zn(), a = P(i), s = Z(P(a), 2), c = Z(s, 2), l = U(c, !0), f = Z(c, 2);
-				W(a);
-				var m = Z(a, 2), h = Z(m, 2), g = (e) => {
-					var i = Xn(), a = t(i), o = Z(a, 2), s = (e) => {
-						var i = Yn(), a = t(i), o = Z(a, 2), s = (e) => {
-							var n = qn(), i = t(n), a = U(i), o = Z(i, 2), s = Z(o, 2);
-							B(() => {
-								y(a, `Delete ${C(r).name ?? ""}?`), s.disabled = C(d);
-							}), z("click", o, () => Y(p, null)), z("click", s, () => w(C(r))), T(e, n);
+			var A = X(D, 2), j = (e) => {
+				var r = yr(), i = G(r), o = X(G(i), 2), c = X(o, 2), l = J(c, !0), u = X(c, 2);
+				$(i);
+				var f = X(i, 2), h = X(f, 2), g = (e) => {
+					var r = vr(), i = H(r), o = X(i, 2), s = (e) => {
+						var r = _r(), i = H(r), o = X(i, 2), s = (e) => {
+							var n = hr(), r = H(n), i = J(r), a = X(r, 2), o = X(a, 2);
+							Z(() => {
+								v(i, `Delete ${F(t).name ?? ""}?`), o.disabled = F(p);
+							}), z("click", a, () => K(m, null)), z("click", o, () => T(F(t))), R(e, n);
 						}, c = (e) => {
-							var t = Jn();
-							z("click", t, () => Y(p, C(r).id, !0)), T(e, t);
+							var n = gr();
+							z("click", n, () => K(m, F(t).id, !0)), R(e, n);
 						};
-						N(o, (e) => {
-							C(p) === C(r).id ? e(s) : e(c, -1);
-						}), z("click", a, () => n.onbuild(C(r), "edit")), T(e, i);
+						a(o, (e) => {
+							F(m) === F(t).id ? e(s) : e(c, -1);
+						}), z("click", i, () => n.onbuild(F(t), "edit")), R(e, r);
 					};
-					N(o, (e) => {
-						C(r).custom && !C(r).used && e(s);
-					}), z("click", a, () => n.onbuild(C(r), "copy")), T(e, i);
+					a(o, (e) => {
+						F(t).custom && !F(t).used && e(s);
+					}), z("click", i, () => n.onbuild(F(t), "copy")), R(e, r);
 				};
-				N(h, (e) => {
-					C(o) && e(g);
-				}), W(i), B(() => {
-					s.disabled = C(u) <= 1, y(l, C(u)), f.disabled = C(u) >= C(r).weeks.length, m.disabled = C(d);
-				}), z("click", s, () => _e(u, -1)), z("click", f, () => _e(u)), z("click", m, () => x(C(r))), T(e, i);
+				a(h, (e) => {
+					F(s) && e(g);
+				}), $(r), Z(() => {
+					o.disabled = F(d) <= 1, v(l, F(d)), u.disabled = F(d) >= F(t).weeks.length, f.disabled = F(p);
+				}), z("click", o, () => Te(d, -1)), z("click", u, () => Te(d)), z("click", f, () => C(F(t))), R(e, r);
 			};
-			N(j, (e) => {
-				C(a) && e(M);
-			}), W(s), B((e) => {
-				Q(c, "aria-expanded", C(a)), y(m, `${C(r).name ?? ""} `), y(D, e);
-			}, [() => se(C(r))]), z("click", c, () => v(C(r))), T(e, s);
-		}), W(c);
-		var f = Z(c, 2), m = (e) => {
-			var t = $n();
-			z("click", t, () => n.onbuild(null, "new")), T(e, t);
+			a(A, (e) => {
+				F(r) && e(j);
+			}), $(o), Z((e) => {
+				f(c, "aria-expanded", F(r)), v(h, `${F(t).name ?? ""} `), v(E, e);
+			}, [() => fe(F(t))]), z("click", c, () => x(F(t))), R(e, o);
+		}), $(o);
+		var l = X(o, 2), h = (e) => {
+			var t = xr();
+			z("click", t, () => n.onbuild(null, "new")), R(e, t);
 		};
-		N(f, (e) => {
-			C(o) && e(m);
-		}), B(() => Q(c, "aria-labelledby", `${r}-t`)), T(e, a);
+		a(l, (e) => {
+			F(s) && e(h);
+		}), Z(() => f(o, "aria-labelledby", `${r}-t`)), R(e, t);
 	};
-	N(M, (e) => {
-		C(s) ? e(F, -1) : e(ee);
-	}), W(E), je(E, (e) => h = e, () => h), B(() => {
-		Q(O, "id", `${r}-t`), y(k, n.current ? "Change plan" : "Choose a plan");
-	}), z("click", D, function(...e) {
+	a(N, (e) => {
+		F(c) ? e(ee, -1) : e(P);
+	}), $(D), U(D, (e) => g = e, () => g), Z(() => {
+		f(k, "id", `${r}-t`), v(A, n.current ? "Change plan" : "Choose a plan");
+	}), z("click", O, function(...e) {
 		n.onback?.apply(this, e);
-	}), T(e, E), X();
+	}), R(e, D), Y();
 }
-R(["click"]);
-// src/lib/gesture.js
-var rr = (e, t = .998) => e / 1e3 * t / (1 - t), ir = (e, t, n) => e + rr(t) > n / 2;
-function ar(e) {
-	let t = e[0], n = e[e.length - 1];
-	return t && n && n.t > t.t ? (n.x - t.x) / (n.t - t.t) * 1e3 : 0;
-}
-var or = (e, t, n = .55) => e * t * n / (t + n * Math.abs(e)), sr = $("<h2 class=\"svelte-9pi54v\"> </h2> <button type=\"button\" class=\"close press svelte-9pi54v\" aria-label=\"Close\">✕</button>", 1), cr = $("<div class=\"grab drag svelte-9pi54v\"><!></div>"), lr = $("<div class=\"grab svelte-9pi54v\"><!></div>"), ur = $("<dialog><!> <div class=\"body svelte-9pi54v\"><!></div></dialog>");
-function dr(e, n) {
-	let i = oe();
-	H(n, !0);
-	let a = (e) => {
-		var r = sr(), a = t(r), o = U(a, !0), s = Z(a, 2);
-		B(() => {
-			Q(a, "id", `${i}-t`), y(o, n.title);
-		}), z("click", s, () => u.close()), T(e, r);
-	}, o = G(n, "drag", 3, !1), s = G(n, "wide", 3, !1), c = G(n, "onclose", 3, null), u, f, p = K(0), m = null, g = K(!1), _ = !1, v = !1;
-	function b() {
-		return u.open ? null : (_ = document.documentElement.style.overflow !== "hidden", _ && (document.documentElement.style.overflow = "hidden"), u.showModal(), f);
-	}
-	function x() {
-		u.close();
-	}
-	function S() {
-		_ && (document.documentElement.style.overflow = ""), _ = !1, Y(p, 0), c()?.();
-	}
-	function w(e) {
-		e.button > 0 || e.target.closest("button") || (e.currentTarget.setPointerCapture(e.pointerId), m = {
-			start: e.clientY,
-			samples: [{
-				t: e.timeStamp,
-				x: e.clientY
-			}]
-		}, Y(g, !0));
-	}
-	function E(e) {
-		m && (Y(p, Math.max(0, e.clientY - m.start), !0), m.samples.push({
-			t: e.timeStamp,
-			x: e.clientY
-		}), m.samples.length > 8 && m.samples.shift());
-	}
-	function D(e) {
-		if (!m) return;
-		let t = e.type === "pointercancel" ? [] : [{
-			t: e.timeStamp,
-			x: e.clientY
-		}], n = ar([...m.samples, ...t].filter((t) => e.timeStamp - t.t <= 100));
-		m = null, Y(g, !1), ir(C(p), n, u.offsetHeight) ? u.close() : Y(p, 0);
-	}
-	var O = {
-		show: b,
-		close: x
-	}, k = ur();
-	let A, j;
-	var M = P(k), ee = (e) => {
-		var t = cr(), n = P(t);
-		a(n), W(t), z("pointerdown", t, w), z("pointermove", t, E), z("pointerup", t, D), h("pointercancel", t, D), T(e, t);
-	}, F = (e) => {
-		var t = lr(), n = P(t);
-		a(n), W(t), T(e, t);
-	};
-	N(M, (e) => {
-		o() ? e(ee) : e(F, -1);
-	});
-	var I = Z(M, 2), te = P(I);
-	return r(te, () => n.children), W(I), je(I, (e) => f = e, () => f), W(k), je(k, (e) => u = e, () => u), B(() => {
-		Q(k, "aria-labelledby", `${i}-t`), A = l(k, 1, "svelte-9pi54v", null, A, {
-			wide: s(),
-			dragging: C(g)
-		}), j = d(k, "", j, { transform: C(p) ? `translateY(${C(p)}px)` : null });
-	}), z("pointerdown", k, (e) => v = e.target === u), z("click", k, (e) => e.target === u && v && u.close()), h("close", k, S), z("keydown", k, (e) => e.key === "Escape" && e.stopPropagation()), T(e, k), X(O);
-}
-R([
-	"click",
-	"pointerdown",
-	"keydown",
-	"pointermove",
-	"pointerup"
-]);
+B(["click"]);
 // src/lib/ui/RecordsDialog.svelte
-var fr = $("<li class=\"svelte-18znx9k\"><span> <b class=\"svelte-18znx9k\"> </b> </span></li>"), pr = $("<h3 class=\"svelte-18znx9k\"> </h3> <ul class=\"svelte-18znx9k\"></ul>", 1);
-function mr(e, n) {
-	H(n, !0);
-	let r;
-	function i(e = null) {
-		let t = r.show();
+var Tr = g("<li class=\"svelte-18znx9k\"><span> <b class=\"svelte-18znx9k\"> </b> </span></li>"), Er = g("<h3 class=\"svelte-18znx9k\"> </h3> <ul class=\"svelte-18znx9k\"></ul>", 1);
+function Dr(e, t) {
+	q(t, !0);
+	let n;
+	function r(e = null) {
+		let t = n.show();
 		t && (t.scrollTop = 0, e && t.querySelector(`[data-group="${e}"]`)?.scrollIntoView({ block: "start" }));
 	}
-	var a = { open: i };
-	return je(dr(e, {
+	var i = { open: r };
+	return U(jn(e, {
 		title: "All records",
 		drag: !0,
-		children: (e, r) => {
-			var i = I(), a = t(i);
-			q(a, 17, () => n.groups, (e) => e.group, (e, n) => {
-				var r = pr(), i = t(r), a = U(i, !0), o = Z(i, 2);
-				q(o, 21, () => C(n).lifts, (e) => e.id, (e, t) => {
-					var n = fr(), r = P(n), i = P(r), a = Z(i), o = U(a, !0), s = Z(a);
-					W(r), W(n), B((e, n) => {
-						y(i, `${C(t).name ?? ""} · `), y(o, e), y(s, ` · ${n ?? ""}`);
-					}, [() => M(C(t)), () => $e(C(t).date)]), T(e, n);
-				}), W(o), B(() => {
-					Q(i, "data-group", C(n).group), y(a, C(n).group);
-				}), T(e, r);
-			}), T(e, i);
+		children: (e, n) => {
+			var r = ue(), i = H(r);
+			E(i, 17, () => t.groups, (e) => e.group, (e, t) => {
+				var n = Er(), r = H(n), i = J(r, !0), a = X(r, 2);
+				E(a, 21, () => F(t).lifts, (e) => e.id, (e, t) => {
+					var n = Tr(), r = G(n), i = G(r), a = X(i), o = J(a, !0), s = X(a);
+					$(r), $(n), Z((e, n) => {
+						v(i, `${F(t).name ?? ""} · `), v(o, e), v(s, ` · ${n ?? ""}`);
+					}, [() => p(F(t)), () => Ce(F(t).date)]), R(e, n);
+				}), $(a), Z(() => {
+					f(r, "data-group", F(t).group), v(i, F(t).group);
+				}), R(e, n);
+			}), R(e, r);
 		},
 		$$slots: { default: !0 }
-	}), (e) => r = e, () => r), X(a);
+	}), (e) => n = e, () => n), Y(i);
 }
 // src/lib/ui/StepBars.svelte
-var hr = $("<li><span class=\"col svelte-1f099m\" aria-hidden=\"true\"><i></i></span> <span class=\"day svelte-1f099m\" aria-hidden=\"true\"> </span></li>"), gr = $("<span class=\"goal svelte-1f099m\" aria-hidden=\"true\"></span>"), _r = $("<div class=\"chart svelte-1f099m\"><ul aria-label=\"Steps this week\" class=\"svelte-1f099m\"></ul> <!></div>");
-function vr(e, t) {
-	H(t, !0);
+var Or = g("<li><span class=\"col svelte-1f099m\" aria-hidden=\"true\"><i></i></span> <span class=\"day svelte-1f099m\" aria-hidden=\"true\"> </span></li>"), kr = g("<span class=\"goal svelte-1f099m\" aria-hidden=\"true\"></span>"), Ar = g("<div class=\"chart svelte-1f099m\"><ul aria-label=\"Steps this week\" class=\"svelte-1f099m\"></ul> <!></div>");
+function jr(e, t) {
+	q(t, !0);
 	let n = (e) => (/* @__PURE__ */ new Date(`${e}T00:00:00Z`)).toLocaleDateString("en-GB", {
 		weekday: "long",
 		timeZone: "UTC"
 	}), r = (e) => `${n(e.date)} ${e.steps.toLocaleString("en-US")} steps`;
-	var i = _r(), a = P(i);
-	q(a, 21, () => t.bars, (e) => e.date, (e, t) => {
-		var n = hr();
+	var i = Ar(), o = G(i);
+	E(o, 21, () => t.bars, (e) => e.date, (e, t) => {
+		var n = Or();
 		let i;
-		var a = P(n), o = P(a);
+		var a = G(n), o = G(a);
 		let s, c;
-		W(a);
-		var u = Z(a, 2), f = U(u, !0);
-		W(n), B((e) => {
-			Q(n, "aria-label", e), Q(n, "aria-hidden", C(t).future ? "true" : void 0), Q(n, "aria-current", C(t).isToday ? "date" : void 0), i = l(n, 1, "svelte-1f099m", null, i, { today: C(t).isToday }), s = l(o, 1, "svelte-1f099m", null, s, {
-				active: C(t).active,
-				future: C(t).future
-			}), c = d(o, "", c, { height: `${C(t).frac * 100}%` }), y(f, C(t).label);
-		}, [() => C(t).future ? void 0 : r(C(t))]), T(e, n);
-	}), W(a);
-	var o = Z(a, 2), s = (e) => {
-		var n = gr();
+		$(a);
+		var l = X(a, 2), u = J(l, !0);
+		$(n), Z((e) => {
+			f(n, "aria-label", e), f(n, "aria-hidden", F(t).future ? "true" : void 0), f(n, "aria-current", F(t).isToday ? "date" : void 0), i = A(n, 1, "svelte-1f099m", null, i, { today: F(t).isToday }), s = A(o, 1, "svelte-1f099m", null, s, {
+				active: F(t).active,
+				future: F(t).future
+			}), c = O(o, "", c, { height: `${F(t).frac * 100}%` }), v(u, F(t).label);
+		}, [() => F(t).future ? void 0 : r(F(t))]), R(e, n);
+	}), $(o);
+	var s = X(o, 2), c = (e) => {
+		var n = kr();
 		let r;
-		B(() => r = d(n, "", r, { bottom: `calc(1.5rem + (100% - 1.5rem) * ${t.goalFrac ?? ""})` })), T(e, n);
+		Z(() => r = O(n, "", r, { bottom: `calc(1.5rem + (100% - 1.5rem) * ${t.goalFrac ?? ""})` })), R(e, n);
 	};
-	N(o, (e) => {
-		t.goalFrac !== null && e(s);
-	}), W(i), T(e, i), X();
+	a(s, (e) => {
+		t.goalFrac !== null && e(c);
+	}), $(i), R(e, i), Y();
 }
 // src/lib/ui/Progress.svelte
-var yr = $("<div class=\"card steps svelte-kr1x1f\"><!> <p class=\"caption svelte-kr1x1f\"> </p></div>"), br = $("<li class=\"svelte-kr1x1f\"><button type=\"button\" class=\"grp svelte-kr1x1f\"><span class=\"g svelte-kr1x1f\"> </span><span> <b class=\"svelte-kr1x1f\"> </b></span></button></li>"), xr = $("<ul class=\"svelte-kr1x1f\"></ul> <button type=\"button\" class=\"btn more svelte-kr1x1f\"> </button>", 1), Sr = $("<p class=\"caption empty svelte-kr1x1f\">Your heaviest sets appear here after your first gym session.</p>"), Cr = $("<span class=\"k svelte-kr1x1f\"><span class=\"chip svelte-kr1x1f\" aria-hidden=\"true\">⚡</span>Fastest 1 km</span> <span class=\"v run svelte-kr1x1f\"> </span>", 1), wr = $("<button type=\"button\" class=\"row svelte-kr1x1f\"><!></button>"), Tr = $("<div class=\"row svelte-kr1x1f\"><!></div>"), Er = $("<p class=\"caption empty svelte-kr1x1f\">Run 1 km with GPS to set your first time.</p>"), Dr = $("<!> <div class=\"card svelte-kr1x1f\"><!></div> <div class=\"card rows svelte-kr1x1f\"><!> <div class=\"row svelte-kr1x1f\"><span class=\"k svelte-kr1x1f\">Longest session</span><span class=\"v svelte-kr1x1f\"> </span></div> <div class=\"row svelte-kr1x1f\"><span class=\"k svelte-kr1x1f\">Total lifted</span><span class=\"v svelte-kr1x1f\"> </span></div></div> <!>", 1);
-function Or(e, n) {
-	H(n, !0);
-	let r = J(() => n.person.week.goal.steps ?? 0), a = J(() => xe(n.person.steps_week, C(r), f())), o = J(() => n.person.pbs.lifts ?? []), s = J(() => A(C(o))), c, l = J(() => n.person.pbs.fastest_1k), u = J(() => n.person.pbs.gym_tonnes.toLocaleString(void 0, { maximumFractionDigits: 1 }));
-	var d = Dr(), p = t(d), m = (e) => {
-		var t = yr(), n = P(t);
-		vr(n, {
+var Mr = g("<div class=\"card steps svelte-kr1x1f\"><!> <p class=\"caption svelte-kr1x1f\"> </p></div>"), Nr = g("<li class=\"svelte-kr1x1f\"><button type=\"button\" class=\"grp svelte-kr1x1f\"><span class=\"g svelte-kr1x1f\"> </span><span> <b class=\"svelte-kr1x1f\"> </b></span></button></li>"), Pr = g("<ul class=\"svelte-kr1x1f\"></ul> <button type=\"button\" class=\"btn more svelte-kr1x1f\"> </button>", 1), Fr = g("<p class=\"caption empty svelte-kr1x1f\">Your heaviest sets appear here after your first gym session.</p>"), Ir = g("<span class=\"k svelte-kr1x1f\"><span class=\"chip svelte-kr1x1f\" aria-hidden=\"true\">⚡</span>Fastest 1 km</span> <span class=\"v run svelte-kr1x1f\"> </span>", 1), Lr = g("<button type=\"button\" class=\"row svelte-kr1x1f\"><!></button>"), Rr = g("<div class=\"row svelte-kr1x1f\"><!></div>"), zr = g("<p class=\"caption empty svelte-kr1x1f\">Run 1 km with GPS to set your first time.</p>"), Br = g("<!> <div class=\"card svelte-kr1x1f\"><!></div> <div class=\"card rows svelte-kr1x1f\"><!> <div class=\"row svelte-kr1x1f\"><span class=\"k svelte-kr1x1f\">Longest session</span><span class=\"v svelte-kr1x1f\"> </span></div> <div class=\"row svelte-kr1x1f\"><span class=\"k svelte-kr1x1f\">Total lifted</span><span class=\"v svelte-kr1x1f\"> </span></div></div> <!>", 1);
+function Vr(e, t) {
+	q(t, !0);
+	let n = W(() => t.person.week.goal.steps ?? 0), r = W(() => $e(t.person.steps_week, F(n), y())), i = W(() => t.person.pbs.lifts ?? []), o = W(() => j(F(i))), s, c = W(() => t.person.pbs.fastest_1k), l = W(() => t.person.pbs.gym_tonnes.toLocaleString(void 0, { maximumFractionDigits: 1 }));
+	var u = Br(), d = H(u), f = (e) => {
+		var t = Mr(), n = G(t);
+		jr(n, {
 			get bars() {
-				return C(a).bars;
+				return F(r).bars;
 			},
 			get goalFrac() {
-				return C(a).goalFrac;
+				return F(r).goalFrac;
 			}
 		});
-		var r = Z(n, 2), i = U(r, !0);
-		W(t), B((e) => y(i, e), [() => qe(C(a).bars)]), T(e, t);
+		var i = X(n, 2), a = J(i, !0);
+		$(t), Z((e) => v(a, e), [() => Ee(F(r).bars)]), R(e, t);
 	};
-	N(p, (e) => {
-		C(a) && e(m);
+	a(d, (e) => {
+		F(r) && e(f);
 	});
-	var h = Z(p, 2), g = P(h), _ = (e) => {
-		var n = xr(), r = t(n);
-		q(r, 21, () => C(s), (e) => e.group, (e, t) => {
-			var n = br(), r = P(n), i = P(r), a = U(i, !0), o = Z(i), s = P(o), l = Z(s), u = U(l, !0);
-			W(o), W(r), W(n), B((e) => {
-				y(a, C(t).group), y(s, `${C(t).lift.name ?? ""} · `), y(u, e);
-			}, [() => M(C(t).lift)]), z("click", r, () => c.open(C(t).group)), T(e, n);
-		}), W(r);
-		var i = Z(r, 2), a = U(i);
-		B(() => y(a, `All records (${C(o).length ?? ""})`)), z("click", i, () => c.open()), T(e, n);
-	}, v = (e) => {
-		var t = Sr();
-		T(e, t);
+	var m = X(d, 2), g = G(m), _ = (e) => {
+		var t = Pr(), n = H(t);
+		E(n, 21, () => F(o), (e) => e.group, (e, t) => {
+			var n = Nr(), r = G(n), i = G(r), a = J(i, !0), o = X(i), c = G(o), l = X(c), u = J(l, !0);
+			$(o), $(r), $(n), Z((e) => {
+				v(a, F(t).group), v(c, `${F(t).lift.name ?? ""} · `), v(u, e);
+			}, [() => p(F(t).lift)]), z("click", r, () => s.open(F(t).group)), R(e, n);
+		}), $(n);
+		var r = X(n, 2), a = J(r);
+		Z(() => v(a, `All records (${F(i).length ?? ""})`)), z("click", r, () => s.open()), R(e, t);
+	}, b = (e) => {
+		var t = Fr();
+		R(e, t);
 	};
-	N(g, (e) => {
-		C(o).length ? e(_) : e(v, -1);
-	}), W(h);
-	var b = Z(h, 2), x = P(b), S = (e) => {
-		let r = (e) => {
-			var n = Cr(), r = Z(t(n), 2), a = U(r);
-			B((e, t) => y(a, `${e ?? ""} · ${t ?? ""}`), [() => i(C(l).seconds), () => $e(C(l).date)]), T(e, n);
+	a(g, (e) => {
+		F(i).length ? e(_) : e(b, -1);
+	}), $(m);
+	var x = X(m, 2), S = G(x), C = (e) => {
+		let n = (e) => {
+			var t = Ir(), n = X(H(t), 2), r = J(n);
+			Z((e, t) => v(r, `${e ?? ""} · ${t ?? ""}`), [() => h(F(c).seconds), () => Ce(F(c).date)]), R(e, t);
 		};
-		var a = I(), o = t(a), s = (e) => {
-			var t = wr(), i = P(t);
-			r(i), W(t), z("click", t, () => n.onopen({ key: C(l).key })), T(e, t);
-		}, c = (e) => {
-			var t = Tr(), n = P(t);
-			r(n), W(t), T(e, t);
+		var r = ue(), i = H(r), o = (e) => {
+			var r = Lr(), i = G(r);
+			n(i), $(r), z("click", r, () => t.onopen({ key: F(c).key })), R(e, r);
+		}, s = (e) => {
+			var t = Rr(), r = G(t);
+			n(r), $(t), R(e, t);
 		};
-		N(o, (e) => {
-			C(l).key ? e(s) : e(c, -1);
-		}), T(e, a);
+		a(i, (e) => {
+			F(c).key ? e(o) : e(s, -1);
+		}), R(e, r);
 	}, w = (e) => {
-		var t = Er();
-		T(e, t);
+		var t = zr();
+		R(e, t);
 	};
-	N(x, (e) => {
-		C(l) ? e(S) : e(w, -1);
+	a(S, (e) => {
+		F(c) ? e(C) : e(w, -1);
 	});
-	var E = Z(x, 2), D = Z(P(E)), O = U(D);
-	W(E);
-	var k = Z(E, 2), j = Z(P(k)), ee = U(j);
-	W(k), W(b);
-	var F = Z(b, 2);
+	var T = X(S, 2), D = X(G(T)), O = J(D);
+	$(T);
+	var k = X(T, 2), A = X(G(k)), M = J(A);
+	$(k), $(x);
+	var N = X(x, 2);
 	{
-		let e = J(() => Fe(C(o)));
-		je(mr(F, { get groups() {
-			return C(e);
-		} }), (e) => c = e, () => c);
+		let e = W(() => Ve(F(i)));
+		U(Dr(N, { get groups() {
+			return F(e);
+		} }), (e) => s = e, () => s);
 	}
-	B((e) => {
-		y(O, `${e ?? ""} km`), y(ee, `${C(u) ?? ""} t`);
-	}, [() => n.person.pbs.longest_session_km.toFixed(1)]), T(e, d), X();
+	Z((e) => {
+		v(O, `${e ?? ""} km`), v(M, `${F(l) ?? ""} t`);
+	}, [() => t.person.pbs.longest_session_km.toFixed(1)]), R(e, u), Y();
 }
-R(["click"]);
+B(["click"]);
 // src/lib/ui/Shoes.svelte
-var kr = $("<span class=\"label svelte-eu7fja\"> </span>"), Ar = $("<li><div class=\"top svelte-eu7fja\"><span class=\"name svelte-eu7fja\"> </span><span class=\"km svelte-eu7fja\"> </span></div> <span class=\"bar svelte-eu7fja\" aria-hidden=\"true\"><i class=\"svelte-eu7fja\"></i></span> <div class=\"caption svelte-eu7fja\"><span> </span> <!></div></li>"), jr = $("<ul class=\"card svelte-eu7fja\"></ul>");
-function Mr(e, t) {
-	H(t, !0);
-	let n = J(() => t.shoes.map(rt));
-	var r = jr();
-	q(r, 23, () => C(n), (e, n) => t.shoes[n].id, (e, t) => {
-		var n = Ar(), r = P(n), i = P(r), a = U(i, !0), o = Z(i), s = U(o, !0);
-		W(r);
-		var c = Z(r, 2), u = P(c);
-		let f;
-		W(c);
-		var p = Z(c, 2), m = P(p), h = U(m, !0), g = Z(m, 2), _ = (e) => {
-			var n = kr(), r = U(n, !0);
-			B(() => y(r, C(t).label)), T(e, n);
+var Hr = g("<span class=\"label svelte-eu7fja\"> </span>"), Ur = g("<li><div class=\"top svelte-eu7fja\"><span class=\"name svelte-eu7fja\"> </span><span class=\"km svelte-eu7fja\"> </span></div> <span class=\"bar svelte-eu7fja\" aria-hidden=\"true\"><i class=\"svelte-eu7fja\"></i></span> <div class=\"caption svelte-eu7fja\"><span> </span> <!></div></li>"), Wr = g("<ul class=\"card svelte-eu7fja\"></ul>");
+function Gr(e, t) {
+	q(t, !0);
+	let n = W(() => t.shoes.map(Ze));
+	var r = Wr();
+	E(r, 23, () => F(n), (e, n) => t.shoes[n].id, (e, t) => {
+		var n = Ur(), r = G(n), i = G(r), o = J(i, !0), s = X(i), c = J(s, !0);
+		$(r);
+		var l = X(r, 2), u = G(l);
+		let d;
+		$(l);
+		var f = X(l, 2), p = G(f), m = J(p, !0), h = X(p, 2), g = (e) => {
+			var n = Hr(), r = J(n, !0);
+			Z(() => v(r, F(t).label)), R(e, n);
 		};
-		N(g, (e) => {
-			C(t).label && e(_);
-		}), W(p), W(n), B(() => {
-			l(n, 1, j(C(t).state), "svelte-eu7fja"), y(a, C(t).name), y(s, C(t).km), f = d(u, "", f, { width: `${C(t).frac * 100}%` }), y(h, C(t).detail);
-		}), T(e, n);
-	}), W(r), T(e, r), X();
+		a(h, (e) => {
+			F(t).label && e(g);
+		}), $(f), $(n), Z(() => {
+			A(n, 1, P(F(t).state), "svelte-eu7fja"), v(o, F(t).name), v(c, F(t).km), d = O(u, "", d, { width: `${F(t).frac * 100}%` }), v(m, F(t).detail);
+		}), R(e, n);
+	}), $(r), R(e, r), Y();
 }
 // src/lib/ui/ShoesDialog.svelte
-var Nr = $("<span class=\"mini svelte-1bogt6u\">Current</span>"), Pr = $("<span class=\"ask svelte-1bogt6u\"> </span> <button type=\"button\" class=\"btn\">Cancel</button> <button type=\"button\" class=\"btn danger svelte-1bogt6u\">Retire</button>", 1), Fr = $("<button type=\"button\" class=\"btn\">Set current</button>"), Ir = $("<!> <button type=\"button\" class=\"btn danger svelte-1bogt6u\">Retire</button>", 1), Lr = $("<li class=\"svelte-1bogt6u\"><div class=\"top svelte-1bogt6u\"><span class=\"name svelte-1bogt6u\"> <!></span> <span class=\"caption\"> </span></div> <div class=\"acts svelte-1bogt6u\"><label class=\"svelte-1bogt6u\">Replace at <input type=\"number\" inputmode=\"numeric\" class=\"svelte-1bogt6u\"/> km</label> <!></div></li>"), Rr = $("<p class=\"caption note svelte-1bogt6u\">No current shoe: new runs count on no shoe until you set one.</p>"), zr = $("<ul class=\"svelte-1bogt6u\"></ul> <!>", 1), Br = $("<p class=\"caption note svelte-1bogt6u\">No shoes yet.</p>"), Vr = $("<p class=\"error svelte-1bogt6u\" role=\"alert\"> </p>"), Hr = $("<!> <form class=\"svelte-1bogt6u\"><h3 class=\"svelte-1bogt6u\">Add a shoe</h3> <label class=\"svelte-1bogt6u\">Name <input type=\"text\" class=\"svelte-1bogt6u\"/></label> <label class=\"svelte-1bogt6u\">Replace at (km) <input type=\"number\" inputmode=\"numeric\" class=\"svelte-1bogt6u\"/></label> <!> <button type=\"submit\" class=\"btn add svelte-1bogt6u\">Add</button></form>", 1);
-function Ur(n, r) {
-	H(r, !0);
-	let i = J(() => r.shoes.map((e) => ({
-		...rt(e),
+var Kr = g("<span class=\"mini svelte-1bogt6u\">Current</span>"), qr = g("<span class=\"ask svelte-1bogt6u\"> </span> <button type=\"button\" class=\"btn\">Cancel</button> <button type=\"button\" class=\"btn danger svelte-1bogt6u\">Retire</button>", 1), Jr = g("<button type=\"button\" class=\"btn\">Set current</button>"), Yr = g("<!> <button type=\"button\" class=\"btn danger svelte-1bogt6u\">Retire</button>", 1), Xr = g("<li class=\"svelte-1bogt6u\"><div class=\"top svelte-1bogt6u\"><span class=\"name svelte-1bogt6u\"> <!></span> <span class=\"caption\"> </span></div> <div class=\"acts svelte-1bogt6u\"><label class=\"svelte-1bogt6u\">Replace at <input type=\"number\" inputmode=\"numeric\" class=\"svelte-1bogt6u\"/> km</label> <!></div></li>"), Zr = g("<p class=\"caption note svelte-1bogt6u\">No current shoe: new runs count on no shoe until you set one.</p>"), Qr = g("<ul class=\"svelte-1bogt6u\"></ul> <!>", 1), $r = g("<p class=\"caption note svelte-1bogt6u\">No shoes yet.</p>"), ei = g("<p class=\"error svelte-1bogt6u\" role=\"alert\"> </p>"), ti = g("<!> <form class=\"svelte-1bogt6u\"><h3 class=\"svelte-1bogt6u\">Add a shoe</h3> <label class=\"svelte-1bogt6u\">Name <input type=\"text\" class=\"svelte-1bogt6u\"/></label> <label class=\"svelte-1bogt6u\">Replace at (km) <input type=\"number\" inputmode=\"numeric\" class=\"svelte-1bogt6u\"/></label> <!> <button type=\"submit\" class=\"btn add svelte-1bogt6u\">Add</button></form>", 1);
+function ni(e, t) {
+	q(t, !0);
+	let n = W(() => t.shoes.map((e) => ({
+		...Ze(e),
 		id: e.id,
 		limit: e.limit,
 		current: !!e.current
-	}))), a, o = K(""), s = K(We(700)), c = K(null), l = K(!1), u = K(null);
-	function d() {
-		a.show();
+	}))), r, i = Q(""), o = Q(Se(700)), s = Q(null), c = Q(!1), l = Q(null);
+	function u() {
+		r.show();
 	}
-	function f() {
-		Y(u, null), Y(c, null);
+	function d() {
+		K(l, null), K(s, null);
 	}
 	async function p(e) {
-		Y(l, !0);
-		let t = await Nt(e);
-		return Y(l, !1), t;
+		K(c, !0);
+		let t = await zt(e);
+		return K(c, !1), t;
 	}
-	async function m(t) {
-		t.preventDefault();
-		let n = e(C(o), C(s));
-		Y(c, n.error ?? null, !0), !C(c) && await p({
+	async function m(e) {
+		e.preventDefault();
+		let n = Re(F(i), F(o));
+		K(s, n.error ?? null, !0), !F(s) && await p({
 			op: "add",
-			person: r.person,
+			person: t.person,
 			...n
-		}) && Y(o, "");
+		}) && K(i, "");
 	}
-	async function g(t, n) {
-		let r = e(void 0, t.currentTarget.value, { partial: !0 });
-		Y(c, r.error ?? null, !0), C(c) ? t.currentTarget.value = n.limit : r.replace_at_km !== n.limit && await p({
+	async function h(e, t) {
+		let n = Re(void 0, e.currentTarget.value, { partial: !0 });
+		K(s, n.error ?? null, !0), F(s) ? e.currentTarget.value = t.limit : n.replace_at_km !== t.limit && await p({
 			op: "update",
-			id: n.id,
-			...r
+			id: t.id,
+			...n
 		});
 	}
-	async function _(e) {
-		Y(u, null), await p({
+	async function g(e) {
+		K(l, null), await p({
 			op: "retire",
 			id: e.id
 		});
 	}
-	var v = { open: d };
-	return je(dr(n, {
+	var _ = { open: u };
+	return U(jn(e, {
 		title: "Manage shoes",
-		onclose: f,
-		children: (e, n) => {
-			var a = Hr(), d = t(a), f = (e) => {
-				var n = zr(), a = t(n);
-				q(a, 21, () => C(i), (e) => e.id, (e, n) => {
-					var i = Lr(), a = P(i), o = P(a), s = P(o, !0), c = Z(s), d = (e) => {
-						var t = Nr();
-						T(e, t);
+		onclose: d,
+		children: (e, r) => {
+			var u = ti(), d = H(u), _ = (e) => {
+				var r = Qr(), i = H(r);
+				E(i, 21, () => F(n), (e) => e.id, (e, n) => {
+					var r = Xr(), i = G(r), o = G(i), s = G(o, !0), u = X(s), d = (e) => {
+						var t = Kr();
+						R(e, t);
 					};
-					N(c, (e) => {
-						C(n).current && e(d);
-					}), W(o);
-					var f = Z(o, 2), m = U(f, !0);
-					W(a);
-					var h = Z(a, 2), v = P(h), b = Z(P(v));
-					V(b), Ce(), W(v);
-					var x = Z(v, 2), S = (e) => {
-						var r = Pr(), i = t(r), a = U(i), o = Z(i, 2), s = Z(o, 2);
-						B(() => {
-							y(a, `Retire ${C(n).name ?? ""}?`), s.disabled = C(l);
-						}), z("click", o, () => Y(u, null)), z("click", s, () => _(C(n))), T(e, r);
+					a(u, (e) => {
+						F(n).current && e(d);
+					}), $(o);
+					var m = X(o, 2), _ = J(m, !0);
+					$(i);
+					var y = X(i, 2), b = G(y), x = X(G(b));
+					L(x), ge(), $(b);
+					var S = X(b, 2), C = (e) => {
+						var t = qr(), r = H(t), i = J(r), a = X(r, 2), o = X(a, 2);
+						Z(() => {
+							v(i, `Retire ${F(n).name ?? ""}?`), o.disabled = F(c);
+						}), z("click", a, () => K(l, null)), z("click", o, () => g(F(n))), R(e, t);
 					}, w = (e) => {
-						var i = Ir(), a = t(i), o = (e) => {
-							var t = Fr();
-							B(() => t.disabled = C(l)), z("click", t, () => p({
+						var r = Yr(), i = H(r), o = (e) => {
+							var r = Jr();
+							Z(() => r.disabled = F(c)), z("click", r, () => p({
 								op: "current",
-								person: r.person,
-								id: C(n).id
-							})), T(e, t);
+								person: t.person,
+								id: F(n).id
+							})), R(e, r);
 						};
-						N(a, (e) => {
-							C(n).current || e(o);
+						a(i, (e) => {
+							F(n).current || e(o);
 						});
-						var s = Z(a, 2);
-						B(() => s.disabled = C(l)), z("click", s, () => Y(u, C(n).id, !0)), T(e, i);
+						var s = X(i, 2);
+						Z(() => s.disabled = F(c)), z("click", s, () => K(l, F(n).id, !0)), R(e, r);
 					};
-					N(x, (e) => {
-						C(u) === C(n).id ? e(S) : e(w, -1);
-					}), W(h), W(i), B(() => {
-						y(s, C(n).name), y(m, C(n).km), Q(b, "min", Ae.replace_at_km[0]), Q(b, "max", Ae.replace_at_km[1]), Q(b, "step", Ae.replace_at_km[2]), ne(b, C(n).limit), b.disabled = C(l);
-					}), z("change", b, (e) => g(e, C(n))), T(e, i);
-				}), W(a);
-				var o = Z(a, 2), s = (e) => {
-					var t = Rr();
-					T(e, t);
-				}, c = J(() => !C(i).some((e) => e.current));
-				N(o, (e) => {
-					C(c) && e(s);
-				}), T(e, n);
-			}, v = (e) => {
-				var t = Br();
-				T(e, t);
+					a(S, (e) => {
+						F(l) === F(n).id ? e(C) : e(w, -1);
+					}), $(y), $(r), Z(() => {
+						v(s, F(n).name), v(_, F(n).km), f(x, "min", Pe.replace_at_km[0]), f(x, "max", Pe.replace_at_km[1]), f(x, "step", Pe.replace_at_km[2]), M(x, F(n).limit), x.disabled = F(c);
+					}), z("change", x, (e) => h(e, F(n))), R(e, r);
+				}), $(i);
+				var o = X(i, 2), s = (e) => {
+					var t = Zr();
+					R(e, t);
+				}, u = W(() => !F(n).some((e) => e.current));
+				a(o, (e) => {
+					F(u) && e(s);
+				}), R(e, r);
+			}, y = (e) => {
+				var t = $r();
+				R(e, t);
 			};
-			N(d, (e) => {
-				C(i).length ? e(f) : e(v, -1);
+			a(d, (e) => {
+				F(n).length ? e(_) : e(y, -1);
 			});
-			var b = Z(d, 2), x = Z(P(b), 2), S = Z(P(x));
-			V(S), W(x);
-			var w = Z(x, 2), E = Z(P(w));
-			V(E), W(w);
-			var D = Z(w, 2), O = (e) => {
-				var t = Vr(), n = U(t, !0);
-				B(() => y(n, C(c))), T(e, t);
+			var b = X(d, 2), x = X(G(b), 2), S = X(G(x));
+			L(S), $(x);
+			var C = X(x, 2), w = X(G(C));
+			L(w), $(C);
+			var T = X(C, 2), D = (e) => {
+				var t = ei(), n = J(t, !0);
+				Z(() => v(n, F(s))), R(e, t);
 			};
-			N(D, (e) => {
-				C(c) && e(O);
+			a(T, (e) => {
+				F(s) && e(D);
 			});
-			var k = Z(D, 2);
-			W(b), B(() => {
-				Q(S, "maxlength", Ae.name[1]), S.disabled = C(l), Q(E, "min", Ae.replace_at_km[0]), Q(E, "max", Ae.replace_at_km[1]), Q(E, "step", Ae.replace_at_km[2]), E.disabled = C(l), k.disabled = C(l);
-			}), h("submit", b, m), mt(S, () => C(o), (e) => Y(o, e)), mt(E, () => C(s), (e) => Y(s, e)), T(e, a);
+			var O = X(T, 2);
+			$(b), Z(() => {
+				f(S, "maxlength", Pe.name[1]), S.disabled = F(c), f(w, "min", Pe.replace_at_km[0]), f(w, "max", Pe.replace_at_km[1]), f(w, "step", Pe.replace_at_km[2]), w.disabled = F(c), O.disabled = F(c);
+			}), me("submit", b, m), mt(S, () => F(i), (e) => K(i, e)), mt(w, () => F(o), (e) => K(o, e)), R(e, u);
 		},
 		$$slots: { default: !0 }
-	}), (e) => a = e, () => a), X(v);
+	}), (e) => r = e, () => r), Y(_);
 }
-R(["change", "click"]);
+B(["change", "click"]);
 // src/lib/ui/WorkoutDialog.svelte
-var Wr = $("<p class=\"msg\" role=\"status\"> </p>"), Gr = $("<p class=\"msg\" role=\"status\">Loading…</p>"), Kr = $("<span class=\"mini svelte-1uaoa1p\"> </span>"), qr = $("<span class=\"mini off svelte-1uaoa1p\"> </span>"), Jr = $("<div><dt class=\"svelte-1uaoa1p\"> </dt><dd class=\"svelte-1uaoa1p\"> </dd></div>"), Yr = $("<option disabled=\"\"> </option>"), Xr = $("<option> </option>"), Zr = $("<div class=\"shoe svelte-1uaoa1p\"><dt class=\"svelte-1uaoa1p\"><label>Shoe</label></dt><dd class=\"svelte-1uaoa1p\"><select class=\"svelte-1uaoa1p\"><!><!></select></dd></div>"), Qr = $("<dl class=\"svelte-1uaoa1p\"><!> <!></dl>"), $r = $("<p class=\"caption note svelte-1uaoa1p\"> </p>"), ei = $("<p> </p>"), ti = $("<p class=\"check svelte-1uaoa1p\"> </p>"), ni = $("<button type=\"button\">Not a run…</button>"), ri = $("<select aria-label=\"Change the type to\" class=\"svelte-1uaoa1p\"><option disabled=\"\">Choose a type</option><!><!></select>"), ii = $("<button type=\"button\" class=\"link svelte-1uaoa1p\">Clear decision</button>"), ai = $("<div class=\"acts review svelte-1uaoa1p\"><button type=\"button\">Counts for the plan day</button> <button type=\"button\">A run, not the programme</button> <!> <!> <!></div>"), oi = $("<h3 class=\"svelte-1uaoa1p\">Programme</h3> <!> <!>", 1), si = $("<p class=\"caption note svelte-1uaoa1p\">Map unavailable</p>"), ci = $("<div class=\"ph svelte-1uaoa1p\" aria-hidden=\"true\"></div>"), li = $("<h3 class=\"svelte-1uaoa1p\"> </h3> <!>", 1), ui = $("<!> <!>", 1), di = $("<li class=\"svelte-1uaoa1p\"><span class=\"zn svelte-1uaoa1p\"> <small class=\"svelte-1uaoa1p\"> </small></span> <span class=\"bar svelte-1uaoa1p\"><span class=\"svelte-1uaoa1p\"></span></span> <span class=\"num svelte-1uaoa1p\"> </span></li>"), fi = $("<h3 class=\"svelte-1uaoa1p\">Heart-rate zones</h3> <ul class=\"zones svelte-1uaoa1p\"></ul>", 1), pi = $("<tr><td class=\"svelte-1uaoa1p\"> </td><td class=\"svelte-1uaoa1p\"> </td><td class=\"svelte-1uaoa1p\"> </td><td class=\"svelte-1uaoa1p\"> </td><td class=\"svelte-1uaoa1p\"> </td></tr>"), mi = $("<h3 class=\"svelte-1uaoa1p\">Splits</h3> <table class=\"svelte-1uaoa1p\"><thead><tr><th class=\"svelte-1uaoa1p\">Km</th><th class=\"svelte-1uaoa1p\">Time</th><th class=\"svelte-1uaoa1p\"> </th><th class=\"svelte-1uaoa1p\">HR</th><th class=\"svelte-1uaoa1p\">Climb</th></tr></thead><tbody></tbody></table>", 1), hi = $("<span role=\"img\" aria-label=\"Record\">🏆</span>"), gi = $("<li class=\"svelte-1uaoa1p\"> <b class=\"svelte-1uaoa1p\"> </b><!></li>"), _i = $("<h3 class=\"svelte-1uaoa1p\">Exercises</h3> <ul class=\"gym svelte-1uaoa1p\"><!> <li class=\"vol svelte-1uaoa1p\">Total volume · <b class=\"svelte-1uaoa1p\"> </b></li></ul>", 1), vi = $("<span class=\"ask svelte-1uaoa1p\">Delete manual entry?</span> <button type=\"button\" class=\"btn\">Cancel</button> <button type=\"button\" class=\"btn danger svelte-1uaoa1p\">Delete</button>", 1), yi = $("<button type=\"button\"> </button>"), bi = $("<div class=\"acts svelte-1uaoa1p\"><!></div>"), xi = $("<p class=\"sub svelte-1uaoa1p\"> <!> <!></p> <!> <!> <!> <!> <!> <!> <!> <!>", 1);
-function Si(e, n) {
-	let r = oe();
-	H(n, !0);
-	let i = G(n, "shoes", 3, null), a = G(n, "reviewTypes", 19, () => ({})), o = () => import("./viz-CG7V1LzT.js"), s, c = K(null), u = K(null), f = K(null), p = K(null), m = K(null), h = K(!1), g = K(!1), _ = 0;
-	async function v(e) {
-		let t = s.show();
-		if (!t) return;
-		let r = ++_;
-		Y(c, e), Y(u, Y(f, Y(m, null))), Y(h, Y(g, !1), !0), t.scrollTop = 0;
+var ri = g("<p class=\"msg\" role=\"status\"> </p>"), ii = g("<p class=\"msg\" role=\"status\">Loading…</p>"), ai = g("<span class=\"mini svelte-1uaoa1p\"> </span>"), oi = g("<span class=\"mini off svelte-1uaoa1p\"> </span>"), si = g("<div><dt class=\"svelte-1uaoa1p\"> </dt><dd class=\"svelte-1uaoa1p\"> </dd></div>"), ci = g("<option disabled=\"\"> </option>"), li = g("<option> </option>"), ui = g("<div class=\"shoe svelte-1uaoa1p\"><dt class=\"svelte-1uaoa1p\"><label>Shoe</label></dt><dd class=\"svelte-1uaoa1p\"><select class=\"svelte-1uaoa1p\"><!><!></select></dd></div>"), di = g("<dl class=\"svelte-1uaoa1p\"><!> <!></dl>"), fi = g("<p class=\"caption note svelte-1uaoa1p\"> </p>"), pi = g("<p> </p>"), mi = g("<p class=\"check svelte-1uaoa1p\"> </p>"), hi = g("<button type=\"button\">Not a run…</button>"), gi = g("<select aria-label=\"Change the type to\" class=\"svelte-1uaoa1p\"><option disabled=\"\">Choose a type</option><!><!></select>"), _i = g("<button type=\"button\" class=\"link svelte-1uaoa1p\">Clear decision</button>"), vi = g("<div class=\"acts review svelte-1uaoa1p\"><button type=\"button\">Counts for the plan day</button> <button type=\"button\">A run, not the programme</button> <!> <!> <!></div>"), yi = g("<h3 class=\"svelte-1uaoa1p\">Programme</h3> <!> <!>", 1), bi = g("<p class=\"caption note svelte-1uaoa1p\">Map unavailable</p>"), xi = g("<div class=\"ph svelte-1uaoa1p\" aria-hidden=\"true\"></div>"), Si = g("<h3 class=\"svelte-1uaoa1p\"> </h3> <!>", 1), Ci = g("<!> <!>", 1), wi = g("<li class=\"svelte-1uaoa1p\"><span class=\"zn svelte-1uaoa1p\"> <small class=\"svelte-1uaoa1p\"> </small></span> <span class=\"bar svelte-1uaoa1p\"><span class=\"svelte-1uaoa1p\"></span></span> <span class=\"num svelte-1uaoa1p\"> </span></li>"), Ti = g("<h3 class=\"svelte-1uaoa1p\">Heart-rate zones</h3> <ul class=\"zones svelte-1uaoa1p\"></ul>", 1), Ei = g("<tr><td class=\"svelte-1uaoa1p\"> </td><td class=\"svelte-1uaoa1p\"> </td><td class=\"svelte-1uaoa1p\"> </td><td class=\"svelte-1uaoa1p\"> </td><td class=\"svelte-1uaoa1p\"> </td></tr>"), Di = g("<h3 class=\"svelte-1uaoa1p\">Splits</h3> <table class=\"svelte-1uaoa1p\"><thead><tr><th class=\"svelte-1uaoa1p\">Km</th><th class=\"svelte-1uaoa1p\">Time</th><th class=\"svelte-1uaoa1p\"> </th><th class=\"svelte-1uaoa1p\">HR</th><th class=\"svelte-1uaoa1p\">Climb</th></tr></thead><tbody></tbody></table>", 1), Oi = g("<span role=\"img\" aria-label=\"Record\">🏆</span>"), ki = g("<li class=\"svelte-1uaoa1p\"> <b class=\"svelte-1uaoa1p\"> </b><!></li>"), Ai = g("<h3 class=\"svelte-1uaoa1p\">Exercises</h3> <ul class=\"gym svelte-1uaoa1p\"><!> <li class=\"vol svelte-1uaoa1p\">Total volume · <b class=\"svelte-1uaoa1p\"> </b></li></ul>", 1), ji = g("<span class=\"ask svelte-1uaoa1p\">Delete manual entry?</span> <button type=\"button\" class=\"btn\">Cancel</button> <button type=\"button\" class=\"btn danger svelte-1uaoa1p\">Delete</button>", 1), Mi = g("<button type=\"button\"> </button>"), Ni = g("<div class=\"acts svelte-1uaoa1p\"><!></div>"), Pi = g("<p class=\"sub svelte-1uaoa1p\"> <!> <!></p> <!> <!> <!> <!> <!> <!> <!> <!>", 1);
+function Fi(e, t) {
+	let n = tt();
+	q(t, !0);
+	let i = V(t, "shoes", 3, null), o = V(t, "reviewTypes", 19, () => ({})), s = () => import("./viz-DbYEMtFv.js"), c, l = Q(null), u = Q(null), d = Q(null), p = Q(null), h = Q(null), g = Q(!1), _ = Q(!1), y = 0;
+	async function b(e) {
+		let n = c.show();
+		if (!n) return;
+		let r = ++y;
+		K(l, e), K(u, K(d, K(h, null))), K(g, K(_, !1), !0), n.scrollTop = 0;
 		try {
-			let t = await Oe(`workout?person=${encodeURIComponent(n.person)}&key=${encodeURIComponent(e.key)}`);
-			if (r !== _) return;
-			Y(u, t), (t.route?.length || t.series) && !C(p) && o().then((e) => Y(p, e), (e) => r === _ && Y(m, e));
+			let n = await ie(`workout?person=${encodeURIComponent(t.person)}&key=${encodeURIComponent(e.key)}`);
+			if (r !== y) return;
+			K(u, n), (n.route?.length || n.series) && !F(p) && s().then((e) => K(p, e), (e) => r === y && K(h, e));
 		} catch (e) {
-			r === _ && Y(f, e);
+			r === y && K(d, e);
 		}
 	}
-	function b() {
-		_++, Y(c, Y(u, null));
+	function x() {
+		y++, K(l, K(u, null));
 	}
-	let x = J(() => C(c) && `${n.person}/${C(c).key}`), S = J(() => C(x) && _t[C(x)]), w = J(() => {
-		if (!C(c)) return null;
-		let e = n.feed.find((e) => e.key === C(c).key) ?? {
-			...C(u)?.summary,
-			...C(c),
-			excluded: vt[C(x)] ?? C(c).excluded ?? !1
+	let S = W(() => F(l) && `${t.person}/${F(l).key}`), C = W(() => F(S) && Ct[F(S)]), w = W(() => {
+		if (!F(l)) return null;
+		let e = t.feed.find((e) => e.key === F(l).key) ?? {
+			...F(u)?.summary,
+			...F(l),
+			excluded: wt[F(S)] ?? F(l).excluded ?? !1
 		};
-		return C(S) && C(S).want !== null ? {
+		return F(C) && F(C).want !== null ? {
 			...e,
-			excluded: C(S).want
+			excluded: F(C).want
 		} : e;
-	}), E = J(() => C(u) && C(w) ? Me(n.viewer, n.person, C(w)) : {
+	}), T = W(() => F(u) && F(w) ? Le(t.viewer, t.person, F(w)) : {
 		remove: null,
 		shoe: !1
-	}), O = J(() => C(E).shoe && i() ? Te(i(), n.runShoes?.[C(c).key]) : null), k = J(() => C(u) && et(C(u).summary)), A = J(() => C(u) ? ge(C(u)).filter(([e]) => !(e === "Shoe" && C(O)?.options.length)) : []), j = J(() => C(u) && Ue(C(u))), M = J(() => C(u) && Ee(C(u).zones, C(u).max_hr)), ee = J(() => C(u) ? Se(C(u)) : []), F = J(() => C(u) && Ke(C(u).gym)), te = J(() => C(u) && it(C(u))), ne = J(() => C(w)?.check ?? null), L = J(() => C(w)?.review ?? null), ie = J(() => a()[C(w)?.source] ?? []), R = J(() => C(w)?.km && C(w).minutes ? C(w).km / (C(w).minutes / 60) : null), ae = (e) => e.status === 404 ? "Workout not found" : e.status === 503 ? "Waiting for fitbridge" : "Couldn't reach Home Assistant";
+	}), D = W(() => F(T).shoe && i() ? ve(i(), t.runShoes?.[F(l).key]) : null), k = W(() => F(u) && it(F(u).summary)), j = W(() => F(u) ? _e(F(u)).filter(([e]) => !(e === "Shoe" && F(D)?.options.length)) : []), M = W(() => F(u) && qe(F(u))), N = W(() => F(u) && ke(F(u).zones, F(u).max_hr)), P = W(() => F(u) ? we(F(u)) : []), ee = W(() => F(u) && Xe(F(u).gym)), te = W(() => F(u) && ct(F(u))), re = W(() => F(w)?.check ?? null), I = W(() => F(w)?.review ?? null), ae = W(() => o()[F(w)?.source] ?? []), L = W(() => F(w)?.km && F(w).minutes ? F(w).km / (F(w).minutes / 60) : null), oe = (e) => e.status === 404 ? "Workout not found" : e.status === 503 ? "Waiting for fitbridge" : "Couldn't reach Home Assistant";
 	async function se(e) {
-		let t = e.currentTarget;
-		await Ft(n.person, C(c).key, Number(t.value)) || (t.value = String(C(O).value));
+		let n = e.currentTarget;
+		await Vt(t.person, F(l).key, Number(n.value)) || (n.value = String(F(D).value));
 	}
-	let ce = (e, t = null, r = "") => Pt(n.person, C(c).key, e, t, r);
+	let ce = (e, n = null, r = "") => Bt(t.person, F(l).key, e, n, r);
 	async function le(e) {
 		let t = e.currentTarget.value;
-		await ce("type", t, C(ie).find((e) => e.match === t)?.name ?? t);
+		await ce("type", t, F(ae).find((e) => e.match === t)?.name ?? t);
 	}
-	let ue = {
+	let de = {
 		remove: "Remove",
 		restore: "Restore",
 		delete: "Delete"
 	};
-	function de() {
-		C(E).remove === "delete" ? Y(h, !0) : At(n.person, C(c).key, C(E).remove);
+	function fe() {
+		F(T).remove === "delete" ? K(g, !0) : It(t.person, F(l).key, F(T).remove);
 	}
-	var fe = { open: v };
+	var B = { open: b };
 	{
-		let i = J(() => C(k)?.title ?? C(c)?.name ?? "Workout");
-		je(dr(e, {
+		let i = W(() => F(k)?.title ?? F(l)?.name ?? "Workout");
+		U(jn(e, {
 			get title() {
-				return C(i);
+				return F(i);
 			},
 			drag: !0,
 			wide: !0,
-			onclose: b,
+			onclose: x,
 			children: (e, i) => {
-				var a = I(), o = t(a), _ = (e) => {
-					var t = Wr(), n = U(t, !0);
-					B((e) => y(n, e), [() => ae(C(f))]), T(e, t);
-				}, v = (e) => {
-					var t = Gr();
-					T(e, t);
+				var o = ue(), s = H(o), y = (e) => {
+					var t = ri(), n = J(t, !0);
+					Z((e) => v(n, e), [() => oe(F(d))]), R(e, t);
 				}, b = (e) => {
-					var i = xi(), a = t(i), o = P(a), f = Z(o), _ = (e) => {
-						var t = Kr(), n = U(t, !0);
-						B(() => y(n, C(k).plan)), T(e, t);
+					var t = ii();
+					R(e, t);
+				}, x = (e) => {
+					var i = Pi(), o = H(i), s = G(o), d = X(s), y = (e) => {
+						var t = ai(), n = J(t, !0);
+						Z(() => v(n, F(k).plan)), R(e, t);
 					};
-					N(f, (e) => {
-						C(k).plan && e(_);
+					a(d, (e) => {
+						F(k).plan && e(y);
 					});
-					var v = Z(f, 2), b = (e) => {
-						var t = qr(), n = U(t, !0);
-						B((e) => y(n, e), [() => ut(C(w)).label]), T(e, t);
-					}, x = J(() => C(w) && ut(C(w)).label);
-					N(v, (e) => {
-						C(x) && e(b);
-					}), W(a);
-					var ae = Z(a, 2), oe = (e) => {
-						var t = Qr(), n = P(t);
-						q(n, 17, () => C(A), ([e, t]) => e, (e, t) => {
-							var n = J(() => Ve(C(t), 2));
-							let r = () => C(n)[0], i = () => C(n)[1];
-							var a = Jr(), o = P(a), s = U(o, !0), c = Z(o), l = U(c, !0);
-							W(a), B(() => {
-								y(s, r()), y(l, i());
-							}), T(e, a);
+					var b = X(d, 2), x = (e) => {
+						var t = oi(), n = J(t, !0);
+						Z((e) => v(n, e), [() => ft(F(w)).label]), R(e, t);
+					}, S = W(() => F(w) && ft(F(w)).label);
+					a(b, (e) => {
+						F(S) && e(x);
+					}), $(o);
+					var ie = X(o, 2), oe = (e) => {
+						var t = di(), i = G(t);
+						E(i, 17, () => F(j), ([e, t]) => e, (e, t) => {
+							var n = W(() => be(F(t), 2));
+							let r = () => F(n)[0], i = () => F(n)[1];
+							var a = si(), o = G(a), s = J(o, !0), c = X(o), l = J(c, !0);
+							$(a), Z(() => {
+								v(s, r()), v(l, i());
+							}), R(e, a);
 						});
-						var i = Z(n, 2), a = (e) => {
-							var t = Zr(), n = P(t), i = U(n), a = Z(n), o = P(a), s = P(o), c = (e) => {
-								var t = Yr(), n = U(t, !0);
-								t.value = t.__value = "", B(() => y(n, C(O).extra)), T(e, t);
+						var o = X(i, 2), s = (e) => {
+							var t = ui(), i = G(t), o = J(i), s = X(i), c = G(s), l = G(c), u = (e) => {
+								var t = ci(), n = J(t, !0);
+								t.value = t.__value = "", Z(() => v(n, F(D).extra)), R(e, t);
 							};
-							N(s, (e) => {
-								C(O).extra && e(c);
+							a(l, (e) => {
+								F(D).extra && e(u);
 							});
-							var l = Z(s);
-							q(l, 17, () => C(O).options, (e) => e.id, (e, t) => {
-								var n = Xr(), r = U(n, !0), i = {};
-								B(() => {
-									y(r, C(t).label), i !== (i = C(t).id) && (n.value = (n.__value = i) ?? "");
-								}), T(e, n);
-							}), W(o);
-							var u;
-							dt(o), W(a), W(t), B(() => {
-								Q(i, "for", `${r}-shoe`), Q(o, "id", `${r}-shoe`), u !== (u = C(O).value) && (o.value = (o.__value = u) ?? "", re(o, u));
-							}), z("change", o, se), T(e, t);
+							var d = X(l);
+							E(d, 17, () => F(D).options, (e) => e.id, (e, t) => {
+								var n = li(), r = J(n, !0), i = {};
+								Z(() => {
+									v(r, F(t).label), i !== (i = F(t).id) && (n.value = (n.__value = i) ?? "");
+								}), R(e, n);
+							}), $(c);
+							var p;
+							r(c), $(s), $(t), Z(() => {
+								f(o, "for", `${n}-shoe`), f(c, "id", `${n}-shoe`), p !== (p = F(D).value) && (c.value = (c.__value = p) ?? "", Be(c, p));
+							}), z("change", c, se), R(e, t);
 						};
-						N(i, (e) => {
-							C(O)?.options.length && e(a);
-						}), W(t), T(e, t);
+						a(o, (e) => {
+							F(D)?.options.length && e(s);
+						}), $(t), R(e, t);
 					};
-					N(ae, (e) => {
-						(C(A).length || C(O)?.options.length) && e(oe);
+					a(ie, (e) => {
+						(F(j).length || F(D)?.options.length) && e(oe);
 					});
-					var fe = Z(ae, 2), pe = (e) => {
-						var t = $r(), n = U(t, !0);
-						B((e) => y(n, e), [() => be(C(u).note)]), T(e, t);
-					}, me = J(() => be(C(u).note));
-					N(fe, (e) => {
-						C(me) && e(pe);
+					var B = X(ie, 2), pe = (e) => {
+						var t = fi(), n = J(t, !0);
+						Z((e) => v(n, e), [() => xe(F(u).note)]), R(e, t);
+					}, me = W(() => xe(F(u).note));
+					a(B, (e) => {
+						F(me) && e(pe);
 					});
-					var he = Z(fe, 2), ge = (e) => {
-						var n = oi(), r = Z(t(n), 2), i = (e) => {
-							var t = ei();
+					var he = X(B, 2), V = (e) => {
+						var t = yi(), n = X(H(t), 2), i = (e) => {
+							var t = pi();
 							let n;
-							var r = U(t, !0);
-							B((e) => {
-								n = l(t, 1, "check svelte-1uaoa1p", null, n, { warn: C(w).needs_review }), y(r, e);
-							}, [() => De(C(ne), C(R), C(w).km)]), T(e, t);
-						}, a = (e) => {
-							var t = ti(), n = U(t);
-							B((e) => y(n, `Changed to ${e ?? ""}`), [() => C(ie).find((e) => e.match === C(L).type_match)?.name ?? C(L).type_match]), T(e, t);
-						};
-						N(r, (e) => {
-							C(ne) ? e(i) : C(L).decision === "type" && e(a, 1);
-						});
-						var o = Z(r, 2), s = (e) => {
-							var t = ai(), n = P(t);
-							let r;
-							var i = Z(n, 2);
-							let a;
-							var o = Z(i, 2), s = (e) => {
-								var t = ni();
-								let n;
-								B(() => {
-									n = l(t, 1, "btn svelte-1uaoa1p", null, n, { on: C(L)?.decision === "type" }), Q(t, "aria-pressed", C(L)?.decision === "type");
-								}), z("click", t, () => Y(g, !C(g))), T(e, t);
-							};
-							N(o, (e) => {
-								C(ie).length && e(s);
-							});
-							var c = Z(o, 2), u = (e) => {
-								var t = ri(), n = P(t);
-								n.value = n.__value = "";
-								var r = Z(n), i = (e) => {
-									var t = Xr(), n = U(t, !0), r = {};
-									B(() => {
-										y(n, C(L).type_match), r !== (r = C(L).type_match) && (t.value = (t.__value = r) ?? "");
-									}), T(e, t);
-								}, a = J(() => C(L)?.type_match && !C(ie).some((e) => e.match === C(L).type_match));
-								N(r, (e) => {
-									C(a) && e(i);
-								});
-								var o = Z(r);
-								q(o, 17, () => C(ie), (e) => e.match, (e, t) => {
-									var n = Xr(), r = U(n, !0), i = {};
-									B(() => {
-										y(r, C(t).name), i !== (i = C(t).match) && (n.value = (n.__value = i) ?? "");
-									}), T(e, n);
-								}), W(t);
-								var s;
-								dt(t), B(() => {
-									s !== (s = C(L)?.decision === "type" ? C(L).type_match : "") && (t.value = (t.__value = s) ?? "", re(t, s));
-								}), z("change", t, le), T(e, t);
-							};
-							N(c, (e) => {
-								(C(g) || C(L)?.decision === "type") && e(u);
-							});
-							var d = Z(c, 2), f = (e) => {
-								var t = ii();
-								z("click", t, () => ce(null)), T(e, t);
-							};
-							N(d, (e) => {
-								C(L) && e(f);
-							}), W(t), B(() => {
-								r = l(n, 1, "btn svelte-1uaoa1p", null, r, { on: C(L)?.decision === "plan" }), Q(n, "aria-pressed", C(L)?.decision === "plan"), a = l(i, 1, "btn svelte-1uaoa1p", null, a, { on: C(L)?.decision === "run" }), Q(i, "aria-pressed", C(L)?.decision === "run");
-							}), z("click", n, () => ce("plan", null, C(ne)?.label ?? "the plan day")), z("click", i, () => ce("run")), T(e, t);
-						};
-						N(o, (e) => {
-							C(E).remove !== null && (C(w).needs_review || C(L)) && e(s);
-						}), T(e, n);
-					};
-					N(he, (e) => {
-						(C(ne) || C(L)) && e(ge);
-					});
-					var _e = Z(he, 2), ve = (e) => {
-						var n = I(), r = t(n), i = (e) => {
-							var t = si();
-							T(e, t);
-						}, a = (e) => {
-							var t = ci();
-							let n;
-							B(() => n = d(t, "", n, { height: `${C(u).route?.length ? 220 : 0}px` })), T(e, t);
+							var r = J(t, !0);
+							Z((e) => {
+								n = A(t, 1, "check svelte-1uaoa1p", null, n, { warn: F(w).needs_review }), v(r, e);
+							}, [() => je(F(re), F(L), F(w).km)]), R(e, t);
 						}, o = (e) => {
-							var n = ui(), r = t(n), i = (e) => {
-								var n = I(), r = t(n);
+							var t = mi(), n = J(t);
+							Z((e) => v(n, `Changed to ${e ?? ""}`), [() => F(ae).find((e) => e.match === F(I).type_match)?.name ?? F(I).type_match]), R(e, t);
+						};
+						a(n, (e) => {
+							F(re) ? e(i) : F(I).decision === "type" && e(o, 1);
+						});
+						var s = X(n, 2), c = (e) => {
+							var t = vi(), n = G(t);
+							let i;
+							var o = X(n, 2);
+							let s;
+							var c = X(o, 2), l = (e) => {
+								var t = hi();
+								let n;
+								Z(() => {
+									n = A(t, 1, "btn svelte-1uaoa1p", null, n, { on: F(I)?.decision === "type" }), f(t, "aria-pressed", F(I)?.decision === "type");
+								}), z("click", t, () => K(_, !F(_))), R(e, t);
+							};
+							a(c, (e) => {
+								F(ae).length && e(l);
+							});
+							var u = X(c, 2), d = (e) => {
+								var t = gi(), n = G(t);
+								n.value = n.__value = "";
+								var i = X(n), o = (e) => {
+									var t = li(), n = J(t, !0), r = {};
+									Z(() => {
+										v(n, F(I).type_match), r !== (r = F(I).type_match) && (t.value = (t.__value = r) ?? "");
+									}), R(e, t);
+								}, s = W(() => F(I)?.type_match && !F(ae).some((e) => e.match === F(I).type_match));
+								a(i, (e) => {
+									F(s) && e(o);
+								});
+								var c = X(i);
+								E(c, 17, () => F(ae), (e) => e.match, (e, t) => {
+									var n = li(), r = J(n, !0), i = {};
+									Z(() => {
+										v(r, F(t).name), i !== (i = F(t).match) && (n.value = (n.__value = i) ?? "");
+									}), R(e, n);
+								}), $(t);
+								var l;
+								r(t), Z(() => {
+									l !== (l = F(I)?.decision === "type" ? F(I).type_match : "") && (t.value = (t.__value = l) ?? "", Be(t, l));
+								}), z("change", t, le), R(e, t);
+							};
+							a(u, (e) => {
+								(F(_) || F(I)?.decision === "type") && e(d);
+							});
+							var p = X(u, 2), m = (e) => {
+								var t = _i();
+								z("click", t, () => ce(null)), R(e, t);
+							};
+							a(p, (e) => {
+								F(I) && e(m);
+							}), $(t), Z(() => {
+								i = A(n, 1, "btn svelte-1uaoa1p", null, i, { on: F(I)?.decision === "plan" }), f(n, "aria-pressed", F(I)?.decision === "plan"), s = A(o, 1, "btn svelte-1uaoa1p", null, s, { on: F(I)?.decision === "run" }), f(o, "aria-pressed", F(I)?.decision === "run");
+							}), z("click", n, () => ce("plan", null, F(re)?.label ?? "the plan day")), z("click", o, () => ce("run")), R(e, t);
+						};
+						a(s, (e) => {
+							F(T).remove !== null && (F(w).needs_review || F(I)) && e(c);
+						}), R(e, t);
+					};
+					a(he, (e) => {
+						(F(re) || F(I)) && e(V);
+					});
+					var _e = X(he, 2), ve = (e) => {
+						var t = ue(), n = H(t), r = (e) => {
+							var t = bi();
+							R(e, t);
+						}, i = (e) => {
+							var t = xi();
+							let n;
+							Z(() => n = O(t, "", n, { height: `${F(u).route?.length ? 220 : 0}px` })), R(e, t);
+						}, o = (e) => {
+							var t = Ci(), n = H(t), r = (e) => {
+								var t = ue(), n = H(t);
 								{
-									let e = J(() => Le(C(u)) ? "run" : "gym");
-									Ie(r, () => C(p).MapView, (t, n) => {
+									let e = W(() => Ue(F(u)) ? "run" : "gym");
+									m(n, () => F(p).MapView, (t, n) => {
 										n(t, {
 											get route() {
-												return C(u).route;
+												return F(u).route;
 											},
 											get kind() {
-												return C(e);
+												return F(e);
 											}
 										});
 									});
 								}
-								T(e, n);
+								R(e, t);
 							};
-							N(r, (e) => {
-								C(u).route?.length && e(i);
+							a(n, (e) => {
+								F(u).route?.length && e(r);
 							});
-							var a = Z(r, 2);
-							q(a, 17, () => C(j)?.list ?? [], (e) => e.label, (e, n) => {
-								var r = li(), i = t(r), a = U(i, !0), o = Z(i, 2);
-								Ie(o, () => C(p).Chart, (e, t) => {
-									t(e, {
+							var i = X(n, 2);
+							E(i, 17, () => F(M)?.list ?? [], (e) => e.label, (e, t) => {
+								var n = Si(), r = H(n), i = J(r, !0), a = X(r, 2);
+								m(a, () => F(p).Chart, (e, n) => {
+									n(e, {
 										get x() {
-											return C(j).x;
+											return F(M).x;
 										},
 										get label() {
-											return C(n).label;
+											return F(t).label;
 										},
 										get values() {
-											return C(n).values;
+											return F(t).values;
 										},
 										get color() {
-											return C(n).color;
+											return F(t).color;
 										},
 										get fmt() {
-											return C(n).fmt;
+											return F(t).fmt;
 										}
 									});
-								}), B(() => y(a, C(n).label)), T(e, r);
-							}), T(e, n);
+								}), Z(() => v(i, F(t).label)), R(e, n);
+							}), R(e, t);
 						};
-						N(r, (e) => {
-							C(m) ? e(i) : C(p) ? e(o, -1) : e(a, 1);
-						}), T(e, n);
+						a(n, (e) => {
+							F(h) ? e(r) : F(p) ? e(o, -1) : e(i, 1);
+						}), R(e, t);
 					};
-					N(_e, (e) => {
-						(C(u).route?.length || C(j)?.list.length) && e(ve);
+					a(_e, (e) => {
+						(F(u).route?.length || F(M)?.list.length) && e(ve);
 					});
-					var ye = Z(_e, 2), V = (e) => {
-						var n = fi(), r = Z(t(n), 2);
-						q(r, 21, () => C(M), (e) => e.zone, (e, t) => {
-							var n = di(), r = P(n), i = P(r), a = Z(i), o = U(a, !0);
-							W(r);
-							var s = Z(r, 2), c = P(s);
+					var ye = X(_e, 2), U = (e) => {
+						var t = Ti(), n = X(H(t), 2);
+						E(n, 21, () => F(N), (e) => e.zone, (e, t) => {
+							var n = wi(), r = G(n), i = G(r), a = X(i), o = J(a, !0);
+							$(r);
+							var s = X(r, 2), c = G(s);
 							let l;
-							W(s);
-							var u = Z(s, 2), f = U(u);
-							W(n), B(() => {
-								y(i, `${C(t).zone ?? ""} `), y(o, C(t).bpm), l = d(c, "", l, { width: `${C(t).pct ?? ""}%` }), y(f, `${C(t).time ?? ""} · ${C(t).pct ?? ""}%`);
-							}), T(e, n);
-						}), W(r), T(e, n);
+							$(s);
+							var u = X(s, 2), d = J(u);
+							$(n), Z(() => {
+								v(i, `${F(t).zone ?? ""} `), v(o, F(t).bpm), l = O(c, "", l, { width: `${F(t).pct ?? ""}%` }), v(d, `${F(t).time ?? ""} · ${F(t).pct ?? ""}%`);
+							}), R(e, n);
+						}), $(n), R(e, t);
 					};
-					N(ye, (e) => {
-						C(M) && e(V);
+					a(ye, (e) => {
+						F(N) && e(U);
 					});
-					var H = Z(ye, 2), xe = (e) => {
-						var n = mi(), r = Z(t(n), 2), i = P(r), a = P(i), o = Z(P(a), 2), s = U(o, !0);
-						Ce(2), W(a), W(i);
-						var c = Z(i);
-						q(c, 21, () => C(ee), D, (e, t) => {
-							var n = pi(), r = P(n), i = U(r, !0), a = Z(r), o = U(a, !0), s = Z(a), c = U(s, !0), l = Z(s), u = U(l, !0), d = Z(l), f = U(d, !0);
-							W(n), B(() => {
-								y(i, C(t).km), y(o, C(t).time), y(c, C(t).pace), y(u, C(t).hr), y(f, C(t).climb);
-							}), T(e, n);
-						}), W(c), W(r), B(() => y(s, C(te) ? "km/h" : "Pace")), T(e, n);
+					var Se = X(ye, 2), Ce = (e) => {
+						var t = Di(), n = X(H(t), 2), r = G(n), i = G(r), a = X(G(i), 2), o = J(a, !0);
+						ge(2), $(i), $(r);
+						var s = X(r);
+						E(s, 21, () => F(P), ne, (e, t) => {
+							var n = Ei(), r = G(n), i = J(r, !0), a = X(r), o = J(a, !0), s = X(a), c = J(s, !0), l = X(s), u = J(l, !0), d = X(l), f = J(d, !0);
+							$(n), Z(() => {
+								v(i, F(t).km), v(o, F(t).time), v(c, F(t).pace), v(u, F(t).hr), v(f, F(t).climb);
+							}), R(e, n);
+						}), $(s), $(n), Z(() => v(o, F(te) ? "km/h" : "Pace")), R(e, t);
 					};
-					N(H, (e) => {
-						C(ee).length && e(xe);
+					a(Se, (e) => {
+						F(P).length && e(Ce);
 					});
-					var Se = Z(H, 2), we = (e) => {
-						var n = _i(), r = Z(t(n), 2), i = P(r);
-						q(i, 17, () => C(F).exercises, D, (e, t) => {
-							var n = gi(), r = P(n), i = Z(r), a = U(i, !0), o = Z(i), s = (e) => {
-								var t = hi();
-								T(e, t);
+					var we = X(Se, 2), Te = (e) => {
+						var t = Ai(), n = X(H(t), 2), r = G(n);
+						E(r, 17, () => F(ee).exercises, ne, (e, t) => {
+							var n = ki(), r = G(n), i = X(r), o = J(i, !0), s = X(i), c = (e) => {
+								var t = Oi();
+								R(e, t);
 							};
-							N(o, (e) => {
-								C(t).record && e(s);
-							}), W(n), B(() => {
-								y(r, `${C(t).name ?? ""} · `), y(a, C(t).set);
-							}), T(e, n);
+							a(s, (e) => {
+								F(t).record && e(c);
+							}), $(n), Z(() => {
+								v(r, `${F(t).name ?? ""} · `), v(o, F(t).set);
+							}), R(e, n);
 						});
-						var a = Z(i, 2), o = Z(P(a)), s = U(o, !0);
-						W(a), W(r), B(() => y(s, C(F).volume)), T(e, n);
+						var i = X(r, 2), o = X(G(i)), s = J(o, !0);
+						$(i), $(n), Z(() => v(s, F(ee).volume)), R(e, t);
 					};
-					N(Se, (e) => {
-						C(F) && e(we);
+					a(we, (e) => {
+						F(ee) && e(Te);
 					});
-					var Te = Z(Se, 2), Ee = (e) => {
-						var r = bi(), i = P(r), a = (e) => {
-							var r = vi(), i = Z(t(r), 2), a = Z(i, 2);
-							z("click", i, () => Y(h, !1)), z("click", a, () => (At(n.person, C(c).key, "remove"), s.close())), T(e, r);
+					var Ee = X(we, 2), De = (e) => {
+						var n = Ni(), r = G(n), i = (e) => {
+							var n = ji(), r = X(H(n), 2), i = X(r, 2);
+							z("click", r, () => K(g, !1)), z("click", i, () => (It(t.person, F(l).key, "remove"), c.close())), R(e, n);
 						}, o = (e) => {
-							var t = yi();
+							var t = Mi();
 							let n;
-							var r = U(t, !0);
-							B(() => {
-								n = l(t, 1, "btn svelte-1uaoa1p", null, n, { danger: C(E).remove !== "restore" }), y(r, ue[C(E).remove]);
-							}), z("click", t, de), T(e, t);
+							var r = J(t, !0);
+							Z(() => {
+								n = A(t, 1, "btn svelte-1uaoa1p", null, n, { danger: F(T).remove !== "restore" }), v(r, de[F(T).remove]);
+							}), z("click", t, fe), R(e, t);
 						};
-						N(i, (e) => {
-							C(h) ? e(a) : e(o, -1);
-						}), W(r), T(e, r);
+						a(r, (e) => {
+							F(g) ? e(i) : e(o, -1);
+						}), $(n), R(e, n);
 					};
-					N(Te, (e) => {
-						C(E).remove && C(S)?.want !== null && e(Ee);
-					}), B(() => y(o, `${C(k).date ?? ""} · ${C(k).time ?? ""} · ${C(k).duration ?? ""} `)), T(e, i);
+					a(Ee, (e) => {
+						F(T).remove && F(C)?.want !== null && e(De);
+					}), Z(() => v(s, `${F(k).date ?? ""} · ${F(k).time ?? ""} · ${F(k).duration ?? ""} `)), R(e, i);
 				};
-				N(o, (e) => {
-					C(f) ? e(_) : C(u) ? e(b, -1) : e(v, 1);
-				}), T(e, a);
+				a(s, (e) => {
+					F(d) ? e(y) : F(u) ? e(x, -1) : e(b, 1);
+				}), R(e, o);
 			},
 			$$slots: { default: !0 }
-		}), (e) => s = e, () => s);
+		}), (e) => c = e, () => c);
 	}
-	return X(fe);
+	return Y(B);
 }
-R(["change", "click"]);
+B(["change", "click"]);
 // src/lib/ui/Details.svelte
-var Ci = $("<button type=\"button\" class=\"btn choose press svelte-1341oik\">Choose a plan</button>"), wi = $("<section><h2 class=\"heading svelte-1341oik\">Plan</h2> <!></section>"), Ti = $("<button type=\"button\" class=\"manage press svelte-1341oik\">Manage</button>"), Ei = $("<p class=\"caption none svelte-1341oik\">No shoes yet.</p>"), Di = $("<section><h2 class=\"heading svelte-1341oik\">Shoes <!></h2> <!></section> <!>", 1), Oi = $("<!> <section><h2 class=\"heading svelte-1341oik\">Activity</h2> <!></section> <section><h2 class=\"heading svelte-1341oik\">Badges <small class=\"svelte-1341oik\"> </small></h2> <!></section> <section><h2 class=\"heading svelte-1341oik\">Progress</h2> <!></section> <!> <!> <!>", 1);
-function ki(e, n) {
-	let r = oe();
-	H(n, !0);
-	let i = G(n, "people", 19, () => ({})), a = G(n, "connect", 3, null), o = G(n, "reviewTypes", 19, () => ({})), s = J(() => S(n.person.pbs)), c = J(() => Ge(n.person, n.canEdit)), l = K(void 0), u = K(void 0), d = (e) => C(u).open(e), f = K(null), p = K(void 0);
-	async function m() {
-		Y(f, null), await Qe(), C(p)?.querySelector("button")?.focus();
+var Ii = g("<button type=\"button\" class=\"btn choose press svelte-1341oik\">Choose a plan</button>"), Li = g("<section><h2 class=\"heading svelte-1341oik\">Plan</h2> <!></section>"), Ri = g("<button type=\"button\" class=\"manage press svelte-1341oik\">+ Log</button>"), zi = g("<button type=\"button\" class=\"manage press svelte-1341oik\">Manage</button>"), Bi = g("<p class=\"caption none svelte-1341oik\">No shoes yet.</p>"), Vi = g("<section><h2 class=\"heading svelte-1341oik\">Shoes <!></h2> <!></section> <!>", 1), Hi = g("<!> <section><h2 class=\"heading svelte-1341oik\">Activity <!></h2> <!></section> <section><h2 class=\"heading svelte-1341oik\">Badges <small class=\"svelte-1341oik\"> </small></h2> <!></section> <section><h2 class=\"heading svelte-1341oik\">Progress</h2> <!></section> <!> <!> <!> <!>", 1);
+function Ui(e, n) {
+	let r = tt();
+	q(n, !0);
+	let i = V(n, "people", 19, () => ({})), o = V(n, "connect", 3, null), s = V(n, "reviewTypes", 19, () => ({})), c = W(() => pe(n.person.pbs)), l = W(() => at(n.person, n.canEdit)), u = Q(void 0), d = Q(void 0), p = Q(void 0), m = (e) => F(d).open(e), h = Q(null), g = Q(void 0);
+	async function _() {
+		K(h, null), await t(), F(g)?.querySelector("button")?.focus();
 	}
-	var h = I(), g = t(h), _ = (e) => {
+	var y = ue(), b = H(y), x = (e) => {
 		{
-			let t = J(() => C(f).reopen ?? null);
-			nr(e, {
+			let t = W(() => F(h).reopen ?? null);
+			wr(e, {
 				get person() {
 					return n.id;
 				},
@@ -1539,59 +1639,66 @@ function ki(e, n) {
 					return i();
 				},
 				get reopen() {
-					return C(t);
+					return F(t);
 				},
-				onback: m,
-				onbuild: (e, t) => Y(f, {
+				onback: _,
+				onbuild: (e, t) => K(h, {
 					from: e,
 					mode: t
 				}, !0)
 			});
 		}
-	}, v = (e) => {
-		Bn(e, {
+	}, S = (e) => {
+		cr(e, {
 			get from() {
-				return C(f).from;
+				return F(h).from;
 			},
 			get mode() {
-				return C(f).mode;
+				return F(h).mode;
 			},
-			onback: () => Y(f, {
+			onback: () => K(h, {
 				pick: !0,
 				reopen: {
-					id: C(f).from?.id,
-					mode: C(f).mode
+					id: F(h).from?.id,
+					mode: F(h).mode
 				}
 			}, !0)
 		});
-	}, b = (e) => {
-		var i = Oi(), m = t(i), h = (e) => {
-			var t = wi(), i = P(t), a = Z(i, 2), o = (e) => {
-				wn(e, {
+	}, C = (e) => {
+		var t = Hi(), i = H(t), _ = (e) => {
+			var t = Li(), i = G(t), o = X(i, 2), s = (e) => {
+				Kn(e, {
 					get plan() {
 						return n.person.plan;
 					},
 					get canEdit() {
 						return n.canEdit;
 					},
-					onchange: () => Y(f, { pick: !0 }, !0)
+					onchange: () => K(h, { pick: !0 }, !0)
 				});
-			}, s = (e) => {
-				var t = Ci();
-				z("click", t, () => Y(f, { pick: !0 }, !0)), T(e, t);
+			}, c = (e) => {
+				var t = Ii();
+				z("click", t, () => K(h, { pick: !0 }, !0)), R(e, t);
 			};
-			N(a, (e) => {
-				n.person.plan ? e(o) : e(s, -1);
-			}), W(t), je(t, (e) => Y(p, e), () => C(p)), B(() => {
-				Q(t, "aria-labelledby", `${r}-plan`), Q(i, "id", `${r}-plan`);
-			}), T(e, t);
+			a(o, (e) => {
+				n.person.plan ? e(s) : e(c, -1);
+			}), $(t), U(t, (e) => K(g, e), () => F(g)), Z(() => {
+				f(t, "aria-labelledby", `${r}-plan`), f(i, "id", `${r}-plan`);
+			}), R(e, t);
 		};
-		N(m, (e) => {
-			(n.person.plan || n.canEdit) && e(h);
+		a(i, (e) => {
+			(n.person.plan || n.canEdit) && e(_);
 		});
-		var g = Z(m, 2), _ = P(g), v = Z(_, 2);
-		k(v, () => n.id, (e) => {
-			hn(e, {
+		var y = X(i, 2), b = G(y), x = X(G(b)), S = (e) => {
+			var t = Ri();
+			z("click", t, () => F(p).open()), R(e, t);
+		};
+		a(x, (e) => {
+			n.canEdit && e(S);
+		}), $(b);
+		var C = X(b, 2);
+		xt(C, () => n.id, (e) => {
+			Sn(e, {
 				get person() {
 					return n.id;
 				},
@@ -1599,26 +1706,39 @@ function ki(e, n) {
 					return n.person.feed;
 				},
 				get records() {
-					return C(s);
+					return F(c);
 				},
-				onopen: d
+				onopen: m
 			});
-		}), W(g);
-		var b = Z(g, 2), x = P(b), S = Z(P(x)), w = U(S);
-		W(x), $t(Z(x, 2), { get badges() {
+		}), $(y);
+		var w = X(y, 2), T = G(w), E = X(G(T)), D = J(E);
+		$(T), sn(X(T, 2), { get badges() {
 			return n.person.badges;
-		} }), W(b);
-		var E = Z(b, 2), D = P(E);
-		Or(Z(D, 2), {
+		} }), $(w);
+		var O = X(w, 2), k = G(O);
+		Vr(X(k, 2), {
 			get person() {
 				return n.person;
 			},
-			onopen: d
-		}), W(E);
-		var O = Z(E, 2);
+			onopen: m
+		}), $(O);
+		var A = X(O, 2), j = (e) => {
+			U(Ln(e, {
+				get person() {
+					return n.id;
+				},
+				get plan() {
+					return n.person.plan;
+				}
+			}), (e) => K(p, e, !0), () => F(p));
+		};
+		a(A, (e) => {
+			n.canEdit && e(j);
+		});
+		var M = X(A, 2);
 		{
-			let e = J(() => C(c) ? n.person.shoes : null);
-			je(Si(O, {
+			let e = W(() => F(l) ? n.person.shoes : null);
+			U(Fi(M, {
 				get person() {
 					return n.id;
 				},
@@ -1629,58 +1749,58 @@ function ki(e, n) {
 					return n.viewer;
 				},
 				get shoes() {
-					return C(e);
+					return F(e);
 				},
 				get runShoes() {
 					return n.person.run_shoes;
 				},
 				get reviewTypes() {
-					return o();
+					return s();
 				}
-			}), (e) => Y(u, e, !0), () => C(u));
+			}), (e) => K(d, e, !0), () => F(d));
 		}
-		var A = Z(O, 2), j = (e) => {
-			var i = Di(), a = t(i), o = P(a), s = Z(P(o)), u = (e) => {
-				var t = Ti();
-				z("click", t, () => C(l).open()), T(e, t);
+		var N = X(M, 2), P = (e) => {
+			var t = Vi(), i = H(t), o = G(i), s = X(G(o)), c = (e) => {
+				var t = zi();
+				z("click", t, () => F(u).open()), R(e, t);
 			};
-			N(s, (e) => {
-				C(c) && e(u);
-			}), W(o);
-			var d = Z(o, 2), f = (e) => {
-				Mr(e, { get shoes() {
+			a(s, (e) => {
+				F(l) && e(c);
+			}), $(o);
+			var d = X(o, 2), p = (e) => {
+				Gr(e, { get shoes() {
 					return n.person.shoes;
 				} });
-			}, p = (e) => {
-				var t = Ei();
-				T(e, t);
+			}, m = (e) => {
+				var t = Bi();
+				R(e, t);
 			};
-			N(d, (e) => {
-				n.person.shoes.length ? e(f) : e(p, -1);
-			}), W(a);
-			var m = Z(a, 2), h = (e) => {
-				je(Ur(e, {
+			a(d, (e) => {
+				n.person.shoes.length ? e(p) : e(m, -1);
+			}), $(i);
+			var h = X(i, 2), g = (e) => {
+				U(ni(e, {
 					get person() {
 						return n.id;
 					},
 					get shoes() {
 						return n.person.shoes;
 					}
-				}), (e) => Y(l, e, !0), () => C(l));
+				}), (e) => K(u, e, !0), () => F(u));
 			};
-			N(m, (e) => {
-				C(c) && e(h);
-			}), B(() => {
-				Q(a, "aria-labelledby", `${r}-shoes`), Q(o, "id", `${r}-shoes`);
-			}), T(e, i);
+			a(h, (e) => {
+				F(l) && e(g);
+			}), Z(() => {
+				f(i, "aria-labelledby", `${r}-shoes`), f(o, "id", `${r}-shoes`);
+			}), R(e, t);
 		};
-		N(A, (e) => {
-			(n.person.shoes?.length || C(c)) && e(j);
+		a(N, (e) => {
+			(n.person.shoes?.length || F(l)) && e(P);
 		});
-		var M = Z(A, 2), ee = (e) => {
-			qt(e, {
+		var ee = X(N, 2), te = (e) => {
+			en(e, {
 				get info() {
-					return a();
+					return o();
 				},
 				get now() {
 					return n.now;
@@ -1691,52 +1811,52 @@ function ki(e, n) {
 				collapsed: !0
 			});
 		};
-		N(M, (e) => {
-			a() && e(ee);
-		}), B(() => {
-			Q(g, "aria-labelledby", `${r}-feed`), Q(_, "id", `${r}-feed`), Q(b, "aria-labelledby", `${r}-badges`), Q(x, "id", `${r}-badges`), y(w, `${n.person.badges.count ?? ""} unlocked`), Q(E, "aria-labelledby", `${r}-pbs`), Q(D, "id", `${r}-pbs`);
-		}), T(e, i);
+		a(ee, (e) => {
+			o() && e(te);
+		}), Z(() => {
+			f(y, "aria-labelledby", `${r}-feed`), f(b, "id", `${r}-feed`), f(w, "aria-labelledby", `${r}-badges`), f(T, "id", `${r}-badges`), v(D, `${n.person.badges.count ?? ""} unlocked`), f(O, "aria-labelledby", `${r}-pbs`), f(k, "id", `${r}-pbs`);
+		}), R(e, t);
 	};
-	N(g, (e) => {
-		C(f)?.pick ? e(_) : C(f) ? e(v, 1) : e(b, -1);
-	}), T(e, h), X();
+	a(b, (e) => {
+		F(h)?.pick ? e(x) : F(h) ? e(S, 1) : e(C, -1);
+	}), R(e, y), Y();
 }
-R(["click"]);
+B(["click"]);
 // src/lib/ui/Goals.svelte
-var Ai = $("<div class=\"stepper svelte-7wncvy\" role=\"group\"><span class=\"name svelte-7wncvy\" aria-hidden=\"true\"> </span> <button type=\"button\" class=\"pm press svelte-7wncvy\">−</button> <output aria-live=\"polite\" class=\"svelte-7wncvy\"> </output> <button type=\"button\" class=\"pm press svelte-7wncvy\">+</button></div>"), ji = $("<p class=\"msg\" role=\"status\"> </p>"), Mi = $("<section class=\"group glass svelte-7wncvy\"><h3 class=\"svelte-7wncvy\"> </h3> <!> <label class=\"year svelte-7wncvy\"><span class=\"name svelte-7wncvy\">Birth year</span> <input type=\"number\" inputmode=\"numeric\" min=\"1900\" placeholder=\"1990\" class=\"svelte-7wncvy\"/></label> <p class=\"caption maxhr svelte-7wncvy\"> </p></section>"), Ni = $("<label><input class=\"sr svelte-7wncvy\" type=\"radio\"/> </label>"), Pi = $("<button type=\"button\" class=\"btn save svelte-7wncvy\">Save</button>"), Fi = $("<button type=\"button\" class=\"btn\">Cancel change</button>"), Ii = $("<p class=\"caption svelte-7wncvy\"><!></p> <!> <section class=\"group glass svelte-7wncvy\"><h3 class=\"svelte-7wncvy\">Together</h3> <div class=\"seg svelte-7wncvy\" role=\"radiogroup\"></div> <p class=\"caption hint svelte-7wncvy\"> </p> <!> <label class=\"reward svelte-7wncvy\"><span class=\"name svelte-7wncvy\">Reward</span> <input type=\"text\" maxlength=\"60\" placeholder=\"Pizza night\" class=\"svelte-7wncvy\"/></label></section> <!> <!>", 1), Li = $("<h2 class=\"title svelte-7wncvy\">Goals</h2> <!>", 1);
-function Ri(e, n) {
-	let r = oe();
-	H(n, !0);
-	let i = [], a = (e, t = Ye, r = Ye, i = Ye) => {
-		let a = J(() => {
-			let [e, t, n] = Je[r()];
+var Wi = g("<div class=\"stepper svelte-7wncvy\" role=\"group\"><span class=\"name svelte-7wncvy\" aria-hidden=\"true\"> </span> <button type=\"button\" class=\"pm press svelte-7wncvy\">−</button> <output aria-live=\"polite\" class=\"svelte-7wncvy\"> </output> <button type=\"button\" class=\"pm press svelte-7wncvy\">+</button></div>"), Gi = g("<p class=\"msg\" role=\"status\"> </p>"), Ki = g("<section class=\"group glass svelte-7wncvy\"><h3 class=\"svelte-7wncvy\"> </h3> <!> <label class=\"year svelte-7wncvy\"><span class=\"name svelte-7wncvy\">Birth year</span> <input type=\"number\" inputmode=\"numeric\" min=\"1900\" placeholder=\"1990\" class=\"svelte-7wncvy\"/></label> <p class=\"caption maxhr svelte-7wncvy\"> </p></section>"), qi = g("<label><input class=\"sr svelte-7wncvy\" type=\"radio\"/> </label>"), Ji = g("<button type=\"button\" class=\"btn save svelte-7wncvy\">Save</button>"), Yi = g("<button type=\"button\" class=\"btn\">Cancel change</button>"), Xi = g("<p class=\"caption svelte-7wncvy\"><!></p> <!> <section class=\"group glass svelte-7wncvy\"><h3 class=\"svelte-7wncvy\">Together</h3> <div class=\"seg svelte-7wncvy\" role=\"radiogroup\"></div> <p class=\"caption hint svelte-7wncvy\"> </p> <!> <label class=\"reward svelte-7wncvy\"><span class=\"name svelte-7wncvy\">Reward</span> <input type=\"text\" maxlength=\"60\" placeholder=\"Pizza night\" class=\"svelte-7wncvy\"/></label></section> <!> <!>", 1), Zi = g("<h2 class=\"title svelte-7wncvy\">Goals</h2> <!>", 1);
+function Qi(e, t) {
+	let n = tt();
+	q(t, !0);
+	let r = [], i = (e, n = vt, r = vt, i = vt) => {
+		let a = W(() => {
+			let [e, t, n] = Qe[r()];
 			return {
 				lo: e,
 				hi: t,
 				step: n
 			};
 		});
-		var o = Ai(), s = P(o), c = U(s, !0), l = Z(s, 2), u = Z(l, 2), d = U(u, !0), f = Z(u, 2);
-		W(o), B((e, s, u, p) => {
-			Q(o, "aria-label", i()), y(c, e), Q(l, "aria-label", `Fewer ${s ?? ""}`), l.disabled = n.readOnly || t()[r()] <= C(a).lo, y(d, u), Q(f, "aria-label", `More ${p ?? ""}`), f.disabled = n.readOnly || t()[r()] >= C(a).hi;
+		var o = Wi(), s = G(o), c = J(s, !0), l = X(s, 2), u = X(l, 2), d = J(u, !0), p = X(u, 2);
+		$(o), Z((e, s, u, m) => {
+			f(o, "aria-label", i()), v(c, e), f(l, "aria-label", `Fewer ${s ?? ""}`), l.disabled = t.readOnly || n()[r()] <= F(a).lo, v(d, u), f(p, "aria-label", `More ${m ?? ""}`), p.disabled = t.readOnly || n()[r()] >= F(a).hi;
 		}, [
 			() => i().split(",")[0],
-			() => h(i()),
-			() => g(r(), t()[r()]),
-			() => h(i())
-		]), z("click", l, () => t()[r()] = pe(r(), t()[r()] - C(a).step)), z("click", f, () => t()[r()] = pe(r(), t()[r()] + C(a).step)), T(e, o);
-	}, o = K(null), s = K(null), u = K(null), d = K(!1);
-	we(() => {
-		Oe("settings").then((e) => {
-			Y(o, e, !0), Y(u, c(e, n.people), !0);
-		}, (e) => Y(s, e, !0));
+			() => g(i()),
+			() => _(r(), n()[r()]),
+			() => g(i())
+		]), z("click", l, () => n()[r()] = he(r(), n()[r()] - F(a).step)), z("click", p, () => n()[r()] = he(r(), n()[r()] + F(a).step)), R(e, o);
+	}, o = Q(null), s = Q(null), u = Q(null), d = Q(!1);
+	Ne(() => {
+		ie("settings").then((e) => {
+			K(o, e, !0), K(u, l(e, t.people), !0);
+		}, (e) => K(s, e, !0));
 	});
-	let f = {
+	let p = {
 		runs: "Runs per week",
 		workouts: "Workouts per week",
 		active_days: "Active days per week",
 		steps: "Steps for an active day"
-	}, p = [
+	}, m = [
 		{
 			mode: "own",
 			label: "Own",
@@ -1752,133 +1872,133 @@ function Ri(e, n) {
 			label: "Team",
 			hint: "Your runs, workouts and active days added up."
 		}
-	], m = {
+	], h = {
 		together: "Workouts together per week",
 		team: "Team points per week"
-	}, h = (e) => e[0].toLowerCase() + e.slice(1), g = (e, t) => e === "steps" ? t.toLocaleString("en-US") : String(t);
+	}, g = (e) => e[0].toLowerCase() + e.slice(1), _ = (e, t) => e === "steps" ? t.toLocaleString("en-US") : String(t);
+	async function y() {
+		K(d, !0);
+		let e = await Pt(Fe(F(u)), t.people, F(o).week_start);
+		K(d, !1), e && t.onsaved();
+	}
 	async function b() {
-		Y(d, !0);
-		let e = await Ot(Re(C(u)), n.people, C(o).week_start);
-		Y(d, !1), e && n.onsaved();
+		K(d, !0);
+		let e = await Ft();
+		K(d, !1), e && t.onsaved();
 	}
-	async function x() {
-		Y(d, !0);
-		let e = await kt();
-		Y(d, !1), e && n.onsaved();
-	}
-	var S = Li(), w = Z(t(S), 2), E = (e) => {
-		var t = ji(), n = U(t, !0);
-		B(() => y(n, C(s) ? C(s).status === 503 ? "Waiting for fitbridge" : "Couldn't reach Home Assistant" : "Loading…")), T(e, t);
-	}, D = (e) => {
-		var s = Ii(), c = t(s), h = P(c), g = (e) => {
-			var t = _();
-			B((e) => y(t, `New goals from Monday ${e ?? ""} are saved`), [() => $e(C(o).pending.from)]), T(e, t);
-		}, S = (e) => {
-			var t = _();
-			B((e, n) => y(t, `Changes apply from Monday ${e ?? ""} (week ${n ?? ""})`), [() => $e(C(o).applies_from), () => Pe(C(o).applies_from)]), T(e, t);
-		}, w = (e) => {
-			var t = _();
-			B((e) => y(t, `Applies from this week (week ${e ?? ""})`), [() => Pe(C(o).week_start)]), T(e, t);
+	var x = Zi(), C = X(H(x), 2), w = (e) => {
+		var t = Gi(), n = J(t, !0);
+		Z(() => v(n, F(s) ? F(s).status === 503 ? "Waiting for fitbridge" : "Couldn't reach Home Assistant" : "Loading…")), R(e, t);
+	}, T = (e) => {
+		var s = Xi(), l = H(s), g = G(l), _ = (e) => {
+			var t = S();
+			Z((e) => v(t, `New goals from Monday ${e ?? ""} are saved`), [() => Ce(F(o).pending.from)]), R(e, t);
+		}, x = (e) => {
+			var t = S();
+			Z((e, n) => v(t, `Changes apply from Monday ${e ?? ""} (week ${n ?? ""})`), [() => Ce(F(o).applies_from), () => ze(F(o).applies_from)]), R(e, t);
+		}, C = (e) => {
+			var t = S();
+			Z((e) => v(t, `Applies from this week (week ${e ?? ""})`), [() => ze(F(o).week_start)]), R(e, t);
 		};
-		N(h, (e) => {
-			C(o).pending ? e(g) : C(o).applies_from > C(o).week_start ? e(S, 1) : e(w, -1);
-		}), W(c);
-		var E = Z(c, 2);
-		q(E, 16, () => Object.keys(C(u).people), (e) => e, (e, t) => {
-			let i = J(() => n.people[t]?.name ?? t);
-			var o = Mi(), s = P(o), c = U(s, !0), l = Z(s, 2);
-			q(l, 16, () => Be, (e) => e, (e, n) => {
-				a(e, () => C(u).people[t], () => n, () => `${f[n]}, ${C(i)}`);
+		a(g, (e) => {
+			F(o).pending ? e(_) : F(o).applies_from > F(o).week_start ? e(x, 1) : e(C, -1);
+		}), $(l);
+		var w = X(l, 2);
+		E(w, 16, () => Object.keys(F(u).people), (e) => e, (e, r) => {
+			let a = W(() => t.people[r]?.name ?? r);
+			var o = Ki(), s = G(o), c = J(s, !0), l = X(s, 2);
+			E(l, 16, () => Ge, (e) => e, (e, t) => {
+				i(e, () => F(u).people[r], () => t, () => `${p[t]}, ${F(a)}`);
 			});
-			var d = Z(l, 2), p = Z(P(d), 2);
-			V(p), W(d);
-			var m = Z(d, 2), h = U(m, !0);
-			W(o), B((e, a) => {
-				Q(o, "aria-labelledby", `${r}-${t ?? ""}`), Q(s, "id", `${r}-${t ?? ""}`), y(c, C(i)), Q(p, "max", e), p.disabled = n.readOnly, y(h, a);
-			}, [() => (/* @__PURE__ */ new Date()).getFullYear(), () => v(n.people[t]?.max_hr)]), mt(p, () => C(u).profiles[t].birth_year, (e) => C(u).profiles[t].birth_year = e), T(e, o);
+			var d = X(l, 2), m = X(G(d), 2);
+			L(m), $(d);
+			var h = X(d, 2), g = J(h, !0);
+			$(o), Z((e, i) => {
+				f(o, "aria-labelledby", `${n}-${r ?? ""}`), f(s, "id", `${n}-${r ?? ""}`), v(c, F(a)), f(m, "max", e), m.disabled = t.readOnly, v(g, i);
+			}, [() => (/* @__PURE__ */ new Date()).getFullYear(), () => se(t.people[r]?.max_hr)]), mt(m, () => F(u).profiles[r].birth_year, (e) => F(u).profiles[r].birth_year = e), R(e, o);
 		});
-		var D = Z(E, 2), O = P(D), k = Z(O, 2);
-		q(k, 21, () => p, (e) => e.mode, (e, t) => {
-			var a = Ni();
+		var T = X(w, 2), D = G(T), O = X(D, 2);
+		E(O, 21, () => m, (e) => e.mode, (e, i) => {
+			var a = qi();
 			let o;
-			var s = P(a);
-			V(s);
-			var c, d = Z(s, 1, !0);
-			W(a), B(() => {
-				o = l(a, 1, "svelte-7wncvy", null, o, { on: C(u).couple.mode === C(t).mode }), Q(s, "name", `${r}-mode`), s.disabled = n.readOnly, c !== (c = C(t).mode) && (s.value = (s.__value = c) ?? ""), y(d, C(t).label);
-			}), lt(i, [], s, () => (C(t).mode, C(u).couple.mode), (e) => C(u).couple.mode = e), T(e, a);
-		}), W(k);
-		var A = Z(k, 2), j = U(A, !0), M = Z(A, 2), ee = (e) => {
-			a(e, () => C(u).couple, () => C(u).couple.mode, () => m[C(u).couple.mode]);
+			var s = G(a);
+			L(s);
+			var l, d = X(s, 1, !0);
+			$(a), Z(() => {
+				o = A(a, 1, "svelte-7wncvy", null, o, { on: F(u).couple.mode === F(i).mode }), f(s, "name", `${n}-mode`), s.disabled = t.readOnly, l !== (l = F(i).mode) && (s.value = (s.__value = l) ?? ""), v(d, F(i).label);
+			}), c(r, [], s, () => (F(i).mode, F(u).couple.mode), (e) => F(u).couple.mode = e), R(e, a);
+		}), $(O);
+		var k = X(O, 2), j = J(k, !0), M = X(k, 2), N = (e) => {
+			i(e, () => F(u).couple, () => F(u).couple.mode, () => h[F(u).couple.mode]);
 		};
-		N(M, (e) => {
-			m[C(u).couple.mode] && e(ee);
+		a(M, (e) => {
+			h[F(u).couple.mode] && e(N);
 		});
-		var F = Z(M, 2), I = Z(P(F), 2);
-		V(I), W(F), W(D);
-		var te = Z(D, 2), ne = (e) => {
-			var t = Pi();
-			B(() => t.disabled = C(d)), z("click", t, b), T(e, t);
+		var P = X(M, 2), ee = X(G(P), 2);
+		L(ee), $(P), $(T);
+		var te = X(T, 2), ne = (e) => {
+			var t = Ji();
+			Z(() => t.disabled = F(d)), z("click", t, y), R(e, t);
 		};
-		N(te, (e) => {
-			n.readOnly || e(ne);
+		a(te, (e) => {
+			t.readOnly || e(ne);
 		});
-		var L = Z(te, 2), re = (e) => {
-			var t = Fi();
-			B(() => t.disabled = C(d)), z("click", t, x), T(e, t);
+		var re = X(te, 2), ie = (e) => {
+			var t = Yi();
+			Z(() => t.disabled = F(d)), z("click", t, b), R(e, t);
 		};
-		N(L, (e) => {
-			!n.readOnly && C(o).pending && e(re);
-		}), B((e) => {
-			Q(D, "aria-labelledby", `${r}-couple`), Q(O, "id", `${r}-couple`), Q(k, "aria-labelledby", `${r}-couple`), y(j, e), I.disabled = n.readOnly;
-		}, [() => p.find((e) => e.mode === C(u).couple.mode).hint]), mt(I, () => C(u).couple.reward, (e) => C(u).couple.reward = e), T(e, s);
+		a(re, (e) => {
+			!t.readOnly && F(o).pending && e(ie);
+		}), Z((e) => {
+			f(T, "aria-labelledby", `${n}-couple`), f(D, "id", `${n}-couple`), f(O, "aria-labelledby", `${n}-couple`), v(j, e), ee.disabled = t.readOnly;
+		}, [() => m.find((e) => e.mode === F(u).couple.mode).hint]), mt(ee, () => F(u).couple.reward, (e) => F(u).couple.reward = e), R(e, s);
 	};
-	N(w, (e) => {
-		C(u) ? e(D, -1) : e(E);
-	}), T(e, S), X();
+	a(C, (e) => {
+		F(u) ? e(T, -1) : e(w);
+	}), R(e, x), Y();
 }
-R(["click"]);
+B(["click"]);
 // src/lib/ui/Header.svelte
-var zi = $("<button type=\"button\" class=\"back press svelte-16l0jix\"><span aria-hidden=\"true\" class=\"svelte-16l0jix\">‹</span> Back</button>"), Bi = a("<svg class=\"brand svelte-16l0jix\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><defs><linearGradient id=\"hdr-brand\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFB340\"></stop><stop offset=\"1\" stop-color=\"#FF453A\"></stop></linearGradient></defs><rect width=\"100\" height=\"100\" rx=\"22.4\" fill=\"url(#hdr-brand)\"></rect><path d=\"M50 20 L80 45 V80 H20 V45 Z\" fill=\"#FFF\" stroke=\"#FFF\" stroke-width=\"6\" stroke-linejoin=\"round\"></path><path d=\"M50 42 C55 49 63 55 63 65.5 a13 13 0 0 1 -26 0 C37 58 42 53 45.5 49 C46 53.5 48 56.5 51 57.5 C49.5 52 49 47 50 42 Z\" fill=\"#FF6B2C\"></path></svg>"), Vi = $("<button type=\"button\" class=\"action press svelte-16l0jix\"> </button>"), Hi = $("<header><div class=\"in svelte-16l0jix\"><!> <div class=\"row svelte-16l0jix\"><h1 class=\"svelte-16l0jix\"><!> </h1> <!></div> <p class=\"svelte-16l0jix\"> </p></div></header>");
-function Ui(e, t) {
-	let n = G(t, "subtitle", 3, ""), r = G(t, "actionLabel", 3, ""), i = G(t, "brand", 3, !1), a = K(0);
-	var o = Hi();
-	let s;
-	var c = P(o), u = P(c), d = (e) => {
-		var n = zi();
+var $i = g("<button type=\"button\" class=\"back press svelte-16l0jix\"><span aria-hidden=\"true\" class=\"svelte-16l0jix\">‹</span> Back</button>"), ea = w("<svg class=\"brand svelte-16l0jix\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><defs><linearGradient id=\"hdr-brand\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFB340\"></stop><stop offset=\"1\" stop-color=\"#FF453A\"></stop></linearGradient></defs><rect width=\"100\" height=\"100\" rx=\"22.4\" fill=\"url(#hdr-brand)\"></rect><path d=\"M50 20 L80 45 V80 H20 V45 Z\" fill=\"#FFF\" stroke=\"#FFF\" stroke-width=\"6\" stroke-linejoin=\"round\"></path><path d=\"M50 42 C55 49 63 55 63 65.5 a13 13 0 0 1 -26 0 C37 58 42 53 45.5 49 C46 53.5 48 56.5 51 57.5 C49.5 52 49 47 50 42 Z\" fill=\"#FF6B2C\"></path></svg>"), ta = g("<button type=\"button\" class=\"action press svelte-16l0jix\"> </button>"), na = g("<header><div class=\"in svelte-16l0jix\"><!> <div class=\"row svelte-16l0jix\"><h1 class=\"svelte-16l0jix\"><!> </h1> <!></div> <p class=\"svelte-16l0jix\"> </p></div></header>");
+function ra(e, t) {
+	let n = V(t, "subtitle", 3, ""), r = V(t, "actionLabel", 3, ""), i = V(t, "brand", 3, !1), o = Q(0);
+	var s = na();
+	let c;
+	var l = G(s), u = G(l), d = (e) => {
+		var n = $i();
 		z("click", n, function(...e) {
 			t.onback?.apply(this, e);
-		}), T(e, n);
+		}), R(e, n);
 	};
-	N(u, (e) => {
+	a(u, (e) => {
 		t.onback && e(d);
 	});
-	var f = Z(u, 2), p = P(f), m = P(p), h = (e) => {
-		var t = Bi();
-		T(e, t);
+	var f = X(u, 2), p = G(f), m = G(p), h = (e) => {
+		var t = ea();
+		R(e, t);
 	};
-	N(m, (e) => {
+	a(m, (e) => {
 		i() && e(h);
 	});
-	var g = Z(m);
-	W(p);
-	var _ = Z(p, 2), v = (e) => {
-		var n = Vi(), i = U(n, !0);
-		B(() => y(i, r())), z("click", n, function(...e) {
+	var g = X(m);
+	$(p);
+	var _ = X(p, 2), y = (e) => {
+		var n = ta(), i = J(n, !0);
+		Z(() => v(i, r())), z("click", n, function(...e) {
 			t.onaction?.apply(this, e);
-		}), T(e, n);
+		}), R(e, n);
 	};
-	N(_, (e) => {
-		t.onaction && e(v);
-	}), W(f);
-	var b = Z(f, 2), x = U(b, !0);
-	W(c), W(o), B(() => {
-		s = l(o, 1, "svelte-16l0jix", null, s, { scrolled: C(a) > 0 }), y(g, ` ${t.title ?? ""}`), y(x, n() || "\xA0");
-	}), He("y", () => C(a), (e) => Y(a, e, !0)), T(e, o);
+	a(_, (e) => {
+		t.onaction && e(y);
+	}), $(f);
+	var b = X(f, 2), x = J(b, !0);
+	$(l), $(s), Z(() => {
+		c = A(s, 1, "svelte-16l0jix", null, c, { scrolled: F(o) > 0 }), v(g, ` ${t.title ?? ""}`), v(x, n() || "\xA0");
+	}), yt("y", () => F(o), (e) => K(o, e, !0)), R(e, s);
 }
-R(["click"]);
+B(["click"]);
 // src/lib/motion.js
-function Wi(e, { onFrame: t, onSettle: n, snap: r = {
+function ia(e, { onFrame: t, onSettle: n, snap: r = {
 	distance: .5,
 	speed: .5
 }, frame: i = requestAnimationFrame, cancel: a = cancelAnimationFrame, now: o = performance.now.bind(performance) }) {
@@ -1904,9 +2024,9 @@ function Wi(e, { onFrame: t, onSettle: n, snap: r = {
 		}
 	};
 }
-var Gi = (e) => parseFloat(e) * (e.trim().endsWith("ms") ? 1 : 1e3), Ki = (e) => Gi(getComputedStyle(document.documentElement).getPropertyValue(e));
+var aa = (e) => parseFloat(e) * (e.trim().endsWith("ms") ? 1 : 1e3), oa = (e) => aa(getComputedStyle(document.documentElement).getPropertyValue(e));
 // src/lib/spring.js
-function qi({ value: e = 0, response: t = .35, damping: n = 1 } = {}) {
+function sa({ value: e = 0, response: t = .35, damping: n = 1 } = {}) {
 	let r = (2 * Math.PI / t) ** 2, i = 4 * Math.PI * n / t, a = {
 		value: e,
 		velocity: 0,
@@ -1925,55 +2045,55 @@ function qi({ value: e = 0, response: t = .35, damping: n = 1 } = {}) {
 	return a;
 }
 // src/lib/ui/Rings.svelte
-var Ji = a("<circle class=\"track svelte-1a5ed6t\"></circle><circle class=\"svelte-1a5ed6t\"></circle>", 1), Yi = a("<svg aria-hidden=\"true\" class=\"svelte-1a5ed6t\"></svg>");
-function Xi(e, n) {
-	H(n, !0);
-	let r = G(n, "size", 3, 88), i = [
+var ca = w("<circle class=\"track svelte-1a5ed6t\"></circle><circle class=\"svelte-1a5ed6t\"></circle>", 1), la = w("<svg aria-hidden=\"true\" class=\"svelte-1a5ed6t\"></svg>");
+function ua(e, t) {
+	q(t, !0);
+	let n = V(t, "size", 3, 88), r = [
 		"run",
 		"gym",
 		"bonus"
-	], a = 1e3, o = K(We(nt.reducedMotion ? a : 0)), s = J(() => r() * .11), c = J(() => n.fractions.map((e, t) => {
-		let n = r() / 2 - C(s) / 2 - t * C(s) * 1.3, c = 2 * Math.PI * n;
+	], i = 1e3, a = Q(Se(ot.reducedMotion ? i : 0)), o = W(() => n() * .11), s = W(() => t.fractions.map((e, t) => {
+		let s = n() / 2 - F(o) / 2 - t * F(o) * 1.3, c = 2 * Math.PI * s;
 		return {
-			kind: i[t],
-			r: n,
+			kind: r[t],
+			r: s,
 			c,
-			len: c * e * C(o) / a
+			len: c * e * F(a) / i
 		};
 	}));
-	we(() => {
-		if (C(o) === a) return;
-		let e = Wi(qi({
+	Ne(() => {
+		if (F(a) === i) return;
+		let e = ia(sa({
 			value: 0,
 			response: .35,
 			damping: 1
-		}), { onFrame: (e) => Y(o, e, !0) });
-		return e.to(a), e.stop;
+		}), { onFrame: (e) => K(a, e, !0) });
+		return e.to(i), e.stop;
 	});
-	var l = Yi();
-	let u;
-	q(l, 21, () => C(c), (e) => e.kind, (e, n) => {
-		var i = Ji(), a = t(i);
-		let o;
-		var c = Z(a);
-		let l;
-		B(() => {
-			Q(a, "cx", r() / 2), Q(a, "cy", r() / 2), Q(a, "r", C(n).r), Q(a, "stroke-width", C(s)), o = d(a, "", o, { stroke: `var(--${C(n).kind ?? ""})` }), Q(c, "cx", r() / 2), Q(c, "cy", r() / 2), Q(c, "r", C(n).r), Q(c, "stroke-width", C(s)), Q(c, "stroke-dasharray", `${C(n).len ?? ""} ${C(n).c ?? ""}`), Q(c, "opacity", +(C(n).len > .01)), Q(c, "transform", `rotate(-90 ${r() / 2} ${r() / 2})`), l = d(c, "", l, { stroke: `var(--${C(n).kind ?? ""})` });
-		}), T(e, i);
-	}), W(l), B(() => {
-		Q(l, "viewBox", `0 0 ${r() ?? ""} ${r() ?? ""}`), u = d(l, "", u, { width: `${r() / 16}rem` });
-	}), T(e, l), X();
+	var c = la();
+	let l;
+	E(c, 21, () => F(s), (e) => e.kind, (e, t) => {
+		var r = ca(), i = H(r);
+		let a;
+		var s = X(i);
+		let c;
+		Z(() => {
+			f(i, "cx", n() / 2), f(i, "cy", n() / 2), f(i, "r", F(t).r), f(i, "stroke-width", F(o)), a = O(i, "", a, { stroke: `var(--${F(t).kind ?? ""})` }), f(s, "cx", n() / 2), f(s, "cy", n() / 2), f(s, "r", F(t).r), f(s, "stroke-width", F(o)), f(s, "stroke-dasharray", `${F(t).len ?? ""} ${F(t).c ?? ""}`), f(s, "opacity", +(F(t).len > .01)), f(s, "transform", `rotate(-90 ${n() / 2} ${n() / 2})`), c = O(s, "", c, { stroke: `var(--${F(t).kind ?? ""})` });
+		}), R(e, r);
+	}), $(c), Z(() => {
+		f(c, "viewBox", `0 0 ${n() ?? ""} ${n() ?? ""}`), l = O(c, "", l, { width: `${n() / 16}rem` });
+	}), R(e, c), Y();
 }
 // src/lib/ui/PersonTile.svelte
-var Zi = $("<span class=\"star small svelte-1handop\" aria-hidden=\"true\">⭐</span>"), Qi = $("<span class=\"rings svelte-1handop\"><!> <!></span> <span class=\"sr\"> </span>", 1), $i = $("<span class=\"streak svelte-1handop\"> </span>"), ea = $("<span class=\"chev svelte-1handop\" aria-hidden=\"true\">›</span>"), ta = $("<span class=\"star svelte-1handop\" aria-hidden=\"true\">⭐</span>"), na = $("<span class=\"stat svelte-1handop\"><span class=\"k svelte-1handop\"><i class=\"svelte-1handop\"></i> </span> <span class=\"v svelte-1handop\"> <small class=\"svelte-1handop\"> </small></span></span>"), ra = $("<span class=\"steps svelte-1handop\"> </span>"), ia = $("<span class=\"body svelte-1handop\"><span class=\"rings svelte-1handop\"><!> <!></span> <span class=\"stats svelte-1handop\"></span></span> <!> <span class=\"xp svelte-1handop\"><span class=\"bar svelte-1handop\"><i class=\"svelte-1handop\"></i></span> <span class=\"caption svelte-1handop\"> </span></span>", 1), aa = $("<button type=\"button\" class=\"hit svelte-1handop\"></button>"), oa = $("<article><div><span class=\"head svelte-1handop\"><span class=\"avatar svelte-1handop\" aria-hidden=\"true\"> </span> <span class=\"who svelte-1handop\"><span class=\"name svelte-1handop\"> </span> <span class=\"lvl svelte-1handop\"> </span></span> <!> <!></span> <!></div> <!></article>");
-function sa(e, n) {
-	H(n, !0);
-	let r = G(n, "index", 3, 0), i = G(n, "compact", 3, !1), a = [
+var da = g("<span class=\"star small svelte-1handop\" aria-hidden=\"true\">⭐</span>"), fa = g("<span class=\"rings svelte-1handop\"><!> <!></span> <span class=\"sr\"> </span>", 1), pa = g("<span class=\"streak svelte-1handop\"> </span>"), ma = g("<span class=\"chev svelte-1handop\" aria-hidden=\"true\">›</span>"), ha = g("<span class=\"star svelte-1handop\" aria-hidden=\"true\">⭐</span>"), ga = g("<span class=\"stat svelte-1handop\"><span class=\"k svelte-1handop\"><i class=\"svelte-1handop\"></i> </span> <span class=\"v svelte-1handop\"> <small class=\"svelte-1handop\"> </small></span></span>"), _a = g("<span class=\"steps svelte-1handop\"> </span>"), va = g("<span class=\"body svelte-1handop\"><span class=\"rings svelte-1handop\"><!> <!></span> <span class=\"stats svelte-1handop\"></span></span> <!> <span class=\"xp svelte-1handop\"><span class=\"bar svelte-1handop\"><i class=\"svelte-1handop\"></i></span> <span class=\"caption svelte-1handop\"> </span></span>", 1), ya = g("<button type=\"button\" class=\"hit svelte-1handop\"></button>"), ba = g("<article><div><span class=\"head svelte-1handop\"><span class=\"avatar svelte-1handop\" aria-hidden=\"true\"> </span> <span class=\"who svelte-1handop\"><span class=\"name svelte-1handop\"> </span> <span class=\"lvl svelte-1handop\"> </span></span> <!> <!></span> <!></div> <!></article>");
+function xa(t, n) {
+	q(n, !0);
+	let r = V(n, "index", 3, 0), i = V(n, "compact", 3, !1), o = [
 		["#30D158", "#0A84FF"],
 		["#FF9F0A", "#FF375F"],
 		["#64D2FF", "#5E5CE6"],
 		["#FFD60A", "#FF9F0A"]
-	], o = J(() => a[r() % a.length]), s = J(() => Ve(C(o), 2)), c = J(() => C(s)[0]), u = J(() => C(s)[1]), f = J(() => O(n.person)), p = J(() => n.person.week), m = [
+	], s = W(() => o[r() % o.length]), c = W(() => be(F(s), 2)), l = W(() => F(c)[0]), u = W(() => F(c)[1]), d = W(() => N(n.person)), p = W(() => n.person.week), m = [
 		{
 			kind: "run",
 			label: "Runs"
@@ -1986,154 +2106,154 @@ function sa(e, n) {
 			kind: "bonus",
 			label: "Active days"
 		}
-	], h = J(() => m.map((e, t) => ({
+	], h = W(() => m.map((e, t) => ({
 		...e,
-		n: te(C(p))[t],
-		of: L(C(p))[t]
-	}))), g = J(() => ve(n.person.steps_today, C(p).goal.steps)), _ = J(() => [
-		`Level ${C(f).level}`,
+		n: re(F(p))[t],
+		of: ae(F(p))[t]
+	}))), g = W(() => lt(n.person.steps_today, F(p).goal.steps)), _ = W(() => [
+		`Level ${F(d).level}`,
 		i() ? `🔥 ${n.person.streak} wk` : `${n.person.xp.toLocaleString()} XP`,
-		C(p).paused && "Week paused",
-		C(p).goal_pending && "New goals pending"
-	].filter(Boolean).join(" · ")), v = J(() => `${n.person.name}, level ${C(f).level}. This week ${C(h).map((e) => `${e.label.toLowerCase()} ${e.n} of ${e.of}`).join(", ")}. ${C(p).goal_pending ? "New goals pending. " : ""}${C(p).bonus ? "Weekly bonus earned. " : ""}${C(g) ? C(g).replace("👟 ", "") + ". " : ""}Streak ${n.person.streak} weeks.`);
-	var x = oa();
-	let S;
-	var w = P(x), E = P(w), D = P(E);
-	let k;
-	var A = U(D, !0), j = Z(D, 2), M = P(j), ee = U(M, !0), F = Z(M, 2), I = U(F, !0);
-	W(j);
-	var ne = Z(j, 2), re = (e) => {
-		var n = Qi(), r = t(n), i = P(r);
+		F(p).paused && "Week paused",
+		F(p).goal_pending && "New goals pending"
+	].filter(Boolean).join(" · ")), y = W(() => `${n.person.name}, level ${F(d).level}. This week ${F(h).map((e) => `${e.label.toLowerCase()} ${e.n} of ${e.of}`).join(", ")}. ${F(p).goal_pending ? "New goals pending. " : ""}${F(p).bonus ? "Weekly bonus earned. " : ""}${F(g) ? F(g).replace("👟 ", "") + ". " : ""}Streak ${n.person.streak} weeks.`);
+	var b = ba();
+	let x;
+	var S = G(b), C = G(S), w = G(C);
+	let T;
+	var D = J(w, !0), k = X(w, 2), j = G(k), M = J(j, !0), P = X(j, 2), ee = J(P, !0);
+	$(k);
+	var te = X(k, 2), ne = (t) => {
+		var n = fa(), r = H(n), i = G(r);
 		{
-			let e = J(() => b(C(p)));
-			Xi(i, {
+			let t = W(() => e(F(p)));
+			ua(i, {
 				get fractions() {
-					return C(e);
+					return F(t);
 				},
 				size: 44
 			});
 		}
-		var a = Z(i, 2), o = (e) => {
-			var t = Zi();
-			T(e, t);
+		var o = X(i, 2), s = (e) => {
+			var t = da();
+			R(e, t);
 		};
-		N(a, (e) => {
-			C(p).bonus && e(o);
-		}), W(r);
-		var s = Z(r, 2), c = U(s, !0);
-		B(() => y(c, C(v))), T(e, n);
+		a(o, (e) => {
+			F(p).bonus && e(s);
+		}), $(r);
+		var c = X(r, 2), l = J(c, !0);
+		Z(() => v(l, F(y))), R(t, n);
 	}, ie = (e) => {
-		var t = $i(), r = U(t);
-		B(() => y(r, `🔥 ${n.person.streak ?? ""} wk`)), T(e, t);
+		var t = pa(), r = J(t);
+		Z(() => v(r, `🔥 ${n.person.streak ?? ""} wk`)), R(e, t);
 	};
-	N(ne, (e) => {
-		i() ? e(re) : e(ie, -1);
+	a(te, (e) => {
+		i() ? e(ne) : e(ie, -1);
 	});
-	var R = Z(ne, 2), ae = (e) => {
-		var t = ea();
-		T(e, t);
+	var I = X(te, 2), L = (e) => {
+		var t = ma();
+		R(e, t);
 	};
-	N(R, (e) => {
-		n.onopen && e(ae);
-	}), W(E);
-	var oe = Z(E, 2), se = (e) => {
-		var n = ia(), r = t(n), i = P(r), a = P(i);
+	a(I, (e) => {
+		n.onopen && e(L);
+	}), $(C);
+	var oe = X(C, 2), se = (t) => {
+		var n = va(), r = H(n), i = G(r), o = G(i);
 		{
-			let e = J(() => b(C(p))), t = J(() => nt.wide ? 112 : 88);
-			Xi(a, {
+			let t = W(() => e(F(p))), n = W(() => ot.wide ? 112 : 88);
+			ua(o, {
 				get fractions() {
-					return C(e);
+					return F(t);
 				},
 				get size() {
-					return C(t);
+					return F(n);
 				}
 			});
 		}
-		var o = Z(a, 2), s = (e) => {
-			var t = ta();
-			T(e, t);
+		var s = X(o, 2), c = (e) => {
+			var t = ha();
+			R(e, t);
 		};
-		N(o, (e) => {
-			C(p).bonus && e(s);
-		}), W(i);
-		var c = Z(i, 2);
-		q(c, 21, () => C(h), (e) => e.kind, (e, t) => {
-			var n = na(), r = P(n), i = P(r);
+		a(s, (e) => {
+			F(p).bonus && e(c);
+		}), $(i);
+		var l = X(i, 2);
+		E(l, 21, () => F(h), (e) => e.kind, (e, t) => {
+			var n = ga(), r = G(n), i = G(r);
 			let a;
-			var o = Z(i, 1, !0);
-			W(r);
-			var s = Z(r, 2), c = P(s, !0), l = Z(c), u = U(l);
-			W(s), W(n), B(() => {
-				a = d(i, "", a, { background: `var(--${C(t).kind ?? ""})` }), y(o, C(t).label), y(c, C(t).n), y(u, `/${C(t).of ?? ""}`);
-			}), T(e, n);
-		}), W(c), W(r);
-		var l = Z(r, 2), u = (e) => {
-			var t = ra(), n = U(t, !0);
-			B(() => y(n, C(g))), T(e, t);
+			var o = X(i, 1, !0);
+			$(r);
+			var s = X(r, 2), c = G(s, !0), l = X(c), u = J(l);
+			$(s), $(n), Z(() => {
+				a = O(i, "", a, { background: `var(--${F(t).kind ?? ""})` }), v(o, F(t).label), v(c, F(t).n), v(u, `/${F(t).of ?? ""}`);
+			}), R(e, n);
+		}), $(l), $(r);
+		var u = X(r, 2), f = (e) => {
+			var t = _a(), n = J(t, !0);
+			Z(() => v(n, F(g))), R(e, t);
 		};
-		N(l, (e) => {
-			C(g) && e(u);
+		a(u, (e) => {
+			F(g) && e(f);
 		});
-		var m = Z(l, 2), _ = P(m), v = P(_);
-		let x;
-		W(_);
-		var S = Z(_, 2), w = U(S);
-		W(m), B((e, t) => {
-			x = d(v, "", x, { width: `${C(f).frac * 100}%` }), y(w, `${e ?? ""} of ${t ?? ""} XP to level ${C(f).level + 1}`);
-		}, [() => C(f).into.toLocaleString(), () => C(f).span.toLocaleString()]), T(e, n);
+		var m = X(u, 2), _ = G(m), y = G(_);
+		let b;
+		$(_);
+		var x = X(_, 2), S = J(x);
+		$(m), Z((e, t) => {
+			b = O(y, "", b, { width: `${F(d).frac * 100}%` }), v(S, `${e ?? ""} of ${t ?? ""} XP to level ${F(d).level + 1}`);
+		}, [() => F(d).into.toLocaleString(), () => F(d).span.toLocaleString()]), R(t, n);
 	};
-	N(oe, (e) => {
+	a(oe, (e) => {
 		i() || e(se);
-	}), W(w);
-	var ce = Z(w, 2), le = (e) => {
-		var t = aa();
-		B(() => Q(t, "aria-label", C(v))), z("click", t, function(...e) {
+	}), $(S);
+	var ce = X(S, 2), le = (e) => {
+		var t = ya();
+		Z(() => f(t, "aria-label", F(y))), z("click", t, function(...e) {
 			n.onopen?.apply(this, e);
-		}), T(e, t);
+		}), R(e, t);
 	};
-	N(ce, (e) => {
+	a(ce, (e) => {
 		n.onopen && e(le);
-	}), W(x), B((e) => {
-		S = l(x, 1, "tile glass svelte-1handop", null, S, {
+	}), $(b), Z((e) => {
+		x = A(b, 1, "tile glass svelte-1handop", null, x, {
 			compact: i(),
 			opens: n.onopen
-		}), Q(w, "aria-hidden", n.onopen ? "true" : void 0), k = d(D, "", k, {
-			"--a1": C(c),
-			"--a2": C(u)
-		}), y(A, e), y(ee, n.person.name), y(I, C(_));
-	}, [() => n.person.name.slice(0, 1)]), T(e, x), X();
+		}), f(S, "aria-hidden", n.onopen ? "true" : void 0), T = O(w, "", T, {
+			"--a1": F(l),
+			"--a2": F(u)
+		}), v(D, e), v(M, n.person.name), v(ee, F(_));
+	}, [() => n.person.name.slice(0, 1)]), R(t, b), Y();
 }
-R(["click"]);
+B(["click"]);
 // src/lib/ui/Sheet.svelte
-var ca = $("<button type=\"button\" class=\"back press svelte-185xwm9\"><span aria-hidden=\"true\" class=\"svelte-185xwm9\">‹</span> Back</button>"), la = $("<div aria-hidden=\"true\"></div> <div role=\"dialog\" aria-modal=\"true\"><div class=\"grab svelte-185xwm9\"><span class=\"handle svelte-185xwm9\" aria-hidden=\"true\"></span> <div class=\"bar svelte-185xwm9\"><!> <button type=\"button\" class=\"close press svelte-185xwm9\" aria-label=\"Close\">✕</button></div></div> <div class=\"body svelte-185xwm9\"><!></div></div>", 1);
-function ua(e, n) {
-	H(n, !0);
-	let i = G(n, "from", 3, null), a = 1e3, o = nt.reducedMotion, s = K(We(o ? a : 0)), c = K(0), u = K(1), f = K(!1), p = K("50% 100%"), m, g, _ = !1, v = null, y = J(() => o ? +C(f) : Math.min(1, C(s) / 500)), b = J(() => o ? 1 : .5 + .5 * C(s) / a), x = () => {
-		_ && (C(s) === 0 || C(c) >= C(u)) && (_ = !1, n.onclose());
+var Sa = g("<button type=\"button\" class=\"back press svelte-185xwm9\"><span aria-hidden=\"true\" class=\"svelte-185xwm9\">‹</span> Back</button>"), Ca = g("<div aria-hidden=\"true\"></div> <div role=\"dialog\" aria-modal=\"true\"><div class=\"grab svelte-185xwm9\"><span class=\"handle svelte-185xwm9\" aria-hidden=\"true\"></span> <div class=\"bar svelte-185xwm9\"><!> <button type=\"button\" class=\"close press svelte-185xwm9\" aria-label=\"Close\">✕</button></div></div> <div class=\"body svelte-185xwm9\"><!></div></div>", 1);
+function wa(e, t) {
+	q(t, !0);
+	let n = V(t, "from", 3, null), r = 1e3, i = ot.reducedMotion, o = Q(Se(i ? r : 0)), s = Q(0), c = Q(1), l = Q(!1), u = Q("50% 100%"), d, p, m = !1, h = null, g = W(() => i ? +F(l) : Math.min(1, F(o) / 500)), _ = W(() => i ? 1 : .5 + .5 * F(o) / r), v = () => {
+		m && (F(o) === 0 || F(s) >= F(c)) && (m = !1, t.onclose());
 	};
-	function S(e) {
+	function y(e) {
 		let t, n;
 		return {
 			stop: () => n?.stop(),
 			to(r, i, { velocity: a = n?.running ? t.velocity : 0, damping: o = 1, response: s = .35 } = {}) {
-				n?.stop(), t = qi({
+				n?.stop(), t = sa({
 					value: r,
 					damping: o,
 					response: s
-				}), n = Wi(t, {
+				}), n = ia(t, {
 					onFrame: e,
-					onSettle: x
+					onSettle: v
 				}), n.to(i, a);
 			}
 		};
 	}
-	let w = S((e) => Y(s, e, !0)), E = S((e) => Y(c, e, !0));
-	function D() {
-		_ || v || (_ = !0, o ? (Y(f, !1), setTimeout(n.onclose, Ki("--fade"))) : w.to(C(s), 0, { response: .3 }));
+	let x = y((e) => K(o, e, !0)), S = y((e) => K(s, e, !0));
+	function C() {
+		m || h || (m = !0, i ? (K(l, !1), setTimeout(t.onclose, oa("--fade"))) : x.to(F(o), 0, { response: .3 }));
 	}
-	function O(e) {
-		e.button > 0 || e.target.closest("button") || (e.currentTarget.setPointerCapture(e.pointerId), w.stop(), E.stop(), _ = !1, v = {
-			from: C(c),
+	function w(e) {
+		e.button > 0 || e.target.closest("button") || (e.currentTarget.setPointerCapture(e.pointerId), x.stop(), S.stop(), m = !1, h = {
+			from: F(s),
 			start: e.clientY,
 			samples: [{
 				t: e.timeStamp,
@@ -2141,134 +2261,134 @@ function ua(e, n) {
 			}]
 		});
 	}
-	function k(e) {
-		if (!v) return;
-		let t = v.from + e.clientY - v.start;
-		Y(c, t < 0 ? -or(-t, C(u)) : t, !0), v.samples.push({
+	function T(e) {
+		if (!h) return;
+		let t = h.from + e.clientY - h.start;
+		K(s, t < 0 ? -En(-t, F(c)) : t, !0), h.samples.push({
 			t: e.timeStamp,
 			x: e.clientY
-		}), v.samples.length > 8 && v.samples.shift();
+		}), h.samples.length > 8 && h.samples.shift();
 	}
-	function A(e) {
-		if (!v) return;
+	function E(e) {
+		if (!h) return;
 		let t = e.type === "pointercancel" ? [] : [{
 			t: e.timeStamp,
 			x: e.clientY
-		}], n = ar([...v.samples, ...t].filter((t) => e.timeStamp - t.t <= 100));
-		v = null, ir(C(c), n, C(u)) ? o ? D() : (_ = !0, E.to(C(c), C(u), {
+		}], n = Tn([...h.samples, ...t].filter((t) => e.timeStamp - t.t <= 100));
+		h = null, wn(F(s), n, F(c)) ? i ? C() : (m = !0, S.to(F(s), F(c), {
 			velocity: n,
 			response: .3
-		})) : o ? Y(c, 0) : (E.to(C(c), 0, {
+		})) : i ? K(s, 0) : (S.to(F(s), 0, {
 			velocity: n,
 			damping: .8,
 			response: .3
-		}), C(s) < a && w.to(C(s), a));
+		}), F(o) < r && x.to(F(o), r));
 	}
-	we(() => {
-		if (i()) {
-			let e = i().getBoundingClientRect();
-			Y(p, `${e.left + e.width / 2 - m.offsetLeft}px ${e.top + e.height / 2 - m.offsetTop}px`);
+	Ne(() => {
+		if (n()) {
+			let e = n().getBoundingClientRect();
+			K(u, `${e.left + e.width / 2 - d.offsetLeft}px ${e.top + e.height / 2 - d.offsetTop}px`);
 		}
-		g.focus({ preventScroll: !0 });
+		p.focus({ preventScroll: !0 });
 		let e = document.documentElement;
-		return e.style.overflow = "hidden", o ? requestAnimationFrame(() => Y(f, !0)) : w.to(0, a), () => {
-			w.stop(), E.stop(), e.style.overflow = "";
+		return e.style.overflow = "hidden", i ? requestAnimationFrame(() => K(l, !0)) : x.to(0, r), () => {
+			x.stop(), S.stop(), e.style.overflow = "";
 		};
 	});
-	var j = { close: D }, M = la();
-	h("keydown", fe, (e) => e.key === "Escape" && !document.querySelector("dialog[open]") && D());
-	var ee = t(M);
-	let F, I;
-	var te = Z(ee, 2);
-	let ne, L;
-	var re = P(te), ie = Z(P(re), 2), R = P(ie), ae = (e) => {
-		var t = ca();
-		z("click", t, function(...e) {
-			n.onback?.apply(this, e);
-		}), T(e, t);
+	var D = { close: C }, k = Ca();
+	me("keydown", nt, (e) => e.key === "Escape" && !document.querySelector("dialog[open]") && C());
+	var j = H(k);
+	let M, N;
+	var P = X(j, 2);
+	let ee, te;
+	var ne = G(P), re = X(G(ne), 2), ie = G(re), I = (e) => {
+		var n = Sa();
+		z("click", n, function(...e) {
+			t.onback?.apply(this, e);
+		}), R(e, n);
 	};
-	N(R, (e) => {
-		n.onback && e(ae);
+	a(ie, (e) => {
+		t.onback && e(I);
 	});
-	var oe = Z(R, 2);
-	je(oe, (e) => g = e, () => g), W(ie), W(re);
-	var se = Z(re, 2), ce = P(se);
-	return r(ce, () => n.children), W(se), W(te), je(te, (e) => m = e, () => m), B((e) => {
-		F = l(ee, 1, "scrim svelte-185xwm9", null, F, { fade: o }), I = d(ee, "", I, { opacity: e }), ne = l(te, 1, "sheet svelte-185xwm9", null, ne, { fade: o }), Q(te, "aria-label", n.label), L = d(te, "", L, {
-			opacity: C(y),
-			transform: `translate3d(0, ${C(c) ?? ""}px, 0) scale(${C(b) ?? ""})`,
-			"transform-origin": C(p)
+	var ae = X(ie, 2);
+	U(ae, (e) => p = e, () => p), $(re), $(ne);
+	var L = X(ne, 2), oe = G(L);
+	return b(oe, () => t.children), $(L), $(P), U(P, (e) => d = e, () => d), Z((e) => {
+		M = A(j, 1, "scrim svelte-185xwm9", null, M, { fade: i }), N = O(j, "", N, { opacity: e }), ee = A(P, 1, "sheet svelte-185xwm9", null, ee, { fade: i }), f(P, "aria-label", t.label), te = O(P, "", te, {
+			opacity: F(g),
+			transform: `translate3d(0, ${F(s) ?? ""}px, 0) scale(${F(_) ?? ""})`,
+			"transform-origin": F(u)
 		});
-	}, [() => C(y) * Math.min(1, Math.max(0, 1 - C(c) / C(u)))]), z("click", ee, D), z("pointerdown", re, O), z("pointermove", re, k), z("pointerup", re, A), h("pointercancel", re, A), z("click", oe, D), ke(te, "offsetHeight", (e) => Y(u, e)), T(e, M), X(j);
+	}, [() => F(g) * Math.min(1, Math.max(0, 1 - F(s) / F(c)))]), z("click", j, C), z("pointerdown", ne, w), z("pointermove", ne, T), z("pointerup", ne, E), me("pointercancel", ne, E), z("click", ae, C), gt(P, "offsetHeight", (e) => K(c, e)), R(e, k), Y(D);
 }
-R([
+B([
 	"click",
 	"pointerdown",
 	"pointermove",
 	"pointerup"
 ]);
 // src/lib/ui/Status.svelte
-var da = $("<p class=\"warn card svelte-9nj5u4\" role=\"alert\"><b>Scoring config has an error.</b> </p>"), fa = $("<p class=\"warn card svelte-9nj5u4\" role=\"alert\"><b>Goal settings have an error.</b> </p>"), pa = $("<p class=\"caption stale svelte-9nj5u4\"> </p>"), ma = $("<!> <!> <!>", 1);
-function ha(e, n) {
-	H(n, !0);
-	let r = J(() => n.scoredAt ? Ne(n.scoredAt, n.now) : null);
-	var i = ma(), a = t(i), o = (e) => {
-		var t = da(), r = Z(P(t));
-		W(t), B(() => y(r, ` fitbridge keeps the last valid one. ${n.configError ?? ""}`)), T(e, t);
+var Ta = g("<p class=\"warn card svelte-9nj5u4\" role=\"alert\"><b>Scoring config has an error.</b> </p>"), Ea = g("<p class=\"warn card svelte-9nj5u4\" role=\"alert\"><b>Goal settings have an error.</b> </p>"), Da = g("<p class=\"caption stale svelte-9nj5u4\"> </p>"), Oa = g("<!> <!> <!>", 1);
+function ka(e, t) {
+	q(t, !0);
+	let n = W(() => t.scoredAt ? We(t.scoredAt, t.now) : null);
+	var r = Oa(), i = H(r), o = (e) => {
+		var n = Ta(), r = X(G(n));
+		$(n), Z(() => v(r, ` fitbridge keeps the last valid one. ${t.configError ?? ""}`)), R(e, n);
 	};
-	N(a, (e) => {
-		n.configError && e(o);
+	a(i, (e) => {
+		t.configError && e(o);
 	});
-	var s = Z(a, 2), c = (e) => {
-		var t = fa(), r = Z(P(t));
-		W(t), B(() => y(r, ` fitbridge keeps the last valid ones. ${n.settingsError ?? ""}`)), T(e, t);
+	var s = X(i, 2), c = (e) => {
+		var n = Ea(), r = X(G(n));
+		$(n), Z(() => v(r, ` fitbridge keeps the last valid ones. ${t.settingsError ?? ""}`)), R(e, n);
 	};
-	N(s, (e) => {
-		n.settingsError && e(c);
+	a(s, (e) => {
+		t.settingsError && e(c);
 	});
-	var l = Z(s, 2), u = (e) => {
-		var t = pa(), n = U(t, !0);
-		B(() => y(n, C(r))), T(e, t);
+	var l = X(s, 2), u = (e) => {
+		var t = Da(), r = J(t, !0);
+		Z(() => v(r, F(n))), R(e, t);
 	};
-	N(l, (e) => {
-		C(r) && e(u);
-	}), T(e, i), X();
+	a(l, (e) => {
+		F(n) && e(u);
+	}), R(e, r), Y();
 }
 // node_modules/svelte/src/internal/flags/legacy.js
-at();
+Me();
 // src/lib/ui/Toast.svelte
-var ga = $("<button type=\"button\" class=\"press svelte-1fk2ial\">Undo</button>"), _a = $("<span> </span> <!>", 1), va = $("<div role=\"status\" aria-live=\"polite\"><!></div>");
-function ya(e, n) {
-	H(n, !1);
-	function r() {
-		let e = yt.undo;
-		Object.assign(yt, {
+var Aa = g("<button type=\"button\" class=\"press svelte-1fk2ial\">Undo</button>"), ja = g("<span> </span> <!>", 1), Ma = g("<div role=\"status\" aria-live=\"polite\"><!></div>");
+function Na(e, t) {
+	q(t, !1);
+	function n() {
+		let e = Tt.undo;
+		Object.assign(Tt, {
 			on: !1,
 			undo: null
 		}), e();
 	}
-	Xe();
-	var i = va();
-	let a;
-	var o = P(i), s = (e) => {
-		var n = _a(), i = t(n), a = U(i, !0), o = Z(i, 2), s = (e) => {
-			var t = ga();
-			z("click", t, r), T(e, t);
+	dt();
+	var r = Ma();
+	let i;
+	var o = G(r), s = (e) => {
+		var t = ja(), r = H(t), i = J(r, !0), o = X(r, 2), s = (e) => {
+			var t = Aa();
+			z("click", t, n), R(e, t);
 		};
-		N(o, (e) => {
-			yt.undo && e(s);
-		}), B(() => y(a, yt.text)), T(e, n);
+		a(o, (e) => {
+			Tt.undo && e(s);
+		}), Z(() => v(i, Tt.text)), R(e, t);
 	};
-	N(o, (e) => {
-		yt.on && e(s);
-	}), W(i), B(() => a = l(i, 1, "toast svelte-1fk2ial", null, a, { on: yt.on })), T(e, i), X();
+	a(o, (e) => {
+		Tt.on && e(s);
+	}), $(r), Z(() => i = A(r, 1, "toast svelte-1fk2ial", null, i, { on: Tt.on })), R(e, r), Y();
 }
-R(["click"]);
+B(["click"]);
 // src/lib/ui/Together.svelte
-var ba = $("<p class=\"progress svelte-1tya3no\"> </p>"), xa = $("<p> </p>"), Sa = $("<div><dt class=\"svelte-1tya3no\"> </dt><dd class=\"svelte-1tya3no\"> <small class=\"svelte-1tya3no\"> </small></dd></div>"), Ca = $("<section class=\"together glass svelte-1tya3no\" aria-labelledby=\"together-title\"><h2 id=\"together-title\" class=\"svelte-1tya3no\">Together</h2> <!> <!> <dl class=\"svelte-1tya3no\"></dl></section>");
-function wa(e, t) {
-	H(t, !0);
-	let n = J(() => t.group.week ? tt(t.group.week, t.people) : ""), r = J(() => t.group.week ? Ze(t.group.week) : null), i = J(() => [
+var Pa = g("<p class=\"progress svelte-1tya3no\"> </p>"), Fa = g("<p> </p>"), Ia = g("<div><dt class=\"svelte-1tya3no\"> </dt><dd class=\"svelte-1tya3no\"> <small class=\"svelte-1tya3no\"> </small></dd></div>"), La = g("<section class=\"together glass svelte-1tya3no\" aria-labelledby=\"together-title\"><h2 id=\"together-title\" class=\"svelte-1tya3no\">Together</h2> <!> <!> <dl class=\"svelte-1tya3no\"></dl></section>");
+function Ra(e, t) {
+	q(t, !0);
+	let n = W(() => t.group.week ? Ae(t.group.week, t.people) : ""), r = W(() => t.group.week ? ee(t.group.week) : null), i = W(() => [
 		{
 			v: `🔥 ${t.group.streak}`,
 			unit: " wk",
@@ -2285,341 +2405,341 @@ function wa(e, t) {
 			k: "Distance"
 		}
 	]);
-	var a = Ca(), o = Z(P(a), 2), s = (e) => {
-		var t = ba(), r = U(t, !0);
-		B(() => y(r, C(n))), T(e, t);
+	var o = La(), s = X(G(o), 2), c = (e) => {
+		var t = Pa(), r = J(t, !0);
+		Z(() => v(r, F(n))), R(e, t);
 	};
-	N(o, (e) => {
-		C(n) && e(s);
+	a(s, (e) => {
+		F(n) && e(c);
 	});
-	var c = Z(o, 2), u = (e) => {
-		var n = xa();
+	var l = X(s, 2), u = (e) => {
+		var n = Fa();
 		let i;
-		var a = U(n, !0);
-		B(() => {
-			i = l(n, 1, "reward svelte-1tya3no", null, i, { met: t.group.week.met }), y(a, C(r));
-		}), T(e, n);
+		var a = J(n, !0);
+		Z(() => {
+			i = A(n, 1, "reward svelte-1tya3no", null, i, { met: t.group.week.met }), v(a, F(r));
+		}), R(e, n);
 	};
-	N(c, (e) => {
-		C(r) && e(u);
+	a(l, (e) => {
+		F(r) && e(u);
 	});
-	var d = Z(c, 2);
-	q(d, 21, () => C(i), (e) => e.k, (e, t) => {
-		var n = Sa(), r = P(n), i = U(r, !0), a = Z(r), o = P(a, !0), s = Z(o), c = U(s, !0);
-		W(a), W(n), B(() => {
-			y(i, C(t).k), y(o, C(t).v), y(c, C(t).unit);
-		}), T(e, n);
-	}), W(d), W(a), T(e, a), X();
+	var d = X(l, 2);
+	E(d, 21, () => F(i), (e) => e.k, (e, t) => {
+		var n = Ia(), r = G(n), i = J(r, !0), a = X(r), o = G(a, !0), s = X(o), c = J(s, !0);
+		$(a), $(n), Z(() => {
+			v(i, F(t).k), v(o, F(t).v), v(c, F(t).unit);
+		}), R(e, n);
+	}), $(d), $(o), R(e, o), Y();
 }
 // src/App.svelte
-var Ta = $("<p class=\"msg svelte-1n46o8q\" role=\"status\"> </p>"), Ea = $("<div class=\"tiles svelte-1n46o8q\" aria-hidden=\"true\"><div class=\"tile skeleton glass svelte-1n46o8q\"></div> <div class=\"tile skeleton glass svelte-1n46o8q\"></div></div> <!>", 1), Da = $("<div class=\"tiles compact svelte-1n46o8q\"></div>"), Oa = $("<!> <!>", 1), ka = $("<div class=\"tiles svelte-1n46o8q\"></div>"), Aa = $("<!> <!> <!> <!> <!>", 1), ja = $("<div><!> <main class=\"svelte-1n46o8q\"><!></main></div> <!> <!>", 1);
-function Ma(e, n) {
-	H(n, !0);
+var za = g("<p class=\"msg svelte-1n46o8q\" role=\"status\"> </p>"), Ba = g("<div class=\"tiles svelte-1n46o8q\" aria-hidden=\"true\"><div class=\"tile skeleton glass svelte-1n46o8q\"></div> <div class=\"tile skeleton glass svelte-1n46o8q\"></div></div> <!>", 1), Va = g("<div class=\"tiles compact svelte-1n46o8q\"></div>"), Ha = g("<!> <!>", 1), Ua = g("<div class=\"tiles svelte-1n46o8q\"></div>"), Wa = g("<!> <!> <!> <!> <!>", 1), Ga = g("<div><!> <main class=\"svelte-1n46o8q\"><!></main></div> <!> <!>", 1);
+function Ka(e, n) {
+	q(n, !0);
 	let r = (() => {
 		try {
 			return window.parent.location.search === void 0 ? window : window.parent;
 		} catch {
 			return window;
 		}
-	})(), i = new URLSearchParams(r.location.search), a = i.get("person"), o = /^\/(?!\/)/.test(i.get("back") ?? "") ? i.get("back") : null, s = o && (() => {
-		r.history.pushState(null, "", o), r.dispatchEvent(new Event("location-changed"));
-	}), c = K(null), l = (e) => (t) => Y(c, {
+	})(), i = new URLSearchParams(r.location.search), o = i.get("person"), s = /^\/(?!\/)/.test(i.get("back") ?? "") ? i.get("back") : null, c = s && (() => {
+		r.history.pushState(null, "", s), r.dispatchEvent(new Event("location-changed"));
+	}), l = Q(null), u = (e) => (t) => K(l, {
 		id: e,
 		from: t.currentTarget
-	}, !0), u = K(null), d = K(void 0);
-	async function f() {
-		let e = C(c)?.from ?? C(u)?.from;
-		Y(c, Y(u, null), !0), await Qe(), e?.focus({ preventScroll: !0 });
+	}, !0), d = Q(null), f = Q(void 0);
+	async function p() {
+		let e = F(l)?.from ?? F(d)?.from;
+		K(l, K(d, null), !0), await t(), e?.focus({ preventScroll: !0 });
 	}
-	let p = K(null), m = K(null), h = K(We(/* @__PURE__ */ new Date())), g = We({}), _;
-	async function v() {
-		if (clearTimeout(_), !document.hidden) {
+	let m = Q(null), h = Q(null), g = Q(Se(/* @__PURE__ */ new Date())), _ = Se({}), y;
+	async function b() {
+		if (clearTimeout(y), !document.hidden) {
 			try {
-				Y(p, await Oe("scores"), !0), Y(m, null), Et(C(p).people), a && Object.hasOwn(C(p).people, a) && a !== E(C(p).viewer, C(p).people).self && Y(c, {
-					id: a,
+				K(m, await ie("scores"), !0), K(h, null), Mt(F(m).people), o && Object.hasOwn(F(m).people, o) && o !== k(F(m).viewer, F(m).people).self && K(l, {
+					id: o,
 					from: null
-				}, !0), a = null;
+				}, !0), o = null;
 			} catch (e) {
-				Y(m, e, !0);
+				K(h, e, !0);
 			}
-			Y(h, /* @__PURE__ */ new Date(), !0), C(p) && b(C(p)), clearTimeout(_), _ = setTimeout(v, C(p) ? 6e4 : 3e4);
+			K(g, /* @__PURE__ */ new Date(), !0), F(m) && x(F(m)), clearTimeout(y), y = setTimeout(b, F(m) ? 6e4 : 3e4);
 		}
 	}
-	let b = (e) => st(e.viewer, e.people).forEach((e) => Oe(`connect?person=${encodeURIComponent(e)}`).then((t) => {
-		g[e] = t;
+	let x = (e) => ut(e.viewer, e.people).forEach((e) => ie(`connect?person=${encodeURIComponent(e)}`).then((t) => {
+		_[e] = t;
 	}, () => {
-		delete g[e];
+		delete _[e];
 	}));
-	le(() => {
-		v();
-		let e = () => document.hidden || v();
+	Je(() => {
+		b();
+		let e = () => document.hidden || b();
 		return document.addEventListener("visibilitychange", e), () => {
-			clearTimeout(_), document.removeEventListener("visibilitychange", e);
+			clearTimeout(y), document.removeEventListener("visibilitychange", e);
 		};
-	}), le(() => {
-		xt.n && v();
+	}), Je(() => {
+		Dt.n && b();
 	});
-	let x = J(() => ot(C(p)?.people ?? {}, bt.entry)), S = J(() => Object.keys(C(x))), w = J(() => E(C(p)?.viewer ?? {}, C(x))), D = J(() => C(x)[C(w).self ?? C(S)[0]]?.week), O = (e) => !!C(p)?.viewer?.can_edit?.includes(e), k = J(() => !!C(w).self && pt(C(x)[C(w).self], g[C(w).self])), A = J(() => !!C(c) && Object.hasOwn(C(x), C(c).id) || !!C(u) && !!C(p));
-	var j = ja(), M = t(j), ee = P(M);
+	let S = W(() => Ie(F(m)?.people ?? {}, Et.entry)), C = W(() => Object.keys(F(S))), w = W(() => k(F(m)?.viewer ?? {}, F(S))), T = W(() => F(S)[F(w).self ?? F(C)[0]]?.week), D = (e) => !!F(m)?.viewer?.can_edit?.includes(e), O = W(() => !!F(w).self && _t(F(S)[F(w).self], _[F(w).self])), A = W(() => !!F(l) && Object.hasOwn(F(S), F(l).id) || !!F(d) && !!F(m));
+	var j = Ga(), M = H(j), N = G(M);
 	{
-		let e = J(() => C(D) ? ze(C(D)) : ""), t = J(() => C(p) ? (e) => Y(u, { from: e.currentTarget }, !0) : void 0);
-		Ui(ee, {
+		let e = W(() => F(T) ? Ke(F(T)) : ""), t = W(() => F(m) ? (e) => K(d, { from: e.currentTarget }, !0) : void 0);
+		ra(N, {
 			title: "Training",
 			brand: !0,
 			get subtitle() {
-				return C(e);
+				return F(e);
 			},
 			get onback() {
-				return s;
+				return c;
 			},
 			actionLabel: "Goals",
 			get onaction() {
-				return C(t);
+				return F(t);
 			}
 		});
 	}
-	var F = Z(ee, 2), I = P(F), te = (e) => {
-		var n = Ea(), r = Z(t(n), 2), i = (e) => {
-			var t = Ta(), n = U(t, !0);
-			B(() => y(n, C(m).status === 503 ? "Waiting for fitbridge" : "Couldn't reach Home Assistant")), T(e, t);
+	var P = X(N, 2), ee = G(P), te = (e) => {
+		var t = Ba(), n = X(H(t), 2), r = (e) => {
+			var t = za(), n = J(t, !0);
+			Z(() => v(n, F(h).status === 503 ? "Waiting for fitbridge" : "Couldn't reach Home Assistant")), R(e, t);
 		};
-		N(r, (e) => {
-			C(m) && e(i);
-		}), T(e, n);
+		a(n, (e) => {
+			F(h) && e(r);
+		}), R(e, t);
 	}, ne = (e) => {
-		var n = Aa(), r = t(n);
-		ha(r, {
+		var t = Wa(), n = H(t);
+		ka(n, {
 			get scoredAt() {
-				return C(p).scored_at;
+				return F(m).scored_at;
 			},
 			get configError() {
-				return C(p).config_error;
+				return F(m).config_error;
 			},
 			get settingsError() {
-				return C(p).settings_error;
+				return F(m).settings_error;
 			},
 			get now() {
-				return C(h);
+				return F(g);
 			}
 		});
-		var i = Z(r, 2), a = (e) => {
-			qt(e, {
+		var r = X(n, 2), i = (e) => {
+			en(e, {
 				get info() {
-					return g[C(w).self];
+					return _[F(w).self];
 				},
 				get now() {
-					return C(h);
+					return F(g);
 				},
 				get person() {
-					return C(x)[C(w).self];
+					return F(S)[F(w).self];
 				}
 			});
 		};
-		N(i, (e) => {
-			C(k) && e(a);
+		a(r, (e) => {
+			F(O) && e(i);
 		});
-		var o = Z(i, 2), s = (e) => {
-			var n = Oa(), r = t(n), i = (e) => {
-				var t = Da();
-				q(t, 20, () => C(w).others, (e) => e, (e, t) => {
+		var o = X(r, 2), s = (e) => {
+			var t = Ha(), n = H(t), r = (e) => {
+				var t = Va();
+				E(t, 20, () => F(w).others, (e) => e, (e, t) => {
 					{
-						let n = J(() => C(S).indexOf(t)), r = J(() => l(t));
-						sa(e, {
+						let n = W(() => F(C).indexOf(t)), r = W(() => u(t));
+						xa(e, {
 							get person() {
-								return C(x)[t];
+								return F(S)[t];
 							},
 							get index() {
-								return C(n);
+								return F(n);
 							},
 							compact: !0,
 							get onopen() {
-								return C(r);
+								return F(r);
 							}
 						});
 					}
-				}), W(t), T(e, t);
+				}), $(t), R(e, t);
 			};
-			N(r, (e) => {
-				C(w).others.length && e(i);
+			a(n, (e) => {
+				F(w).others.length && e(r);
 			});
-			var a = Z(r, 2);
+			var i = X(n, 2);
 			{
-				let e = J(() => C(S).indexOf(C(w).self));
-				sa(a, {
+				let e = W(() => F(C).indexOf(F(w).self));
+				xa(i, {
 					get person() {
-						return C(x)[C(w).self];
+						return F(S)[F(w).self];
 					},
 					get index() {
-						return C(e);
+						return F(e);
 					}
 				});
 			}
-			T(e, n);
+			R(e, t);
 		}, c = (e) => {
-			var t = ka();
-			q(t, 20, () => C(w).others, (e) => e, (e, t) => {
+			var t = Ua();
+			E(t, 20, () => F(w).others, (e) => e, (e, t) => {
 				{
-					let n = J(() => C(S).indexOf(t)), r = J(() => l(t));
-					sa(e, {
+					let n = W(() => F(C).indexOf(t)), r = W(() => u(t));
+					xa(e, {
 						get person() {
-							return C(x)[t];
+							return F(S)[t];
 						},
 						get index() {
-							return C(n);
+							return F(n);
 						},
 						get onopen() {
-							return C(r);
+							return F(r);
 						}
 					});
 				}
-			}), W(t), T(e, t);
+			}), $(t), R(e, t);
 		};
-		N(o, (e) => {
-			C(w).self ? e(s) : e(c, -1);
+		a(o, (e) => {
+			F(w).self ? e(s) : e(c, -1);
 		});
-		var u = Z(o, 2), d = (e) => {
-			wa(e, {
+		var l = X(o, 2), d = (e) => {
+			Ra(e, {
 				get group() {
-					return C(p).group;
+					return F(m).group;
 				},
 				get people() {
-					return C(x);
+					return F(S);
 				}
 			});
 		};
-		N(u, (e) => {
-			C(p).group && e(d);
+		a(l, (e) => {
+			F(m).group && e(d);
 		});
-		var f = Z(u, 2), m = (e) => {
+		var f = X(l, 2), p = (e) => {
 			{
-				let t = J(() => O(C(w).self)), n = J(() => C(k) ? null : g[C(w).self]);
-				ki(e, {
+				let t = W(() => D(F(w).self)), n = W(() => F(O) ? null : _[F(w).self]);
+				Ui(e, {
 					get id() {
-						return C(w).self;
+						return F(w).self;
 					},
 					get person() {
-						return C(x)[C(w).self];
+						return F(S)[F(w).self];
 					},
 					get canEdit() {
-						return C(t);
+						return F(t);
 					},
 					get viewer() {
-						return C(p).viewer;
+						return F(m).viewer;
 					},
 					get people() {
-						return C(x);
+						return F(S);
 					},
 					get reviewTypes() {
-						return C(p).review_types;
+						return F(m).review_types;
 					},
 					get connect() {
-						return C(n);
+						return F(n);
 					},
 					get now() {
-						return C(h);
+						return F(g);
 					}
 				});
 			}
 		};
-		N(f, (e) => {
-			C(w).self && e(m);
-		}), T(e, n);
+		a(f, (e) => {
+			F(w).self && e(p);
+		}), R(e, t);
 	};
-	N(I, (e) => {
-		C(p) ? e(ne, -1) : e(te);
-	}), W(F), W(M);
-	var L = Z(M, 2), re = (e) => {
-		je(ua(e, {
+	a(ee, (e) => {
+		F(m) ? e(ne, -1) : e(te);
+	}), $(P), $(M);
+	var re = X(M, 2), I = (e) => {
+		U(wa(e, {
 			label: "Goals",
 			get from() {
-				return C(u).from;
+				return F(d).from;
 			},
-			onclose: f,
+			onclose: p,
 			get onback() {
-				return s;
+				return c;
 			},
 			children: (e, t) => {
 				{
-					let t = J(() => !C(w).self);
-					Ri(e, {
+					let t = W(() => !F(w).self);
+					Qi(e, {
 						get people() {
-							return C(p).people;
+							return F(m).people;
 						},
 						get readOnly() {
-							return C(t);
+							return F(t);
 						},
-						onsaved: () => C(d)?.close()
+						onsaved: () => F(f)?.close()
 					});
 				}
 			},
 			$$slots: { default: !0 }
-		}), (e) => Y(d, e, !0), () => C(d));
-	}, ie = (e) => {
-		ua(e, {
+		}), (e) => K(f, e, !0), () => F(f));
+	}, ae = (e) => {
+		wa(e, {
 			get label() {
-				return `${C(x)[C(c).id].name ?? ""}'s details`;
+				return `${F(S)[F(l).id].name ?? ""}'s details`;
 			},
 			get from() {
-				return C(c).from;
+				return F(l).from;
 			},
-			onclose: f,
+			onclose: p,
 			get onback() {
-				return s;
+				return c;
 			},
-			children: (e, n) => {
-				var r = Oa(), i = t(r);
+			children: (e, t) => {
+				var n = Ha(), r = H(n);
 				{
-					let e = J(() => C(S).indexOf(C(c).id));
-					sa(i, {
+					let e = W(() => F(C).indexOf(F(l).id));
+					xa(r, {
 						get person() {
-							return C(x)[C(c).id];
+							return F(S)[F(l).id];
 						},
 						get index() {
-							return C(e);
+							return F(e);
 						}
 					});
 				}
-				var a = Z(i, 2);
+				var i = X(r, 2);
 				{
-					let e = J(() => O(C(c).id));
-					ki(a, {
+					let e = W(() => D(F(l).id));
+					Ui(i, {
 						get id() {
-							return C(c).id;
+							return F(l).id;
 						},
 						get person() {
-							return C(x)[C(c).id];
+							return F(S)[F(l).id];
 						},
 						get canEdit() {
-							return C(e);
+							return F(e);
 						},
 						get viewer() {
-							return C(p).viewer;
+							return F(m).viewer;
 						},
 						get people() {
-							return C(x);
+							return F(S);
 						},
 						get reviewTypes() {
-							return C(p).review_types;
+							return F(m).review_types;
 						},
 						get connect() {
-							return g[C(c).id];
+							return _[F(l).id];
 						},
 						get now() {
-							return C(h);
+							return F(g);
 						}
 					});
 				}
-				T(e, r);
+				R(e, n);
 			},
 			$$slots: { default: !0 }
 		});
 	};
-	N(L, (e) => {
-		C(u) && C(p) ? e(re) : C(A) && e(ie, 1);
-	}), ya(Z(L, 2), {}), B(() => M.inert = C(A)), T(e, j), X();
+	a(re, (e) => {
+		F(d) && F(m) ? e(I) : F(A) && e(ae, 1);
+	}), Na(X(re, 2), {}), Z(() => M.inert = F(A)), R(e, j), Y();
 }
 // src/main.js
-var Na = (e) => p(Ma, { target: e }), Pa = () => new Promise((e) => {
+var qa = (e) => ce(Ka, { target: e }), Ja = () => new Promise((e) => {
 	let t = new URL(
 		/* @vite-ignore */
 		"panel.css",
@@ -2635,11 +2755,11 @@ var Na = (e) => p(Ma, { target: e }), Pa = () => new Promise((e) => {
 customElements.define("fitbridge-panel", class extends HTMLElement {
 	#e = !1;
 	set hass(e) {
-		ct(e);
+		pt(e);
 		let t = e.themes?.darkMode ?? matchMedia("(prefers-color-scheme: dark)").matches;
-		document.documentElement.dataset.theme = t ? "dark" : "light", !this.#e && (this.#e = !0, this.style.display = "block", this.style.height = "100%", Pa().then(() => {
+		document.documentElement.dataset.theme = t ? "dark" : "light", !this.#e && (this.#e = !0, this.style.display = "block", this.style.height = "100%", Ja().then(() => {
 			let e = this.appendChild(document.createElement("div"));
-			e.id = "app", Na(e);
+			e.id = "app", qa(e);
 		}));
 	}
 });

@@ -3,6 +3,7 @@
   import Badges from "./Badges.svelte";
   import Connect from "./Connect.svelte";
   import Feed from "./Feed.svelte";
+  import LogDialog from "./LogDialog.svelte";
   import PlanBar from "./PlanBar.svelte";
   import PlanBuilder from "./PlanBuilder.svelte";
   import PlanPicker from "./PlanPicker.svelte";
@@ -20,7 +21,7 @@
   const uid = $props.id();
   const records = $derived(recordKeys(p.pbs));
   const manage = $derived(shoesManageable(p, canEdit)); // live data and this viewer may edit: Manage, and each run's shoe
-  let shoesDialog = $state(), workout = $state();
+  let shoesDialog = $state(), workout = $state(), logDialog = $state();
   const openWorkout = (item) => workout.open(item);
   let plans = $state(null); // null: the details; {pick, reopen?}: the plan list; {from, mode}: the builder
   let planSection = $state();
@@ -45,7 +46,10 @@
   </section>
 {/if}
 <section aria-labelledby="{uid}-feed">
-  <h2 class="heading" id="{uid}-feed">Activity</h2>
+  <h2 class="heading" id="{uid}-feed">
+    Activity
+    {#if canEdit}<button type="button" class="manage press" onclick={() => logDialog.open()}>+ Log</button>{/if}
+  </h2>
   {#key id}<Feed person={id} items={p.feed} {records} onopen={openWorkout} />{/key}
 </section>
 <section aria-labelledby="{uid}-badges">
@@ -56,6 +60,7 @@
   <h2 class="heading" id="{uid}-pbs">Progress</h2>
   <Progress person={p} onopen={openWorkout} />
 </section>
+{#if canEdit}<LogDialog bind:this={logDialog} person={id} plan={p.plan} />{/if}
 <WorkoutDialog bind:this={workout} person={id} feed={p.feed} {viewer} shoes={manage ? p.shoes : null} runShoes={p.run_shoes} {reviewTypes} />
 {#if p.shoes?.length || manage}
   <section aria-labelledby="{uid}-shoes">

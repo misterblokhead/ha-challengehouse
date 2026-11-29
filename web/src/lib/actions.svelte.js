@@ -1,5 +1,5 @@
 import { get, send } from "./api.js";
-import { goalsDone, pendingDone, serial, shortDate } from "./model.js";
+import { goalsDone, logToast, pendingDone, serial, shortDate } from "./model.js";
 
 // Remove / Restore / Delete from the activity feed. The row changes at once (pending) and settles when a payload shows the change.
 // `pending`: by "person/key", {person, key, want, at, n}; see pendingDone. `toast`: the one message at the bottom, with an optional Undo.
@@ -131,6 +131,20 @@ export async function moveRun(person, key, shoe_id) {
   refresh.n++;
   say("Moved to the other shoe");
   return true;
+}
+
+// A workout logged by hand (a logBody; `label`: the plan session its "Counts for" box named): {ok, plan} once the integration took it (plan: the
+// session it counted for, or null), else {error} with the reason to show. A success scores it and reloads the page.
+export async function logWorkout(body, label = null) {
+  let r;
+  try {
+    r = await send("POST", "workouts", body);
+  } catch (e) {
+    return { error: why(e) };
+  }
+  refresh.n++;
+  say(logToast(r.plan, body.plan === true, label));
+  return { ok: true, plan: r.plan ?? null };
 }
 
 // A plan change (POST plans: save, delete, start, stop): the integration's answer, or {error} with the reason to show. A success reloads.

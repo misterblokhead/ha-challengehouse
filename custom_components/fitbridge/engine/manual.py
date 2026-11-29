@@ -9,8 +9,8 @@ MANUAL_MAX_KM = 1000
 MANUAL_EARLIEST = datetime(2000, 1, 1, tzinfo=timezone.utc)
 
 
-def apply(store, msg: dict, msg_id: str, now, people):
-    """Apply one manual change; raises ValueError (short reason) when it is invalid."""
+def apply(store, msg: dict, msg_id: str, now, people) -> str | None:
+    """Apply one manual change; returns the new key for an add, else None. Raises ValueError (short reason) when invalid."""
     if not isinstance(msg, dict):
         raise ValueError("not an object")
     person, action = msg.get("person"), msg.get("action")
@@ -42,9 +42,11 @@ def apply(store, msg: dict, msg_id: str, now, people):
         indoor = msg.get("indoor", False)
         if not isinstance(indoor, bool):
             raise ValueError("indoor must be a boolean")
-        store.add(person, f"manual:{msg_id}", "manual", "manual", activity_type=msg["kind"],
+        key = f"manual:{msg_id}"
+        store.add(person, key, "manual", "manual", activity_type=msg["kind"],
                   start=start.isoformat(), end=(start + timedelta(minutes=minutes)).isoformat(),
                   duration_s=minutes * 60, distance_m=None if km is None else km * 1000,
                   indoor=int(indoor))
+        return key
     else:
         raise ValueError("unknown action")

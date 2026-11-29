@@ -223,6 +223,23 @@ async def test_manual_change_is_applied_then_scored(hass, setup, cycles):
     assert cycles.call_count == 2
 
 
+async def test_log_stores_the_plan_decision_with_the_entry(hass, setup, cycles):
+    await setup()
+    runner = _runner(hass)
+    person = next(iter(runner.scores["people"]))
+    run = {"person": person, "kind": "run", "start": "2026-01-01T07:00:00+00:00", "minutes": 28, "indoor": True}
+    key = await runner.async_log(run, plan=True)
+    assert runner.store.plan_reviews()[(person, key)]["decision"] == "plan"
+    key = await runner.async_log(run, plan=False)
+    assert runner.store.plan_reviews()[(person, key)]["decision"] == "run"
+    key = await runner.async_log({**run, "kind": "gym"}, plan=True)
+    assert (person, key) not in runner.store.plan_reviews()
+    before = (len(runner.store.plan_reviews()), cycles.call_count)
+    with pytest.raises(ValueError):
+        await runner.async_log({**run, "minutes": 0}, plan=True)
+    assert (len(runner.store.plan_reviews()), cycles.call_count) == before
+
+
 async def test_async_review_rescored(hass, setup, cycles):
     await setup()
     runner = _runner(hass)

@@ -239,6 +239,60 @@ async def test_review_type_unknown_400(hass, client, send, match):
     review.assert_not_called()
 
 
+START = (dt_util.now() - timedelta(hours=3)).isoformat()
+LOG = {"action": "log", "person": "p1", "kind": "run", "start": START, "minutes": 28, "indoor": True, "plan": True}
+
+
+async def _log(hass, client, send, who, error=None, label="W1D1", **body):
+    """label: the plan label the fresh scores carry on the new row (None: it did not count)."""
+    await send({"people": {p: {"feed": [*REVIEWED["people"][p]["feed"], {"key": "manual:x", "plan": label}]} for p in ("p1", "p2")}})
+    with patch.object(hass.data[DOMAIN].runner, "async_log", return_value="manual:x", side_effect=error) as log:
+        resp = await (await client(who)).post(f"{UI}/workouts", json={**LOG, **body})
+    return resp, log
+
+
+async def test_log_owner_202(hass, client, send):
+    resp, log = await _log(hass, client, send, "alex")
+    assert resp.status == 202 and await resp.json() == {"ok": True, "key": "manual:x", "plan": "W1D1"}
+    log.assert_awaited_once_with({"person": "p1", "kind": "run", "start": START, "minutes": 28, "indoor": True}, True)
+
+
+async def test_log_reports_a_plan_that_did_not_count(hass, client, send):
+    resp, _ = await _log(hass, client, send, "alex", label=None)
+    assert resp.status == 202 and (await resp.json())["plan"] is None
+
+
+@pytest.mark.parametrize("who,body", [
+    ("alex", {"person": "p2"}),  # the partner's, not admin
+    ("robin", {}),  # admin, but not mapped
+    ("alex", {"plan": "yes"}),
+    ("alex", {"kind": None}),  # missing: None is dropped below
+])
+async def test_log_refusals(hass, client, send, who, body):
+    body = {k: v for k, v in {**LOG, **body}.items() if v is not None}
+    await send(REVIEWED)
+    with patch.object(hass.data[DOMAIN].runner, "async_log") as log:
+        resp = await (await client(who)).post(f"{UI}/workouts", json=body)
+    assert resp.status == (403 if who == "robin" or body["person"] == "p2" else 400)
+    log.assert_not_called()
+
+
+async def test_log_runner_reason_is_400(hass, client, send):
+    resp, _ = await _log(hass, client, send, "alex", error=ValueError("start in the future"))
+    assert resp.status == 400 and (await resp.json())["detail"] == "start in the future"
+
+
+async def test_log_lands_in_the_feed(hass, live):
+    c = await live("person1")
+    resp = await c.post(f"{UI}/workouts", json={**LOG, "person": "person1", "start": START})
+    assert resp.status == 202, await resp.text()
+    got = await resp.json()
+    key, plan = got["key"], got["plan"]
+    row = next(i for i in (await (await c.get(f"{UI}/scores")).json())["people"]["person1"]["feed"] if i["key"] == key)
+    assert not row["needs_review"]
+    assert plan == row["plan"] == "W1D1"
+
+
 @pytest.mark.parametrize("raw,status", [(b"{nope", 400), (b"\xff\xfe", 400), (b'{"key": NaN}', 400), (b" " * 4097, 413)],
                          ids=["not-json", "bad-utf8", "nan", "too-big"])
 async def test_bad_bodies(hass, client, send, raw, status):
