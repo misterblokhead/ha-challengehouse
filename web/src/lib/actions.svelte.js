@@ -120,6 +120,20 @@ export async function reviewRun(person, key, decision, type_match = null, name =
   return true;
 }
 
+// A workout of an unknown type gets its type (`type_match`, any type of its source, a run included); a removed one counts
+// again. `name` is what the toast names. True once the integration took it.
+export async function retype(person, key, type_match, name) {
+  try {
+    await send("POST", "workouts", { action: "retype", person, key, type_match });
+  } catch (e) {
+    say(why(e));
+    return false;
+  }
+  refresh.n++;
+  say(`Changed to ${name}`);
+  return true;
+}
+
 // A run moved to another of its owner's shoes; true once the integration took it.
 export async function moveRun(person, key, shoe_id) {
   try {

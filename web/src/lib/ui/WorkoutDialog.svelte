@@ -1,5 +1,5 @@
 <script>
-  import { act, done, moveRun, pending, reviewRun } from "../actions.svelte.js";
+  import { act, done, moveRun, pending, retype, reviewRun } from "../actions.svelte.js";
   import { get } from "../api.js";
   import { charts, detailActions, figures, gymRows, header, noteText, paced, speedShown, splitRows, zoneRows } from "../details.js";
   import { checkLine, feedRow, shoePicker } from "../model.js";
@@ -9,8 +9,9 @@
   // (the fastest 1 km). Header, figures, map, graphs, HR zones, splits, the gym block, then Remove / Restore / Delete and the shoe for
   // who may edit this person. Leaflet and uPlot load on the first open (loadViz); if that fails the rest stays and the map says so.
   // feed: the person's payload feed (a row's live excluded); shoes: the owner's shoe rows when the viewer may move runs, else null.
-  // reviewTypes: the payload's {source: [{match, name}]} for a run that is not a run ("Not a run…").
-  let { person, feed, viewer, shoes = null, runShoes, reviewTypes = {} } = $props();
+  // reviewTypes: the payload's {source: [{match, name}]} for a run that is not a run ("Not a run…"); retypeTypes: every type
+  // per source, for a workout of an unknown type ("Type").
+  let { person, feed, viewer, shoes = null, runShoes, reviewTypes = {}, retypeTypes = {} } = $props();
   const uid = $props.id();
   const loadViz = () => import("../viz.js");
   let modal;
@@ -65,6 +66,8 @@
   const check = $derived(item?.check ?? null); // the plan check of a run (null: not a plan run, or an older row)
   const review = $derived(item?.review ?? null); // the owner's decision; a "Not a run…" one leaves the row without a check
   const types = $derived(reviewTypes[item?.source] ?? []);
+  // the owner may name the type of a workout the type table does not know (it counts nothing until then)
+  const retypes = $derived(acts.remove !== null && item?.reason === "type" ? retypeTypes[item.source] ?? [] : []);
   const kmh = $derived(item?.km && item.minutes ? item.km / (item.minutes / 60) : null); // an indoor run's only speed
   const why = (e) => (e.status === 404 ? "Workout not found" : e.status === 503 ? "Waiting for fitbridge" : "Couldn't reach Home Assistant");
 
@@ -77,6 +80,10 @@
   async function pickType(e) {
     const m = e.currentTarget.value;
     await decide("type", m, types.find((t) => t.match === m)?.name ?? m);
+  }
+  async function pickRetype(e) {
+    const m = e.currentTarget.value;
+    await retype(person, snap.key, m, retypes.find((t) => t.match === m)?.name ?? m);
   }
   const label = { remove: "Remove", restore: "Restore", delete: "Delete" };
   function action() {
@@ -110,6 +117,17 @@
       </dl>
     {/if}
     {#if noteText(d.note)}<p class="caption note">{noteText(d.note)}</p>{/if}
+
+    {#if retypes.length}
+      <h3>Type</h3>
+      <p class="check">This type doesn't count. Choose what it was; a removed workout counts again.</p>
+      <div class="acts review">
+        <select aria-label="Change the type to" value="" onchange={pickRetype}>
+          <option value="" disabled>Choose a type</option>
+          {#each retypes as t (t.match)}<option value={t.match}>{t.name}</option>{/each}
+        </select>
+      </div>
+    {/if}
 
     {#if check || review}
       <h3>Programme</h3>

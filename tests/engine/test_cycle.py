@@ -225,6 +225,14 @@ class ScoringCycleTests(unittest.TestCase):
         self.assertIn({"match": "walking", "name": "Walk"}, types["health_exporter"])
         self.assertNotIn("running", [e["match"] for e in types["health_exporter"]])
 
+    def test_retype_types_are_every_type_per_source_once_per_name(self):
+        types = self.scores()["retype_types"]
+        shipped = self.holder.get()[0]["types"]
+        self.assertEqual(set(types), set(shipped))
+        for entries in types.values():
+            self.assertEqual(len({e["name"] for e in entries}), len(entries))
+        self.assertEqual(types["opentracks"][0], {"match": "run", "name": "Run"})  # the first match of a name is kept
+
     def test_uncommitted_cycle_does_not_record_badges(self):
         self.run_cycle(FakeOpenGym([]))  # seeds
         self.store.add(P0, "t2", "opentracks", "completed", activity_type="running", points=5,
@@ -409,6 +417,16 @@ class ScoringCycleTests(unittest.TestCase):
         self.assertEqual(spy.call_count, 1)
         self.assertEqual(list(self.store.plan_blocks()), [(P0, "t1")])
         self.assertEqual(len(self.store.plan_blocks()[(P0, "t1")]["blocks"]), 1)
+
+    def test_an_unknown_type_set_to_run_is_scored_as_a_run_with_its_plan_check(self):
+        self.add_gpx_run("u", synth([(300, 5.5), (60, 8.3), (90, 5.5)]), activity="unknown")
+        self.store.set_excluded(P0, "u", True)
+        self.assertNotIn("u", [w["key"] for w in self.scores()["people"][P0]["recent"]])
+        self.store.set_type(P0, "u", "run")
+        (w,) = [w for w in self.scores()["people"][P0]["recent"] if w["key"] == "u"]
+        self.assertEqual((w["kind"], w["excluded"]), ("run", False))
+        self.assertIsNotNone(w["check"])
+        self.assertIn((P0, "u"), self.store.plan_blocks())
 
     def test_fill_plan_blocks_bad_file(self):
         self.add_gpx_run("bad", b"not a gpx")

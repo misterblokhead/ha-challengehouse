@@ -228,7 +228,9 @@ def score_cycle(store, holder, og, inputs: Inputs, now) -> Cycle:
         r["run_shoes"] = shoes.assigned(store, p)
     review_types = {src: [{"match": e["match"], "name": e["name"]} for e in entries if e["kind"] != "run"]
                     for src, entries in config["types"].items()}  # the "Not a run..." picker
-    scores = {**result, "review_types": review_types, "config_error": config_error, "gym_data_as_of": gym_as_of,
+    retype_types = {src: list({e["name"]: {"match": e["match"], "name": e["name"]} for e in reversed(entries)}.values())[::-1]
+                    for src, entries in config["types"].items()}  # the "Change the type" picker of an unknown type: each name once
+    scores = {**result, "review_types": review_types, "retype_types": retype_types, "config_error": config_error, "gym_data_as_of": gym_as_of,
               "pauses_as_of": pauses_as_of, "settings_error": settings_error,
               "settings_as_of": settings_as_of, "steps_as_of": steps_as_of, "scored_at": now.isoformat(timespec="seconds")}
     unseen = [(p, *store.unseen_badges(p, r["badges"]["unlocked"])) for p, r in result["people"].items()]

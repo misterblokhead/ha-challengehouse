@@ -17,7 +17,7 @@
   // `connect`: the Connect card's data when this viewer may connect this person (and it is not on top of the page already).
   // `canEdit`: this viewer may Remove/Restore this person's workouts (viewer.can_edit) and change their plan; a tap on a workout opens its pop-up.
   // "Change plan" swaps all of this for the plan list, and from there the builder; Back returns. `people`: the names of plan makers.
-  let { id, person: p, canEdit, viewer, people = {}, connect = null, reviewTypes = {}, now } = $props();
+  let { id, person: p, canEdit, viewer, people = {}, connect = null, reviewTypes = {}, retypeTypes = {}, now } = $props();
   const uid = $props.id();
   const records = $derived(recordKeys(p.pbs));
   const manage = $derived(shoesManageable(p, canEdit)); // live data and this viewer may edit: Manage, and each run's shoe
@@ -61,7 +61,7 @@
   <Progress person={p} onopen={openWorkout} />
 </section>
 {#if canEdit}<LogDialog bind:this={logDialog} person={id} plan={p.plan} />{/if}
-<WorkoutDialog bind:this={workout} person={id} feed={p.feed} {viewer} shoes={manage ? p.shoes : null} runShoes={p.run_shoes} {reviewTypes} />
+<WorkoutDialog bind:this={workout} person={id} feed={p.feed} {viewer} shoes={manage ? p.shoes : null} runShoes={p.run_shoes} {reviewTypes} {retypeTypes} />
 {#if p.shoes?.length || manage}
   <section aria-labelledby="{uid}-shoes">
     <h2 class="heading" id="{uid}-shoes">

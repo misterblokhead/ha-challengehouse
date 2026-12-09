@@ -201,6 +201,8 @@ class UiView(HomeAssistantView):
             return await self._post_run_shoe(request, body)
         if isinstance(body, dict) and body.get("action") == "review":
             return await self._post_review(request, body)
+        if isinstance(body, dict) and body.get("action") == "retype":
+            return await self._post_retype(request, body)
         if isinstance(body, dict) and body.get("action") == "log":
             return await self._post_log(request, body)
         if not (isinstance(body, dict) and body.get("action") in ("remove", "restore")
@@ -391,6 +393,30 @@ class UiView(HomeAssistantView):
                 return _detail(self, "type_match: not a type of this workout's source", HTTPStatus.BAD_REQUEST)
         try:
             await data.runner.async_review(person, key, decision, match if decision == "type" else None)
+        except ValueError as err:
+            return _detail(self, str(err), HTTPStatus.BAD_REQUEST)
+        return self.json({"ok": True}, status_code=HTTPStatus.ACCEPTED)
+
+    async def _post_retype(self, request: web.Request, body: dict) -> web.Response:
+        """{"action": "retype", person, key, type_match}: the owner's type for a workout whose type the table does not know
+        (reason "type"), any type of its source, a run included; a removed one counts again. Rights as Remove."""
+        person, key, match = body.get("person"), body.get("key"), body.get("type_match")
+        if not (isinstance(person, str) and isinstance(key, str) and isinstance(match, str)):
+            return _detail(self, "expected person, key and type_match", HTTPStatus.BAD_REQUEST)
+        data, allowed, refused = self._edit_gate(request)
+        if refused is not None:
+            return refused
+        if not allowed(person):
+            return _detail(self, "not allowed", HTTPStatus.FORBIDDEN)
+        if (item := find_workout(data.scores, person, key)) is None:
+            return _detail(self, "not found", HTTPStatus.NOT_FOUND)
+        if item.get("kind") is not None or item.get("reason") != "type":
+            return _detail(self, "only a workout of an unknown type can change its type", HTTPStatus.BAD_REQUEST)
+        types = (await data.runner.async_types()).get(item.get("source"), [])
+        if match not in {e["match"] for e in types}:
+            return _detail(self, "type_match: not a type of this workout's source", HTTPStatus.BAD_REQUEST)
+        try:
+            await data.runner.async_retype(person, key, match)
         except ValueError as err:
             return _detail(self, str(err), HTTPStatus.BAD_REQUEST)
         return self.json({"ok": True}, status_code=HTTPStatus.ACCEPTED)

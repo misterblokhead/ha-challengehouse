@@ -1036,3 +1036,34 @@ async def test_a_person_removed_during_a_start_is_404(hass, live):
         resp = await c.post(f"{UI}/plans", json={"op": "start", "person": "person1", "plan": "c25k"})
     assert resp.status == 404 and (await resp.json())["detail"] == "unknown person"
     assert "person1" not in entry.options[OPT_PEOPLE]
+
+
+RETYPED = {"people": {p: {"feed": [{"key": f"u{p}", "source": "opentracks", "kind": None, "reason": "type"},
+                                   {"key": f"w{p}", "source": "opentracks", "kind": "walk", "reason": None}]} for p in ("p1", "p2")}}
+
+
+async def _retype(hass, client, send, who, **body):
+    await send(RETYPED)
+    types = {"opentracks": [{"match": "run", "kind": "run"}, {"match": "walk", "kind": "walk"}]}
+    with patch.object(hass.data[DOMAIN].runner, "async_retype") as retype, patch.object(hass.data[DOMAIN].runner, "async_types", return_value=types):
+        resp = await (await client(who)).post(f"{UI}/workouts", json={"action": "retype", "person": "p1", "key": "up1", **body})
+    return resp, retype
+
+
+async def test_retype_unknown_type_to_a_run_202(hass, client, send):
+    resp, retype = await _retype(hass, client, send, "alex", type_match="run")
+    assert resp.status == 202 and await resp.json() == {"ok": True}
+    retype.assert_awaited_once_with("p1", "up1", "run")
+
+
+@pytest.mark.parametrize("who,body,status", [
+    ("alex", {"person": "p2", "key": "up2"}, 403),  # the partner's, not admin
+    ("alex", {"key": "gone"}, 404),
+    ("alex", {"key": "wp1"}, 400),  # a type the table knows: not an unknown type
+    ("alex", {"type_match": "cycling"}, 400),  # not in this source's table
+    ("alex", {"type_match": 7}, 400),
+])
+async def test_retype_refused(hass, client, send, who, body, status):
+    resp, retype = await _retype(hass, client, send, who, **{"type_match": "run", **body})
+    assert resp.status == status
+    retype.assert_not_called()

@@ -161,6 +161,10 @@ class Runner:
         """The owner's plan decision for a run (None clears it), then a cycle that rescores."""
         await self._change(Store.set_plan_review, person, key, decision, type_match)
 
+    async def async_retype(self, person: str, key: str, activity_type: str) -> None:
+        """The owner's type for a workout of an unknown type (Store.set_type: its removal is lifted), then a cycle."""
+        await self._change(Store.set_type, person, key, activity_type)
+
     async def _change(self, fn, *args):
         """fn(store, *args) in the executor, then a cycle; returns what fn returned. ValueError when stopping."""
         async with self._lock:
