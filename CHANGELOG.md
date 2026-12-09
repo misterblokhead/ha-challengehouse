@@ -5,6 +5,16 @@ All notable changes to ChallengeHouse. Sections follow
 follow [Semantic Versioning](https://semver.org/). Versions before 0.9.0 were
 tagged after the fact, on the commit that set each version.
 
+## [0.12.0](https://github.com/misterblokhead/ha-challengehouse/releases/tag/v0.12.0)
+
+### Features
+
+* **page:** a workout whose type the type table does not know (it counts nothing) gets a Type picker in its details: choose any type of its source, a run included, and it is scored as that type; a removed one counts again. The phone sending its old type again changes nothing ([ba9b92e](https://github.com/misterblokhead/ha-challengehouse/commit/ba9b92e))
+
+### Bug Fixes
+
+* **ingest:** an OpenTracks track sent again with another activity type takes the new type and counts again, also after it was removed; before, the copy was ignored as a duplicate and the old type stayed ([d3f4e8e](https://github.com/misterblokhead/ha-challengehouse/commit/d3f4e8e))
+
 ## [0.11.0](https://github.com/misterblokhead/ha-challengehouse/releases/tag/v0.11.0)
 
 ### Features
