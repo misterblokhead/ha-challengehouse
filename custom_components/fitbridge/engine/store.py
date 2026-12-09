@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS shoes(
   id INTEGER PRIMARY KEY, person TEXT NOT NULL, name TEXT NOT NULL, replace_at_km REAL,
   start_km REAL DEFAULT 0, retired INTEGER DEFAULT 0, added TEXT);
 CREATE TABLE IF NOT EXISTS run_shoes(person TEXT, key TEXT, shoe_id INTEGER, PRIMARY KEY(person, key));
+CREATE TABLE IF NOT EXISTS type_overrides(person TEXT, key TEXT, activity_type TEXT NOT NULL, PRIMARY KEY(person, key));
 """
 # status: stored (new rows with a file) | skipped_no_gps (GPX without points), awaiting_route (outdoor, route GPX not
 #         exported yet), no_route (indoor, never has a route), archived (no route kind),
@@ -63,6 +64,28 @@ class Store:
                 list(row.values()))
             return cur.rowcount == 1
 
+    def retype(self, person, key, activity_type):
+        """The phone sent a stored workout again with another activity type: the new type replaces the stored one and
+        any type set by hand, and its removal is lifted, as the new type is the user's correction. False when the type
+        is the same or missing (a copy without one never wipes a type), or there is no such workout."""
+        if activity_type is None:
+            return False
+        with self.lock, self.db:
+            cur = self.db.execute("UPDATE workouts SET activity_type=?, updated=? WHERE person=? AND key=? "
+                                  "AND activity_type IS NOT ?", (activity_type, now_iso(), person, key, activity_type))
+            if cur.rowcount != 1:
+                return False
+            self.db.execute("DELETE FROM type_overrides WHERE person=? AND key=?", (person, key))
+            self.db.execute("DELETE FROM exclusions WHERE person=? AND key=?", (person, key))
+            return True
+
+    def set_type(self, person, key, activity_type):
+        """The owner's type for a stored workout, kept apart from the phone's, so a copy the phone sends again with its
+        old type changes nothing (all_rows reads it in place of the phone's); its removal is lifted."""
+        with self.lock, self.db:
+            self.db.execute("INSERT OR REPLACE INTO type_overrides VALUES(?,?,?)", (person, key, activity_type))
+            self.db.execute("DELETE FROM exclusions WHERE person=? AND key=?", (person, key))
+
     def has(self, person, key):
         with self.lock:
             return self.db.execute("SELECT 1 FROM workouts WHERE person=? AND key=?", (person, key)).fetchone() is not None
@@ -91,8 +114,11 @@ class Store:
             self.db.execute("INSERT OR REPLACE INTO seen_files VALUES(?,?,?)", (str(path), st.st_mtime, st.st_size))
 
     def all_rows(self):
+        """Every workout as a dict, a type set by hand (set_type) in place of the phone's activity_type."""
         with self.lock:
-            return self.db.execute("SELECT * FROM workouts").fetchall()
+            rows = self.db.execute("SELECT * FROM workouts").fetchall()
+            types = {(r["person"], r["key"]): r["activity_type"] for r in self.db.execute("SELECT * FROM type_overrides")}
+        return [{**r, "activity_type": types.get((r["person"], r["key"]), r["activity_type"])} for r in map(dict, rows)]
 
     def kv_get(self, key):
         with self.lock:

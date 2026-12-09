@@ -2,6 +2,7 @@
 import hashlib
 import io
 import json
+import re
 import tempfile
 import tracemalloc
 import unittest
@@ -209,6 +210,18 @@ class FlowTests(unittest.TestCase):
         self.assertFalse(ingest.ingest_gpx(self.store, self.archive, P0, gpx_with_points(hrs=(90, 91, 92))))
         self.assertEqual(Path(row["file"]).read_bytes(), b"in use")
 
+    def test_a_resent_track_with_a_new_type_updates_the_type_and_counts_again(self):
+        ingest.ingest_gpx(self.store, self.archive, P0, gpx_with_points().replace(b"[running]", b"[unknown]"))
+        self.store.set_excluded(P0, TRACK, True)  # removed on the page for its wrong type
+        self.assertTrue(ingest.ingest_gpx(self.store, self.archive, P0, gpx_with_points()))
+        (row,) = self.store.all_rows()
+        self.assertEqual(row["activity_type"], ingest.parse_gpx(gpx_with_points())["activity_type"])
+        self.assertEqual(self.store.exclusions(), set())
+        # a phone retry of the same file changes nothing, and a removal stays
+        self.store.set_excluded(P0, TRACK, True)
+        self.assertFalse(ingest.ingest_gpx(self.store, self.archive, P0, gpx_with_points()))
+        self.assertEqual(self.store.exclusions(), {(P0, TRACK)})
+
     def test_ingest_gpx_raises_on_junk(self):
         with self.assertRaises(Exception):
             ingest.ingest_gpx(self.store, self.archive, P0, b"<gpx")
@@ -371,6 +384,21 @@ class FlowTests(unittest.TestCase):
     def test_db_workouts_review_type_unknown(self):
         w = self.review_run("zumba")
         self.assertEqual((w["kind"], w["name"]), ("run", "Run"))
+
+    def test_an_unknown_type_set_to_run_by_hand_counts_and_survives_the_phones_copies(self):
+        unknown = gpx_with_points().replace(b"[running]", b"[unknown]")
+        ingest.ingest_gpx(self.store, self.archive, P0, unknown)
+        self.assertEqual(ingest.db_workouts(self.store, PEOPLE, TYPES)[1][P0][0]["reason"], "type")
+        self.store.set_excluded(P0, TRACK, True)
+        self.store.set_type(P0, TRACK, "run")
+        (w,) = ingest.db_workouts(self.store, PEOPLE, TYPES)[0][P0]
+        self.assertEqual((w["kind"], w["excluded"]), ("run", False))
+        untyped = re.sub(rb"<type>.*?</type>", b"", gpx_with_points())
+        for copy in (unknown, untyped):  # the phone's old type, or none: the type set by hand stays
+            self.assertFalse(ingest.ingest_gpx(self.store, self.archive, P0, copy))
+            self.assertEqual(ingest.db_workouts(self.store, PEOPLE, TYPES)[0][P0][0]["kind"], "run")
+        self.assertTrue(ingest.ingest_gpx(self.store, self.archive, P0, unknown.replace(b"[unknown]", b"[walking]")))
+        self.assertEqual(ingest.db_workouts(self.store, PEOPLE, TYPES)[0][P0][0]["kind"], "walk")  # a new phone type wins
 
 
 if __name__ == "__main__":
