@@ -31,6 +31,9 @@ def cycles():
 @pytest.fixture
 async def client(hass, hass_client_no_auth):
     assert await async_setup_component(hass, "http", {})  # the test client needs it before the entry is set up
+    # The test server freezes the router; HA's own start() turns freezing off, so the entry's later setup (its view,
+    # frontend and the components frontend pulls in) can still add routes, as it does when added after boot.
+    hass.http.app._router.freeze = lambda: None
     return await hass_client_no_auth()
 
 
